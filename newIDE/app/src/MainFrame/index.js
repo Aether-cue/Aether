@@ -5353,6 +5353,18 @@ const MainFrame = (props: Props): React.MixedElement => {
         return;
       }
 
+      if (Window.isInWebApp()) {
+        const browserLocalStorageProvider = props.storageProviders.find(
+          ({ internalName }) => internalName === 'BrowserLocalStorage'
+        );
+        if (browserLocalStorageProvider) {
+          saveProjectAsWithStorageProvider({
+            requestedStorageProvider: browserLocalStorageProvider,
+          });
+          return;
+        }
+      }
+
       const storageProviderOperations = getStorageProviderOperations();
       if (
         props.storageProviders.filter(
@@ -5377,6 +5389,37 @@ const MainFrame = (props: Props): React.MixedElement => {
     ]
   );
 
+  const saveProjectDirectlyToBrowser = React.useCallback(
+    () => {
+      if (!currentProject) return;
+      const browserLocalStorageProvider = props.storageProviders.find(
+        ({ internalName }) => internalName === 'BrowserLocalStorage'
+      );
+      if (
+        !browserLocalStorageProvider ||
+        !browserLocalStorageProvider.getProjectLocation
+      ) {
+        return saveProjectAs();
+      }
+      const forcedSavedAsLocation = browserLocalStorageProvider.getProjectLocation(
+        {
+          projectName: currentProject.getName(),
+          saveAsLocation: null,
+        }
+      );
+      return saveProjectAsWithStorageProvider({
+        requestedStorageProvider: browserLocalStorageProvider,
+        forcedSavedAsLocation,
+      });
+    },
+    [
+      currentProject,
+      props.storageProviders,
+      saveProjectAs,
+      saveProjectAsWithStorageProvider,
+    ]
+  );
+
   // const saveWithBackgroundSerializer =
   //   preferences.values.useBackgroundSerializerForSaving;
   // Hardcode to false for now as libGD.js is not loaded properly by the worker in production (file:// protocol).
@@ -5391,6 +5434,7 @@ const MainFrame = (props: Props): React.MixedElement => {
       if (hasExtensionLoadErrors) return;
 
       if (!currentFileMetadata) {
+        if (Window.isInWebApp()) return saveProjectDirectlyToBrowser();
         return saveProjectAs();
       }
       const isProjectOwnedBySomeoneElse = !!currentFileMetadata.ownerId;
@@ -5404,6 +5448,7 @@ const MainFrame = (props: Props): React.MixedElement => {
       const storageProviderOperations = getStorageProviderOperations();
       const { onSaveProject } = storageProviderOperations;
       if (!onSaveProject) {
+        if (Window.isInWebApp()) return saveProjectDirectlyToBrowser();
         return saveProjectAs();
       }
 
@@ -5543,6 +5588,7 @@ const MainFrame = (props: Props): React.MixedElement => {
       i18n,
       sealUnsavedChanges,
       saveProjectAs,
+      saveProjectDirectlyToBrowser,
       state.editorTabs,
       getStorageProvider,
       preferences,
@@ -6360,6 +6406,20 @@ const MainFrame = (props: Props): React.MixedElement => {
     onCloseApp: closeApp,
     onExportProject: () => {
       openShareDialog('publish');
+    },
+    onExportProjectArchive: () => {
+      if (!Window.isInWebApp() || !currentProject) return;
+      const projectToExport = currentProject;
+      import('../ProjectsStorage/BrowserLocalStorageProvider/BrowserLocalProjectArchiveDownload')
+        .then(({ downloadBrowserLocalProjectArchive }) =>
+          downloadBrowserLocalProjectArchive(projectToExport)
+        )
+        .catch(() =>
+          showAlert({
+            title: t`Unable to export the project`,
+            message: t`An error occurred while preparing the project ZIP. Check that its resources are available and try again.`,
+          })
+        );
     },
     onInviteCollaborators: () => {
       openShareDialog('invite');

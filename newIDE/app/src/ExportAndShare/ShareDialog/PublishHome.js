@@ -38,6 +38,7 @@ import { useResponsiveWindowSize } from '../../UI/Responsive/ResponsiveWindowMea
 import { type GameAndBuildsManager } from '../../Utils/UseGameAndBuildsManager';
 import { I18n } from '@lingui/react';
 import { type FileMetadata } from '../../ProjectsStorage';
+import ComingSoonLabel from './ComingSoonLabel';
 
 const styles = {
   buttonBase: {
@@ -277,6 +278,7 @@ type PublishHomeProps = {|
   chosenSubSection: ?ExporterSubSection,
   allExportersRequireOnline?: boolean,
   showOnlineWebExporterOnly?: boolean,
+  browserApp?: boolean,
 |};
 
 const PublishHome = ({
@@ -294,6 +296,7 @@ const PublishHome = ({
   chosenSubSection,
   allExportersRequireOnline,
   showOnlineWebExporterOnly,
+  browserApp,
 }: PublishHomeProps): React.Node => {
   const { isMobile } = useResponsiveWindowSize();
   const isOnline = useOnlineStatus();
@@ -481,10 +484,16 @@ const PublishHome = ({
           <SectionLine
             label={<Trans>One-click packaging</Trans>}
             icon={getSubSectionIcon('desktop', 'online')}
-            description={<Trans>Windows, MacOS and Linux</Trans>}
+            description={
+              browserApp ? (
+                <ComingSoonLabel />
+              ) : (
+                <Trans>Windows, MacOS and Linux</Trans>
+              )
+            }
             onClick={() => onChooseSubSection('online')}
             highlighted
-            disabled={!isOnline}
+            disabled={browserApp || !isOnline}
             id="publish-desktop-cloud"
           />
           <SectionLine
@@ -503,10 +512,12 @@ const PublishHome = ({
           <SectionLine
             label={<Trans>One-click packaging</Trans>}
             icon={getSubSectionIcon('android', 'online')}
-            description={<Trans>Automated</Trans>}
+            description={
+              browserApp ? <ComingSoonLabel /> : <Trans>Automated</Trans>
+            }
             onClick={() => onChooseSubSection('online')}
             highlighted
-            disabled={!isOnline}
+            disabled={browserApp || !isOnline}
             id="publish-mobile-cloud"
           />
           <SectionLine
@@ -525,10 +536,12 @@ const PublishHome = ({
           <SectionLine
             label={<Trans>One-click packaging</Trans>}
             icon={getSubSectionIcon('ios', 'online')}
-            description={<Trans>Automated</Trans>}
+            description={
+              browserApp ? <ComingSoonLabel /> : <Trans>Automated</Trans>
+            }
             onClick={() => onChooseSubSection('online')}
             highlighted
-            disabled={!isOnline}
+            disabled={browserApp || !isOnline}
             id="publish-ios-cloud"
           />
           <SectionLine

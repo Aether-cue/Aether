@@ -54,6 +54,7 @@ import { textEllipsisStyle } from '../UI/TextEllipsis';
 import FileWithLines from '../UI/CustomSvgIcons/FileWithLines';
 import TextButton from '../UI/TextButton';
 import { getRelativeOrAbsoluteDisplayDate } from '../Utils/DateDisplay';
+import Window from '../Utils/Window';
 
 // It's important to use remote and not electron for folder actions,
 // otherwise they will be opened in the background.
@@ -631,6 +632,31 @@ const GameDashboardCard = ({
                     onOpenGameManager({ game, widgetToScrollTo: 'projects' })
                 : // $FlowFixMe[incompatible-type]
                   undefined,
+            });
+          }
+
+          if (
+            Window.isInWebApp() &&
+            projectsList.length === 1 &&
+            projectsList[0].storageProviderName === 'BrowserLocalStorage'
+          ) {
+            actions.push({
+              label: i18n._(t`Export (Project)`),
+              click: async () => {
+                try {
+                  const {
+                    downloadStoredBrowserLocalProjectArchive,
+                  } = await import('../ProjectsStorage/BrowserLocalStorageProvider/BrowserLocalProjectArchiveDownload');
+                  await downloadStoredBrowserLocalProjectArchive(
+                    projectsList[0].fileMetadata
+                  );
+                } catch (error) {
+                  showAlert({
+                    title: t`Unable to export the project`,
+                    message: t`An error occurred while preparing the project ZIP.`,
+                  });
+                }
+              },
             });
           }
 

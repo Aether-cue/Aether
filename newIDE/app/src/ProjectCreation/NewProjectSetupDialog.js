@@ -269,18 +269,30 @@ const NewProjectSetupDialog = ({
   const newProjectsDefaultFolder = app
     ? findEmptyPathInWorkspaceFolder(app, values.newProjectsDefaultFolder || '')
     : '';
+  const storageProvidersForCreation = Window.isInWebApp()
+    ? storageProviders.filter(
+        ({ internalName }) => internalName === 'BrowserLocalStorage'
+      )
+    : storageProviders;
   const [
     storageProviderForCreation,
     setStorageProviderForCreation,
   ] = React.useState<StorageProvider>(
     (): StorageProvider => {
-      const localFileStorageProvider = storageProviders.find(
+      const browserLocalStorageProvider = storageProvidersForCreation.find(
+        ({ internalName }) => internalName === 'BrowserLocalStorage'
+      );
+      if (Window.isInWebApp() && browserLocalStorageProvider) {
+        return browserLocalStorageProvider;
+      }
+
+      const localFileStorageProvider = storageProvidersForCreation.find(
         ({ internalName }) => internalName === 'LocalFile'
       );
-      const cloudStorageProvider = storageProviders.find(
+      const cloudStorageProvider = storageProvidersForCreation.find(
         ({ internalName }) => internalName === 'Cloud'
       );
-      const preferredStorageProvider = storageProviders.find(
+      const preferredStorageProvider = storageProvidersForCreation.find(
         ({ internalName }) =>
           internalName === values.newProjectsDefaultStorageProviderName
       );
@@ -461,10 +473,11 @@ const NewProjectSetupDialog = ({
     !!selectedGameTemplatePurchaseUsageType;
 
   // On the local app, prefer to always have something saved so that the user is not blocked.
-  // On the web-app, allow to create a project without saving it, unless a private game template is selected
-  // (as it requires to save the project to the cloud to be able to use it).
+  // The web editor requires new projects to be stored locally in the browser.
   const shouldAllowCreatingProjectWithoutSaving =
-    !electron && !selectedPrivateGameTemplateListingData;
+    !Window.isInWebApp() &&
+    !electron &&
+    !selectedPrivateGameTemplateListingData;
 
   const shouldAllowCreatingProject =
     !isLoading &&
@@ -852,7 +865,7 @@ const NewProjectSetupDialog = ({
                   onChange={(e, i, newValue: string) => {
                     setNewProjectsDefaultStorageProviderName(newValue);
                     const newStorageProvider =
-                      storageProviders.find(
+                      storageProvidersForCreation.find(
                         ({ internalName }) => internalName === newValue
                       ) || emptyStorageProvider;
                     setStorageProviderForCreation(newStorageProvider);
@@ -862,7 +875,7 @@ const NewProjectSetupDialog = ({
                     setSaveAsLocation(null);
                   }}
                 >
-                  {storageProviders
+                  {storageProvidersForCreation
                     // Filter out storage providers who are supposed to be used for storage initially
                     // (for example: the "URL" storage provider, which is read only,
                     // or the "DownloadFile" storage provider, which is not a persistent storage).
@@ -878,13 +891,15 @@ const NewProjectSetupDialog = ({
                         disabled={availableStorageProvider.disabled}
                       />
                     ))}
-                  {!electron && !isNativeMobileApp() && (
-                    <SelectOption
-                      value={'FakeLocalFile'}
-                      label={t`Save on your computer: download GDevelop desktop app`}
-                      disabled
-                    />
-                  )}
+                  {!Window.isInWebApp() &&
+                    !electron &&
+                    !isNativeMobileApp() && (
+                      <SelectOption
+                        value={'FakeLocalFile'}
+                        label={t`Save on your computer: download GDevelop desktop app`}
+                        disabled
+                      />
+                    )}
                   {shouldAllowCreatingProjectWithoutSaving && (
                     <SelectOption
                       value={emptyStorageProvider.internalName}

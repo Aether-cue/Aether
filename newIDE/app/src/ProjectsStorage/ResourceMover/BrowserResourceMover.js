@@ -6,14 +6,16 @@ import {
   type MoveAllProjectResourcesFunction,
 } from './index';
 import CloudStorageProvider from '../CloudStorageProvider';
+import BrowserLocalStorageProvider from '../BrowserLocalStorageProvider';
 import UrlStorageProvider from '../UrlStorageProvider';
 import DownloadFileStorageProvider from '../DownloadFileStorageProvider';
 import { moveUrlResourcesToCloudProject } from '../CloudStorageProvider/CloudResourceMover';
 
-const moveNothing = async () => {
-  return {
+const moveNothing: MoveAllProjectResourcesFunction = async () => {
+  const result: MoveAllProjectResourcesResult = {
     erroredResources: [],
   };
+  return result;
 };
 
 const movers: {
@@ -44,6 +46,14 @@ const movers: {
   // $FlowFixMe[incompatible-type]
   [`${UrlStorageProvider.internalName}=>${
     DownloadFileStorageProvider.internalName
+  }`]: moveNothing,
+
+  // Browser-local saves package any in-memory resources as part of the archive.
+  [`${UrlStorageProvider.internalName}=>${
+    BrowserLocalStorageProvider.internalName
+  }`]: moveNothing,
+  [`${BrowserLocalStorageProvider.internalName}=>${
+    BrowserLocalStorageProvider.internalName
   }`]: moveNothing,
 };
 

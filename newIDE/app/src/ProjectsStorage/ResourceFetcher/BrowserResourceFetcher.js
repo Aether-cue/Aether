@@ -7,6 +7,8 @@ import {
 } from './index';
 import CloudStorageProvider from '../CloudStorageProvider';
 import { moveUrlResourcesToCloudFilesIfPrivate } from '../CloudStorageProvider/CloudResourceFetcher';
+import BrowserLocalStorageProvider from '../BrowserLocalStorageProvider';
+import { fetchBrowserLocalProjectResources } from '../BrowserLocalStorageProvider/BrowserLocalProjectResourceFetcher';
 import UrlStorageProvider from '../UrlStorageProvider';
 import { fetchRelativeResourcesToFullUrls } from '../UrlStorageProvider/UrlResourceFetcher';
 
@@ -17,6 +19,9 @@ const fetchers: {
   // private URLs by downloading them and reuploading them to the cloud.
   // $FlowFixMe[incompatible-type]
   [CloudStorageProvider.internalName]: moveUrlResourcesToCloudFilesIfPrivate,
+  // Locally saved browser projects restore binary resources from IndexedDB.
+  // $FlowFixMe[incompatible-type]
+  [BrowserLocalStorageProvider.internalName]: fetchBrowserLocalProjectResources,
   // The URL storage consider relative resources to be relative to the project
   // URL. This allows to open local projects uploaded to GitHub for example.
   // $FlowFixMe[incompatible-type]

@@ -35,6 +35,7 @@ import ContextMenu, {
 import type { ClientCoordinates } from '../../../../Utils/UseLongTouch';
 import PreferencesContext from '../../../Preferences/PreferencesContext';
 import useAlertDialog from '../../../../UI/Alert/useAlertDialog';
+import Window from '../../../../Utils/Window';
 // It's important to use remote and not electron for folder actions,
 // otherwise they will be opened in the background.
 // See https://github.com/electron/electron/issues/4349#issuecomment-777475765
@@ -106,7 +107,24 @@ const ProjectFileList = ({
     lastModifiedInfoByProjectId,
     setLastModifiedInfoByProjectId,
   ] = React.useState({});
-  const { showConfirmation } = useAlertDialog();
+  const { showAlert, showConfirmation } = useAlertDialog();
+
+  const onExportBrowserLocalProject = React.useCallback(
+    async (file: FileMetadataAndStorageProviderName) => {
+      try {
+        const {
+          downloadStoredBrowserLocalProjectArchive,
+        } = await import('../../../../ProjectsStorage/BrowserLocalStorageProvider/BrowserLocalProjectArchiveDownload');
+        await downloadStoredBrowserLocalProjectArchive(file.fileMetadata);
+      } catch (error) {
+        showAlert({
+          title: t`Unable to export the project`,
+          message: t`An error occurred while preparing the project ZIP.`,
+        });
+      }
+    },
+    [showAlert]
+  );
 
   // Look at projects where lastCommittedBy is not the current user, and fetch
   // public profiles of the users that have modified them.
@@ -193,6 +211,15 @@ const ProjectFileList = ({
         ]
       );
     } else {
+      if (
+        Window.isInWebApp() &&
+        file.storageProviderName === 'BrowserLocalStorage'
+      ) {
+        actions.push({
+          label: i18n._(t`Export (Project)`),
+          click: () => onExportBrowserLocalProject(file),
+        });
+      }
       actions.push(
         // $FlowFixMe[incompatible-type]
         { type: 'separator' },

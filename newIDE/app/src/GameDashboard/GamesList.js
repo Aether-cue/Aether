@@ -49,6 +49,9 @@ import optionalRequire from '../Utils/OptionalRequire';
 import TextButton from '../UI/TextButton';
 import Skeleton from '@material-ui/lab/Skeleton';
 import PreferencesContext from '../MainFrame/Preferences/PreferencesContext';
+import Upload from '../UI/CustomSvgIcons/Upload';
+import Window from '../Utils/Window';
+import { showErrorBox } from '../UI/Messages/MessageBox';
 const electron = optionalRequire('electron');
 
 const isDesktop = !!electron;
@@ -360,6 +363,38 @@ const GamesList = ({
 
   const { isMobile } = useResponsiveWindowSize();
   const gameThumbnailWidth = getThumbnailWidth({ isMobile });
+  const importProjectInputRef = React.useRef<?HTMLInputElement>(null);
+  const [isImportingProject, setIsImportingProject] = React.useState(false);
+
+  const onImportBrowserLocalProject = React.useCallback(
+    async (event: SyntheticInputEvent<HTMLInputElement>) => {
+      const input = event.currentTarget;
+      const file = input.files && input.files[0];
+      input.value = '';
+      if (!file) return;
+
+      setIsImportingProject(true);
+      try {
+        const {
+          importBrowserLocalProjectArchive,
+        } = await import('../ProjectsStorage/BrowserLocalStorageProvider');
+        const fileMetadata = await importBrowserLocalProjectArchive(file);
+        await onOpenProject({
+          fileMetadata,
+          storageProviderName: 'BrowserLocalStorage',
+        });
+      } catch (rawError) {
+        showErrorBox({
+          message: 'Unable to import this project archive.',
+          rawError,
+          errorId: 'browser-local-project-import-error',
+        });
+      } finally {
+        setIsImportingProject(false);
+      }
+    },
+    [onOpenProject]
+  );
 
   const allRecentProjectFiles = useProjectsListFor(null);
   const activeDashboardItems: ?(DashboardItem[]) = React.useMemo(
@@ -576,6 +611,28 @@ const GamesList = ({
         id="home-create-project-button"
         disabled={disabled}
       />
+      {Window.isInWebApp() && (
+        <>
+          <RaisedButton
+            label={
+              isMobile ? <Trans>Import</Trans> : <Trans>Import project</Trans>
+            }
+            icon={<Upload />}
+            disabled={disabled || isImportingProject}
+            onClick={() => {
+              if (importProjectInputRef.current)
+                importProjectInputRef.current.click();
+            }}
+          />
+          <input
+            ref={importProjectInputRef}
+            type="file"
+            accept=".zip,application/zip"
+            style={{ display: 'none' }}
+            onChange={onImportBrowserLocalProject}
+          />
+        </>
+      )}
       {shouldShowOpenProject && (
         <TextButton
           label={isMobile ? <Trans>Open</Trans> : <Trans>Open a project</Trans>}

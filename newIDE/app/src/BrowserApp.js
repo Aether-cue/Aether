@@ -24,6 +24,7 @@ import { makeBrowserSWEventsFunctionCodeWriter } from './EventsFunctionsExtensio
 import { makeBrowserS3EventsFunctionCodeWriter } from './EventsFunctionsExtensionsLoader/CodeWriters/BrowserS3EventsFunctionCodeWriter';
 import Providers from './MainFrame/Providers';
 import ProjectStorageProviders from './ProjectsStorage/ProjectStorageProviders';
+import BrowserLocalStorageProvider from './ProjectsStorage/BrowserLocalStorageProvider';
 import UrlStorageProvider from './ProjectsStorage/UrlStorageProvider';
 import DownloadFileStorageProvider from './ProjectsStorage/DownloadFileStorageProvider';
 import BrowserResourceMover from './ProjectsStorage/ResourceMover/BrowserResourceMover';
@@ -36,7 +37,9 @@ import { ensureBrowserSWPreviewSession } from './ExportAndShare/BrowserExporters
 export const create = (authentication: ?Authentication): React.Node => {
   Window.setUpContextMenu();
   if (authentication) {
-    authentication.setLoginProvider(new BrowserLoginProvider(authentication.auth));
+    authentication.setLoginProvider(
+      new BrowserLoginProvider(authentication.auth)
+    );
   }
 
   let app = null;
@@ -66,8 +69,12 @@ export const create = (authentication: ?Authentication): React.Node => {
       {({ i18n }) => (
         <ProjectStorageProviders
           appArguments={appArguments}
-          storageProviders={[UrlStorageProvider, DownloadFileStorageProvider]}
-          defaultStorageProvider={UrlStorageProvider}
+          storageProviders={[
+            BrowserLocalStorageProvider,
+            UrlStorageProvider,
+            DownloadFileStorageProvider,
+          ]}
+          defaultStorageProvider={BrowserLocalStorageProvider}
         >
           {({
             getStorageProviderOperations,
@@ -99,6 +106,7 @@ export const create = (authentication: ?Authentication): React.Node => {
                   manualExporters={browserManualExporters}
                   onlineWebExporter={browserOnlineWebExporter}
                   allExportersRequireOnline
+                  browserApp
                   fileMetadata={props.fileMetadata}
                   storageProvider={props.storageProvider}
                   initialTab={props.initialTab}

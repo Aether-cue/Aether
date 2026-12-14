@@ -14,6 +14,7 @@ export default ({
   name: t`Download a copy`,
   renderIcon: props => <Download fontSize={props.size} />,
   hiddenInOpenDialog: true,
+  hiddenInSaveDialog: true,
   createOperations: ({ setDialog, closeDialog }) => ({
     onSaveProjectAs: async (
       project: gdProject,

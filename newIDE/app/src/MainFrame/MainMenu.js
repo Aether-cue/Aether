@@ -40,6 +40,7 @@ export type MainMenuCallbacks = {|
   onCloseProject: () => Promise<boolean>,
   onCloseApp: () => void,
   onExportProject: () => void,
+  onExportProjectArchive: () => void,
   onInviteCollaborators: () => void,
   onCreateProject: () => void,
   onOpenProjectManager: (open?: boolean) => void,
@@ -68,6 +69,7 @@ export type MainMenuEvent =
   | 'main-menu-close'
   | 'main-menu-close-app'
   | 'main-menu-export'
+  | 'main-menu-export-project'
   | 'main-menu-invite-collaborators'
   | 'main-menu-create-project'
   | 'main-menu-create-blank'
@@ -96,6 +98,7 @@ const getMainMenuEventCallback = (
     'main-menu-close': callbacks.onCloseProject,
     'main-menu-close-app': callbacks.onCloseApp,
     'main-menu-export': callbacks.onExportProject,
+    'main-menu-export-project': callbacks.onExportProjectArchive,
     'main-menu-invite-collaborators': callbacks.onInviteCollaborators,
     'main-menu-create-project': callbacks.onCreateProject,
     'main-menu-open-project-manager': callbacks.onOpenProjectManager,
@@ -187,6 +190,15 @@ export const buildMainMenuDeclarativeTemplate = ({
         onClickSendEvent: 'main-menu-export',
         enabled: !!project,
       },
+      ...(Window.isInWebApp()
+        ? [
+            {
+              label: i18n._(t`Export (Project)`),
+              onClickSendEvent: 'main-menu-export-project',
+              enabled: !!project,
+            },
+          ]
+        : []),
       { type: 'separator' },
       {
         label: i18n._(t`Close Project`),

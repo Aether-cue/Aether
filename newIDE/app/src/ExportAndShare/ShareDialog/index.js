@@ -12,6 +12,8 @@ import { Tabs } from '../../UI/Tabs';
 import InviteHome from './InviteHome';
 import { useResponsiveWindowSize } from '../../UI/Responsive/ResponsiveWindowMeasurer';
 import TextButton from '../../UI/TextButton';
+import AlertMessage from '../../UI/AlertMessage';
+import ComingSoonLabel from './ComingSoonLabel';
 import useAlertDialog from '../../UI/Alert/useAlertDialog';
 import PreferencesContext from '../../MainFrame/Preferences/PreferencesContext';
 import { type FileMetadata, type StorageProvider } from '../../ProjectsStorage';
@@ -93,6 +95,7 @@ type Props = {|
   manualExporters: ?Array<Exporter>,
   // GDevelop's game platform exporter.
   onlineWebExporter: Exporter,
+  browserApp?: boolean,
   /**
    * If true, all exporters will be disabled if the user is offline.
    * This is mainly helpful on browser, where we need to download resources
@@ -111,6 +114,7 @@ const ShareDialog = ({
   automatedExporters,
   manualExporters,
   onlineWebExporter,
+  browserApp,
   initialTab,
   fileMetadata,
   storageProvider,
@@ -264,7 +268,13 @@ const ShareDialog = ({
             },
             {
               value: 'invite',
-              label: <Trans>Invite</Trans>,
+              label: browserApp ? (
+                <React.Fragment>
+                  <Trans>Invite</Trans> — <ComingSoonLabel />
+                </React.Fragment>
+              ) : (
+                <Trans>Invite</Trans>
+              ),
               id: 'invite-tab',
               disabled: isNavigationDisabled,
             },
@@ -273,7 +283,12 @@ const ShareDialog = ({
       }
       flexColumnBody
     >
-      {currentTab === 'invite' && (
+      {currentTab === 'invite' && browserApp && (
+        <AlertMessage kind="info">
+          <ComingSoonLabel />
+        </AlertMessage>
+      )}
+      {currentTab === 'invite' && !browserApp && (
         <InviteHome
           cloudProjectId={
             storageProvider.internalName === 'Cloud' && fileMetadata
@@ -298,6 +313,7 @@ const ShareDialog = ({
           chosenSubSection={chosenExporterSubSection}
           allExportersRequireOnline={allExportersRequireOnline}
           showOnlineWebExporterOnly={showOnlineWebExporterOnly}
+          browserApp={browserApp}
         />
       )}
       {gameAndBuildsManager.game && (
