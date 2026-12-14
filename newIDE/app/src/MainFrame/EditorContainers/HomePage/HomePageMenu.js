@@ -126,9 +126,7 @@ export const getTabsToDisplay = ({
     !shouldHideClassroomTab(limits) && !isNativeMobileApp();
   // $FlowFixMe[incompatible-type]
   const tabs: HomeTab[] = isWebApp
-    ? displayShopTab
-      ? ['create', 'shop']
-      : ['create']
+    ? ['create']
     : [
         'learn',
         'create',

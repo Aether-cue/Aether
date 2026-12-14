@@ -66,7 +66,7 @@ const getRequestedTab = (routeArguments: RouteArguments): HomeTab | null => {
     routeArguments['initial-dialog'] === 'asset-store' || // Compatibility with old links
     routeArguments['initial-dialog'] === 'store' // New way of opening the store
   ) {
-    return 'shop';
+    return Window.isInWebApp() ? 'create' : 'shop';
   } else if (
     [
       'games-dashboard',
@@ -389,6 +389,18 @@ export const HomePage: React.ComponentType<Props> = React.memo<Props>(
 
           if (!requestedTab) return;
 
+          const isStoreRoute =
+            routeArguments['initial-dialog'] === 'asset-store' ||
+            routeArguments['initial-dialog'] === 'store';
+          if (Window.isInWebApp() && isStoreRoute) {
+            removeRouteArguments([
+              'asset-pack',
+              'game-template',
+              'bundle',
+              'bundle-category',
+            ]);
+          }
+
           setActiveTab(requestedTab);
           if (requestedTab === 'create' && routeArguments['new-project']) {
             onOpenNewProjectSetupDialog();
@@ -691,7 +703,7 @@ export const HomePage: React.ComponentType<Props> = React.memo<Props>(
                       gamesPlatformFrameTools={gamesPlatformFrameTools}
                     />
                   )}
-                  {activeTab === 'shop' && (
+                  {activeTab === 'shop' && !Window.isInWebApp() && (
                     <StoreSection
                       project={project}
                       resourceManagementProps={resourceManagementProps}
@@ -740,7 +752,9 @@ export const HomePage: React.ComponentType<Props> = React.memo<Props>(
                   onOpenAbout={onOpenAbout}
                 />
               </div>
-              <ClaimableProductsDialogContainer isActive={isActive} />
+              {!Window.isInWebApp() && (
+                <ClaimableProductsDialogContainer isActive={isActive} />
+              )}
             </TeamProvider>
           )}
         </I18n>

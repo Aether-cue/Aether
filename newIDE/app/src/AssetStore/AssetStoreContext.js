@@ -303,6 +303,8 @@ export const AssetStoreStateProvider = ({
   const lastFetchIndex = React.useRef<number>(0);
   const fetchAssetsAndFilters = React.useCallback(
     () => {
+      if (Window.isInWebApp()) return;
+
       (async () => {
         lastFetchIndex.current++;
         const fetchIndex = lastFetchIndex.current;

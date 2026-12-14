@@ -61,12 +61,12 @@ describe('HomePageMenu', () => {
       expect(tabs.map(tab => tab.tab)).toEqual(['learn', 'create']);
     });
 
-    test('Web app only displays create and the free-asset shop', () => {
+    test('Web app only displays create', () => {
       mockFn(isNativeMobileApp).mockReturnValue(false);
 
       const tabs = getTabsToDisplay({ limits: null, isWebApp: true });
 
-      expect(tabs.map(tab => tab.tab)).toEqual(['create', 'shop']);
+      expect(tabs.map(tab => tab.tab)).toEqual(['create']);
     });
   });
 });

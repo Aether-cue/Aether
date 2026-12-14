@@ -8,6 +8,7 @@ import { t } from '@lingui/macro';
 import { getProduct } from './GDevelopServices/Shop';
 import useAlertDialog from '../UI/Alert/useAlertDialog';
 import GDevelopThemeContext from '../UI/Theme/GDevelopThemeContext';
+import Window from './Window';
 import { type OpenAskAiOptions } from '../AiGeneration/Utils';
 import { CreditsPackageStoreContext } from '../AssetStore/CreditsPackages/CreditsPackageStoreContext';
 
@@ -49,6 +50,31 @@ const useOpenInitialDialog = ({
   React.useEffect(
     () => {
       async function openCorrespondingDialog() {
+        if (
+          Window.isInWebApp() &&
+          [
+            'profile',
+            'signup',
+            'subscription',
+            'standalone',
+            'credits-purchase',
+          ].includes(routeArguments['initial-dialog'])
+        ) {
+          removeRouteArguments([
+            'initial-dialog',
+            'recommended-plan-id',
+            'coupon-code',
+            'purchase-id',
+            'claimable-token',
+            'asset-pack',
+            'game-template',
+            'bundle',
+            'bundle-category',
+            'product-id',
+          ]);
+          return;
+        }
+
         switch (routeArguments['initial-dialog']) {
           case 'subscription':
             const recommendedPlanId =
