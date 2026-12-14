@@ -455,7 +455,7 @@ const CoursePage = ({
                       <Spacer />
                       {tableOfContent}
                     </Paper>
-                    {!isStudentAccount && (
+                    {!isStudentAccount && !Window.isInWebApp() && (
                       <Paper
                         background="light"
                         style={styles.askAQuestionContainer}

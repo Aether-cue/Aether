@@ -2,7 +2,7 @@
 import * as React from 'react';
 import optionalRequire from './OptionalRequire';
 import URLSearchParams from 'url-search-params';
-import { isWindows } from './Platform';
+import { isNativeMobileApp, isWindows } from './Platform';
 import debounce from 'lodash/debounce';
 import { hexToRGBColor, isLightRgbColor } from './ColorTransformer';
 const electron = optionalRequire('electron');
@@ -249,6 +249,11 @@ export default class Window {
   static isRunningCommandFromCli(): boolean {
     const args = Window.getArguments();
     return !!args['run-command'];
+  }
+
+  /** True when the app is running in a browser, rather than Electron or mobile. */
+  static isInWebApp(): boolean {
+    return !electron && !isNativeMobileApp();
   }
 
   /**

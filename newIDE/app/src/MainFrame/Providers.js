@@ -47,6 +47,7 @@ import { Resource3DPreviewProvider } from '../ResourcesList/ResourcePreview/Reso
 import { AiRequestProvider } from '../AiGeneration/AiRequestContext';
 import { LiveMcpServerProvider } from '../LiveMcpServer/LiveMcpServerContext';
 import ExtensionChangesToKeepProvider from '../AssetStore/ExtensionStore/ExtensionChangesToKeep/ExtensionChangesToKeepProvider';
+import Window from '../Utils/Window';
 
 type Props = {|
   authentication: Authentication,
@@ -58,6 +59,15 @@ type Props = {|
     i18n: I18nType,
   |}) => React.Node,
 |};
+
+const PlatformAwareAiRequestProvider = ({
+  children,
+}: {| children: React.Node |}): React.Node =>
+  Window.isInWebApp() ? (
+    children
+  ) : (
+    <AiRequestProvider>{children}</AiRequestProvider>
+  );
 
 /**
  * Wrap the children with Drag and Drop, Material UI theme and i18n React providers,
@@ -130,7 +140,7 @@ const Providers = ({
                                                                     <AnnouncementsFeedStateProvider>
                                                                       <PrivateAssetsAuthorizationProvider>
                                                                         <Resource3DPreviewProvider>
-                                                                          <AiRequestProvider>
+                                                                          <PlatformAwareAiRequestProvider>
                                                                             <LiveMcpServerProvider>
                                                                               <ExtensionChangesToKeepProvider>
                                                                                 {children(
@@ -140,7 +150,7 @@ const Providers = ({
                                                                                 )}
                                                                               </ExtensionChangesToKeepProvider>
                                                                             </LiveMcpServerProvider>
-                                                                          </AiRequestProvider>
+                                                                          </PlatformAwareAiRequestProvider>
                                                                         </Resource3DPreviewProvider>
                                                                       </PrivateAssetsAuthorizationProvider>
                                                                     </AnnouncementsFeedStateProvider>

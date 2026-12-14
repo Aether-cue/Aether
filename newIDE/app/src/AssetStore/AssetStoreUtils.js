@@ -4,6 +4,7 @@ import {
   type PublicAssetPacks,
   type PrivateAssetPack,
   type PublicAssetPack,
+  type AssetShortHeader,
 } from '../Utils/GDevelopServices/Asset';
 import {
   type PrivateAssetPackListingData,
@@ -20,6 +21,40 @@ import {
   BundleTile,
 } from './ShopTiles';
 import { mergeArraysPerGroup } from '../Utils/Array';
+
+export const isPublicAssetPackFree = (
+  publicAssetPack: PublicAssetPack
+): boolean => !publicAssetPack.userFriendlyPrice;
+
+type SellableListingData = {
+  prices: Array<{ value: number }>,
+  creditPrices?: Array<{ amount: number }>,
+};
+
+export const isSellableListingFree = (
+  listingData: SellableListingData
+): boolean =>
+  !listingData.prices.some(price => price.value > 0) &&
+  !(listingData.creditPrices || []).some(price => price.amount > 0);
+
+export const isPrivateAssetPackFree = (
+  privateAssetPackListingData: PrivateAssetPackListingData
+): boolean => isSellableListingFree(privateAssetPackListingData);
+
+export const filterAssetsFromPaidPublicAssetPacks = (
+  assetShortHeaders: Array<AssetShortHeader>,
+  publicAssetPacks: PublicAssetPacks
+): Array<AssetShortHeader> => {
+  const paidAssetPackTags = new Set(
+    publicAssetPacks.starterPacks
+      .filter(publicAssetPack => !isPublicAssetPackFree(publicAssetPack))
+      .map(publicAssetPack => publicAssetPack.tag)
+  );
+  return assetShortHeaders.filter(assetShortHeader => {
+    const assetPackTag = assetShortHeader.tags[0];
+    return !assetPackTag || !paidAssetPackTags.has(assetPackTag);
+  });
+};
 
 /**
  * A simple slug generator that allows to link to asset packs on

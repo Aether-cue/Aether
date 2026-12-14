@@ -39,6 +39,7 @@ import { AiRequestContext } from './AiRequestContext';
 import { getAiConfigurationPresetsWithAvailability } from './AiConfiguration';
 import { type CreateProjectResult } from '../Utils/UseCreateProject';
 import { SubscriptionContext } from '../Profile/Subscription/SubscriptionContext';
+import Window from '../Utils/Window';
 import {
   useProcessFunctionCalls,
   useRefreshLimits,
@@ -227,9 +228,10 @@ export const AskAiStandAloneForm = ({
   const [isSendingUserMessage, setIsSendingUserMessage] = React.useState(false);
 
   const hideAskAi =
-    !!limits &&
-    !!limits.capabilities.classrooms &&
-    limits.capabilities.classrooms.hideAskAi;
+    Window.isInWebApp() ||
+    (!!limits &&
+      !!limits.capabilities.classrooms &&
+      limits.capabilities.classrooms.hideAskAi);
 
   const availableCredits = limits ? limits.credits.userBalance.amount : 0;
   const quota =

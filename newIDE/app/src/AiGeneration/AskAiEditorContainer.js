@@ -1,5 +1,6 @@
 // @flow
 import * as React from 'react';
+import Window from '../Utils/Window';
 import { type I18n as I18nType } from '@lingui/core';
 import { type MessageDescriptor } from '../Utils/i18n/MessageDescriptor.flow';
 import { exceptionallyGuardAgainstDeadObject } from '../Utils/IsNullPtr';
@@ -603,9 +604,10 @@ export const AskAiEditor: React.ComponentType<Props> = React.memo<Props>(
       );
 
       const hideAskAi =
-        !!limits &&
-        !!limits.capabilities.classrooms &&
-        limits.capabilities.classrooms.hideAskAi;
+        Window.isInWebApp() ||
+        (!!limits &&
+          !!limits.capabilities.classrooms &&
+          limits.capabilities.classrooms.hideAskAi);
       // Close the tab if it was opened before knowing AI is disabled for this student.
       React.useEffect(
         () => {

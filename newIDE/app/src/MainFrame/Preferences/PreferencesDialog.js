@@ -171,13 +171,17 @@ const sections: Array<PreferencesSection> = [
       <SceneIcon fontSize={fontSize} color={color} />
     ),
   },
-  {
-    name: 'ask-ai',
-    label: t`Ask AI`,
-    getIcon: ({ color, fontSize }) => (
-      <RobotFaceIcon fontSize={fontSize} color={color} />
-    ),
-  },
+  ...(Window.isInWebApp()
+    ? []
+    : [
+        {
+          name: 'ask-ai',
+          label: t`Ask AI`,
+          getIcon: ({ color, fontSize }) => (
+            <RobotFaceIcon fontSize={fontSize} color={color} />
+          ),
+        },
+      ]),
   {
     name: 'extensions',
     label: t`Extensions`,
@@ -1188,6 +1192,7 @@ const PreferencesDialog = ({
           ],
         };
       case 'ask-ai':
+        if (Window.isInWebApp()) return { settings: [] };
         return {
           settings: [
             {

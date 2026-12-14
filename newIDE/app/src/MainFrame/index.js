@@ -1195,9 +1195,10 @@ const MainFrame = (props: Props): React.MixedElement => {
   useDiscordRichPresence(currentProject);
 
   const hideAskAi =
-    !!authenticatedUser.limits &&
-    !!authenticatedUser.limits.capabilities.classrooms &&
-    authenticatedUser.limits.capabilities.classrooms.hideAskAi;
+    Window.isInWebApp() ||
+    (!!authenticatedUser.limits &&
+      !!authenticatedUser.limits.capabilities.classrooms &&
+      authenticatedUser.limits.capabilities.classrooms.hideAskAi);
 
   const openAskAi = React.useCallback(
     (options: ?OpenAskAiOptions) => {

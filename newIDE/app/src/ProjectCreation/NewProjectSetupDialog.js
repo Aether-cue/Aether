@@ -71,6 +71,7 @@ import { isNativeMobileApp } from '../Utils/Platform';
 import { AskAiStandAloneForm } from '../AiGeneration/AskAiStandAloneForm';
 import { type OpenAskAiOptions } from '../AiGeneration/Utils';
 import { AiRequestContext } from '../AiGeneration/AiRequestContext';
+import Window from '../Utils/Window';
 
 const electron = optionalRequire('electron');
 const remote = optionalRequire('@electron/remote');
@@ -234,9 +235,10 @@ const NewProjectSetupDialog = ({
   );
   const { limits } = authenticatedUser;
   const isAskAiHiddenByClassroom =
-    !!limits &&
-    !!limits.capabilities.classrooms &&
-    limits.capabilities.classrooms.hideAskAi;
+    Window.isInWebApp() ||
+    (!!limits &&
+      !!limits.capabilities.classrooms &&
+      limits.capabilities.classrooms.hideAskAi);
   const isAskAiStandAloneFormHidden =
     isAskAiHiddenByClassroom ||
     !!values.hiddenAskAiStandAloneForms[

@@ -393,7 +393,7 @@ const MainPage = ({
                   cellHeight="auto"
                   spacing={ITEMS_SPACING * 2}
                 >
-                  {!isStudentAccount && (
+                  {!isStudentAccount && !Window.isInWebApp() && (
                     <GridListTile
                       cols={1}
                       style={{ background: 'transparent' }}

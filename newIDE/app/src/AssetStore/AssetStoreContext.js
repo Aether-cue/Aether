@@ -36,10 +36,14 @@ import {
 import { type ChosenCategory } from '../UI/Search/FiltersChooser';
 import AuthenticatedUserContext from '../Profile/AuthenticatedUserContext';
 import {
+  filterAssetsFromPaidPublicAssetPacks,
   getAssetPackFromUserFriendlySlug,
   getPrivateAssetPackListingDataFromUserFriendlySlug,
+  isPrivateAssetPackFree,
+  isPublicAssetPackFree,
 } from './AssetStoreUtils';
 import useAlertDialog from '../UI/Alert/useAlertDialog';
+import Window from '../Utils/Window';
 
 export type AssetFiltersState = {|
   animatedFilter: AnimatedAssetStoreSearchFilter,
@@ -315,19 +319,44 @@ export const AssetStoreStateProvider = ({
           const fetchedPrivateAssetPackListingDatas = await listListedPrivateAssetPacks();
           if (fetchIndex !== lastFetchIndex.current) return;
 
+          const freePublicAssetPacks = {
+            ...fetchedPublicAssetPacks,
+            starterPacks: fetchedPublicAssetPacks.starterPacks.filter(
+              isPublicAssetPackFree
+            ),
+          };
+          const freePublicAssetShortHeaders = filterAssetsFromPaidPublicAssetPacks(
+            fetchedPublicAssetShortHeaders,
+            fetchedPublicAssetPacks
+          );
+          const freePrivateAssetPackListingDatas = fetchedPrivateAssetPackListingDatas.filter(
+            isPrivateAssetPackFree
+          );
+          const publicAssetPacksToDisplay = Window.isInWebApp()
+            ? freePublicAssetPacks
+            : fetchedPublicAssetPacks;
+          const publicAssetShortHeadersToDisplay = Window.isInWebApp()
+            ? freePublicAssetShortHeaders
+            : fetchedPublicAssetShortHeaders;
+          const privateAssetPackListingDatasToDisplay = Window.isInWebApp()
+            ? freePrivateAssetPackListingDatas
+            : fetchedPrivateAssetPackListingDatas;
+
           console.info(
             `Loaded ${
-              fetchedPublicAssetShortHeaders
-                ? fetchedPublicAssetShortHeaders.length
+              publicAssetShortHeadersToDisplay
+                ? publicAssetShortHeadersToDisplay.length
                 : 0
             } assets from the asset store.`
           );
-          setPublicAssetPacks(fetchedPublicAssetPacks);
-          setPublicAssetShortHeaders(fetchedPublicAssetShortHeaders);
+          setPublicAssetPacks(publicAssetPacksToDisplay);
+          setPublicAssetShortHeaders(publicAssetShortHeadersToDisplay);
           setFilters(fetchedPublicFilters);
           setAuthors(fetchedAuthors);
           setLicenses(fetchedLicenses);
-          setPrivateAssetPackListingDatas(fetchedPrivateAssetPackListingDatas);
+          setPrivateAssetPackListingDatas(
+            privateAssetPackListingDatasToDisplay
+          );
         } catch (error) {
           if (fetchIndex !== lastFetchIndex.current) return;
           console.error(

@@ -12,12 +12,14 @@ import { AssetStoreNavigatorContext } from '../AssetStoreNavigator';
 import {
   getBundleListingDataFromCategory,
   getBundleListingDataFromUserFriendlySlug,
+  isSellableListingFree,
 } from '../AssetStoreUtils';
 import useAlertDialog from '../../UI/Alert/useAlertDialog';
 import { t } from '@lingui/macro';
 import { sendBundleInformationOpened } from '../../Utils/Analytics/EventSender';
 import { BUNDLES_FETCH_TIMEOUT } from '../../Utils/GlobalFetchTimeouts';
 import AuthenticatedUserContext from '../../Profile/AuthenticatedUserContext';
+import Window from '../../Utils/Window';
 
 const getBundleListingDataSearchTerms = (bundle: BundleListingData) =>
   bundle.name + '\n' + bundle.description + '\n' + bundle.categories.join('\n');
@@ -109,15 +111,20 @@ export const BundleStoreStateProvider = ({
 
         try {
           const fetchedBundleListingDatas = await listListedBundles();
+          const bundleListingDatasToDisplay = Window.isInWebApp()
+            ? fetchedBundleListingDatas.filter(isSellableListingFree)
+            : fetchedBundleListingDatas;
 
           console.info(
             `Loaded ${
-              fetchedBundleListingDatas ? fetchedBundleListingDatas.length : 0
+              bundleListingDatasToDisplay
+                ? bundleListingDatasToDisplay.length
+                : 0
             } bundles from the store.`
           );
 
-          setBundleListingDatas(fetchedBundleListingDatas);
-          const defaultTags = fetchedBundleListingDatas.reduce(
+          setBundleListingDatas(bundleListingDatasToDisplay);
+          const defaultTags = bundleListingDatasToDisplay.reduce(
             (
               allCategories: Array<string>,
               bundleListingData: BundleListingData

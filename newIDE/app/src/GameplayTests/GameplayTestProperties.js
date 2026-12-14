@@ -19,6 +19,7 @@ import PreviewIcon from '../UI/CustomSvgIcons/Preview';
 import CheckIcon from '../UI/CustomSvgIcons/Check';
 import CrossIcon from '../UI/CustomSvgIcons/Cross';
 import RobotIcon from '../ProjectCreation/RobotIcon';
+import Window from '../Utils/Window';
 import {
   type GameplayTestResult,
   type GameplayTestScope,
@@ -230,13 +231,15 @@ export const GameplayTestProperties = ({
                 </Text>
               </ColumnStackLayout>
             )}
-            <FlatButton
-              fullWidth
-              color="ai"
-              leftIcon={<RobotIcon size={16} />}
-              label={<Trans>Edit with AI</Trans>}
-              onClick={onEditWithAi}
-            />
+            {!Window.isInWebApp() && (
+              <FlatButton
+                fullWidth
+                color="ai"
+                leftIcon={<RobotIcon size={16} />}
+                label={<Trans>Edit with AI</Trans>}
+                onClick={onEditWithAi}
+              />
+            )}
           </ColumnStackLayout>
           <TopLevelCollapsibleSection
             title={<Trans>Description</Trans>}

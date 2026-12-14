@@ -79,7 +79,11 @@ export const useMcpServers = ({
     openAskAi,
   });
   const liveServerTools = React.useMemo(
-    () => [...lookupTools, ...projectCreationTools, ...aiRequestTools],
+    () => [
+      ...lookupTools,
+      ...projectCreationTools,
+      ...(Window.isInWebApp() ? [] : aiRequestTools),
+    ],
     [lookupTools, projectCreationTools, aiRequestTools]
   );
   const makeHandlers = React.useCallback(

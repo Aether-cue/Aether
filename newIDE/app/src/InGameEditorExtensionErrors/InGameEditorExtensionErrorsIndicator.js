@@ -14,6 +14,7 @@ import {
   getInGameEditorExtensionErrorOrigin,
 } from '.';
 import classes from './InGameEditorExtensionErrorsIndicator.module.css';
+import Window from '../Utils/Window';
 
 type Props = {|
   errors: Array<InGameEditorExtensionError>,
@@ -112,7 +113,7 @@ const InGameEditorExtensionErrorsIndicator = ({
                     onDismiss();
                   }}
                 />
-                {hasErrorsFixableByAi && (
+                {hasErrorsFixableByAi && !Window.isInWebApp() && (
                   <RaisedButton
                     color="ai"
                     label={<Trans>Ask the AI to fix</Trans>}

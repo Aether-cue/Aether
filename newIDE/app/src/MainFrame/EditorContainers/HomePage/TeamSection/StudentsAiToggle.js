@@ -5,6 +5,7 @@ import { I18n } from '@lingui/react';
 import { t } from '@lingui/macro';
 import { CompactToggleField } from '../../../../UI/CompactToggleField';
 import TeamContext from '../../../../Profile/Team/TeamContext';
+import Window from '../../../../Utils/Window';
 
 const StudentsAiToggle = (): React.Node => {
   const { team, onUpdateTeam } = React.useContext(TeamContext);
@@ -26,6 +27,8 @@ const StudentsAiToggle = (): React.Node => {
     },
     [onUpdateTeam]
   );
+
+  if (Window.isInWebApp()) return null;
 
   return (
     <I18n>

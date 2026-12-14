@@ -195,9 +195,10 @@ export default function TabsTitlebar({
   );
 
   const hideAskAi =
-    !!limits &&
-    !!limits.capabilities.classrooms &&
-    limits.capabilities.classrooms.hideAskAi;
+    Window.isInWebApp() ||
+    (!!limits &&
+      !!limits.capabilities.classrooms &&
+      limits.capabilities.classrooms.hideAskAi);
 
   const shouldDisplayAskAi =
     preferences.values.showAiAskButtonInTitleBar && displayAskAi && !hideAskAi;
