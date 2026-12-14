@@ -42,6 +42,10 @@ jobs:
         run: npm test -- --watchAll=false --runInBand --runTestsByPath src/MainFrame/EditorContainers/HomePage/HomePageMenu.spec.js src/AssetStore/AssetStoreUtils.spec.js
         working-directory: newIDE/app
 
+      - name: Test service worker navigation scope
+        run: node scripts/test-service-worker-scope.js
+        working-directory: newIDE/app
+
       - name: Build web app
         run: npm run build
         working-directory: newIDE/app
@@ -100,6 +104,12 @@ jobs:
                   raise RuntimeError("GitHub Pages returned its site-not-found page")
               if "gdevelop 5" not in lower_html or not re.search(r'id=["\']root["\']', html, re.I):
                   raise RuntimeError("The response is not the GDevelop app shell")
+
+              worker = get_text(urljoin(page_url, f"service-worker.js?verify={time.time_ns()}"))
+              if not re.search(r"new URL\(['\"]index\.html['\"],\s*self\.registration\.scope\)", worker):
+                  raise RuntimeError("The deployed service worker does not resolve the app shell under its scope")
+              if os.environ["GITHUB_SHA"] not in worker:
+                  raise RuntimeError("The deployed service worker is not from this commit")
 
               script_refs = re.findall(r'<script[^>]+src=["\']([^"\']+)', html, re.I)
               style_refs = re.findall(r'<link[^>]+href=["\']([^"\']+\.css(?:\?[^"\']*)?)', html, re.I)

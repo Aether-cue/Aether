@@ -293,8 +293,10 @@ if (workbox) {
   /* injection point for manifest files.  */
   workbox.precaching.precacheAndRoute([]);
 
-  /* custom cache rules*/
-  workbox.routing.registerNavigationRoute('/index.html', {
+  // Resolve the app shell under the worker's scope. An absolute /index.html
+  // points at the domain root and breaks deployments in a subdirectory.
+  const appShellUrl = new URL('index.html', self.registration.scope).href;
+  workbox.routing.registerNavigationRoute(appShellUrl, {
     blacklist: [/^\/_/, /\/[^\/]+\.[^\/]+$/, /^\/browser_sw_preview\//],
   });
 
