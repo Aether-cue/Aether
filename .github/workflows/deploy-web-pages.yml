@@ -39,7 +39,7 @@ jobs:
         working-directory: newIDE/app
 
       - name: Test home navigation tabs
-        run: npm test -- --watchAll=false --runInBand --runTestsByPath src/MainFrame/EditorContainers/HomePage/HomePageMenu.spec.js src/AssetStore/AssetStoreUtils.spec.js
+        run: npm test -- --watchAll=false --runInBand --runTestsByPath src/MainFrame/EditorContainers/HomePage/HomePageMenu.spec.js src/AssetStore/AssetStoreUtils.spec.js src/ExportAndShare/BrowserExporters/BrowserSWPreviewLauncher/BrowserSWPreviewIndexedDB.spec.js
         working-directory: newIDE/app
 
       - name: Test service worker navigation scope

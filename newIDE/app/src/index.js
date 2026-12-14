@@ -17,6 +17,7 @@ import { loadScript } from './Utils/LoadScript';
 import { showErrorBox } from './UI/Messages/MessageBox';
 import VersionMetadata from './Version/VersionMetadata';
 import { getThemeWindowBackgroundColor } from './UI/Theme';
+import { isNativeMobileApp } from './Utils/Platform';
 
 const GD_STARTUP_TIMES = global.GD_STARTUP_TIMES || [];
 
@@ -62,7 +63,8 @@ class Bootstrapper extends Component<{}, State> {
     App: null,
   };
   // $FlowFixMe[missing-local-annot]
-  authentication: ?Authentication = new Authentication();
+  authentication: ?Authentication =
+    electron || isNativeMobileApp() ? new Authentication() : null;
 
   componentDidMount() {
     installAnalyticsEvents();
@@ -117,17 +119,10 @@ class Bootstrapper extends Component<{}, State> {
             )
             .catch(this.handleEditorLoadError);
         } else {
-          const authentication = this.authentication;
-          if (!authentication) {
-            this.handleEditorLoadError(
-              new Error('Authentication is unavailable in the web app.')
-            );
-            return;
-          }
           import(/* webpackChunkName: "browser-app" */ './BrowserApp')
             .then(module =>
               this.setState({
-                App: module.create(authentication),
+                App: module.create(this.authentication),
                 loadingMessage: '',
               })
             )

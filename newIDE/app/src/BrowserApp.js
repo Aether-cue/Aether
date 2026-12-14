@@ -33,9 +33,11 @@ import BrowserEventsFunctionsExtensionWriter from './EventsFunctionsExtensionsLo
 import { isServiceWorkerSupported } from './ServiceWorkerSetup';
 import { ensureBrowserSWPreviewSession } from './ExportAndShare/BrowserExporters/BrowserSWPreviewLauncher/BrowserSWPreviewIndexedDB';
 
-export const create = (authentication: Authentication): React.Node => {
+export const create = (authentication: ?Authentication): React.Node => {
   Window.setUpContextMenu();
-  authentication.setLoginProvider(new BrowserLoginProvider(authentication.auth));
+  if (authentication) {
+    authentication.setLoginProvider(new BrowserLoginProvider(authentication.auth));
+  }
 
   let app = null;
   const appArguments = Window.getArguments();

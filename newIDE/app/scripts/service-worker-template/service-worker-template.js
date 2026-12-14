@@ -8,6 +8,8 @@ console.log('[ServiceWorker] Service worker file executed');
 
 const swURL = new URL(self.location.href);
 const isDev = swURL.searchParams.has('dev');
+const previewPath = new URL('browser_sw_preview/', self.registration.scope)
+  .pathname;
 
 // If updated, also update the BrowserSWIndexedDB module.
 const DB_NAME = 'gdevelop-browser-sw-preview';
@@ -160,8 +162,8 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
 
   // Check if this is a request for a browser SW preview file
-  if (url.pathname.startsWith('/browser_sw_preview/')) {
-    const relativePath = url.pathname.replace('/browser_sw_preview', '');
+  if (url.origin === self.location.origin && url.pathname.startsWith(previewPath)) {
+    const relativePath = url.pathname.slice(previewPath.length - 1);
 
     event.respondWith(
       (async () => {
@@ -296,8 +298,11 @@ if (workbox) {
   // Resolve the app shell under the worker's scope. An absolute /index.html
   // points at the domain root and breaks deployments in a subdirectory.
   const appShellUrl = new URL('index.html', self.registration.scope).href;
+  const previewPathRegex = new RegExp(
+    '^' + previewPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  );
   workbox.routing.registerNavigationRoute(appShellUrl, {
-    blacklist: [/^\/_/, /\/[^\/]+\.[^\/]+$/, /^\/browser_sw_preview\//],
+    blacklist: [/^\/_/, /\/[^\/]+\.[^\/]+$/, previewPathRegex],
   });
 
   // Cache resources from GDevelop cloudfront server (CORS enabled).

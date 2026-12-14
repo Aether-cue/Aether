@@ -44,8 +44,9 @@ const transactionToPromise = (transaction: IDBTransaction): Promise<void> => {
 };
 
 export const getBrowserSWPreviewRootUrl = (): string => {
-  const origin = window.location.origin;
-  return `${origin}/browser_sw_preview`;
+  const controller = navigator.serviceWorker && navigator.serviceWorker.controller;
+  const baseUrl = controller ? controller.scriptURL : window.location.href;
+  return new URL('browser_sw_preview', new URL('.', baseUrl)).href;
 };
 
 /**
