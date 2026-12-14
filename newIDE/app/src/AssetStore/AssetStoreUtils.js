@@ -21,6 +21,7 @@ import {
   BundleTile,
 } from './ShopTiles';
 import { mergeArraysPerGroup } from '../Utils/Array';
+import Window from '../Utils/Window';
 
 export const isPublicAssetPackFree = (
   publicAssetPack: PublicAssetPack
@@ -40,6 +41,20 @@ export const isSellableListingFree = (
 export const isPrivateAssetPackFree = (
   privateAssetPackListingData: PrivateAssetPackListingData
 ): boolean => isSellableListingFree(privateAssetPackListingData);
+
+export const isPrivateAssetPackClaimableForFree = (
+  privateAssetPackListingData: PrivateAssetPackListingData
+): boolean => {
+  if (!isPrivateAssetPackFree(privateAssetPackListingData)) return false;
+  if (!privateAssetPackListingData.prices.length) return false;
+
+  return privateAssetPackListingData.prices.every(({ usageType }) =>
+    privateAssetPackListingData.creditPrices.some(
+      creditPrice =>
+        creditPrice.usageType === usageType && creditPrice.amount === 0
+    )
+  );
+};
 
 export const filterAssetsFromPaidPublicAssetPacks = (
   assetShortHeaders: Array<AssetShortHeader>,
@@ -454,12 +469,20 @@ export const getAssetPackTiles = ({
       !openedShopCategory ||
       assetPackListingData.categories.includes(openedShopCategory)
   );
+  const receivedAssetPacksToDisplay = Window.isInWebApp()
+    ? (receivedAssetPacks || []).filter(assetPack =>
+        allPrivateAssetPackListingDatas.some(
+          listingData => listingData.id === assetPack.id
+        )
+      )
+    : receivedAssetPacks || [];
 
   !!onPrivateAssetPackSelection &&
     filteredAssetPacks.forEach(assetPackListingData => {
       const isPackOwned =
-        !!receivedAssetPacks &&
-        !!receivedAssetPacks.find(pack => pack.id === assetPackListingData.id);
+        !!receivedAssetPacksToDisplay.find(
+          pack => pack.id === assetPackListingData.id
+        );
       const tile = (
         <PrivateAssetPackTile
           assetPackListingData={assetPackListingData}
@@ -494,7 +517,7 @@ export const getAssetPackTiles = ({
   const archivedOwnedAssetPackStandAloneTiles: Array<React.Node> = [];
   const archivedOwnedAssetPackBundleTiles: Array<React.Node> = [];
   !!onPrivateAssetPackSelection &&
-    (receivedAssetPacks || [])
+    receivedAssetPacksToDisplay
       .filter(
         assetPack =>
           !allPrivateAssetPackListingDatas.find(

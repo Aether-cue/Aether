@@ -62,7 +62,7 @@ class Bootstrapper extends Component<{}, State> {
     App: null,
   };
   // $FlowFixMe[missing-local-annot]
-  authentication: ?Authentication = electron ? new Authentication() : null;
+  authentication: ?Authentication = new Authentication();
 
   componentDidMount() {
     installAnalyticsEvents();
@@ -117,10 +117,17 @@ class Bootstrapper extends Component<{}, State> {
             )
             .catch(this.handleEditorLoadError);
         } else {
+          const authentication = this.authentication;
+          if (!authentication) {
+            this.handleEditorLoadError(
+              new Error('Authentication is unavailable in the web app.')
+            );
+            return;
+          }
           import(/* webpackChunkName: "browser-app" */ './BrowserApp')
             .then(module =>
               this.setState({
-                App: module.create(),
+                App: module.create(authentication),
                 loadingMessage: '',
               })
             )

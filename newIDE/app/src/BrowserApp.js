@@ -2,6 +2,8 @@
 import * as React from 'react';
 import MainFrame from './MainFrame';
 import Window from './Utils/Window';
+import Authentication from './Utils/GDevelopServices/Authentication';
+import BrowserLoginProvider from './LoginProvider/BrowserLoginProvider';
 import ShareDialog from './ExportAndShare/ShareDialog';
 import './UI/icomoon-font.css'; // Styles for Icomoon font.
 
@@ -31,8 +33,9 @@ import BrowserEventsFunctionsExtensionWriter from './EventsFunctionsExtensionsLo
 import { isServiceWorkerSupported } from './ServiceWorkerSetup';
 import { ensureBrowserSWPreviewSession } from './ExportAndShare/BrowserExporters/BrowserSWPreviewLauncher/BrowserSWPreviewIndexedDB';
 
-export const create = (): React.Node => {
+export const create = (authentication: Authentication): React.Node => {
   Window.setUpContextMenu();
+  authentication.setLoginProvider(new BrowserLoginProvider(authentication.auth));
 
   let app = null;
   const appArguments = Window.getArguments();
@@ -44,7 +47,7 @@ export const create = (): React.Node => {
 
   app = (
     <Providers
-      authentication={null}
+      authentication={authentication}
       disableCheckForUpdates={!!appArguments['disable-update-check']}
       makeEventsFunctionCodeWriter={
         canUseBrowserSW

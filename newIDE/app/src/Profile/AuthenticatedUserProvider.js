@@ -63,6 +63,7 @@ import { extractGDevelopApiErrorStatusAndCode } from '../Utils/GDevelopServices/
 import { showErrorBox } from '../UI/Messages/MessageBox';
 import { userCancellationErrorName } from '../LoginProvider/Utils';
 import { listUserPurchases } from '../Utils/GDevelopServices/Shop';
+import Window from '../Utils/Window';
 import { listNotifications } from '../Utils/GDevelopServices/Notification';
 import LoginWithPurchaseClaimDialog from './LoginWithPurchaseClaimDialog';
 import CreateAccountWithPurchaseClaimDialog from './CreateAccountWithPurchaseClaimDialog';
@@ -165,7 +166,9 @@ export default class AuthenticatedUserProvider extends React.Component<
     // Listen to when the user logs out.
     // 1. Send this information to analytics, to reset the user being identified.
     // 2. Fetch the user profile, which will reset the user to an unauthenticated state.
-    this.props.authentication.addUserLogoutListener(onUserLogoutForAnalytics);
+    if (!Window.isInWebApp()) {
+      this.props.authentication.addUserLogoutListener(onUserLogoutForAnalytics);
+    }
     this.props.authentication.addUserLogoutListener(
       this._fetchUserProfileWithoutThrowingErrors
     );
@@ -207,13 +210,16 @@ export default class AuthenticatedUserProvider extends React.Component<
       this._markAuthenticatedUserAsLoggedOut();
       // If the user is not logged, we still need to identify the user for analytics.
       // But don't do anything else, the user is already logged or being logged.
-      identifyUserForAnalytics(this.state.authenticatedUser);
+      if (!Window.isInWebApp()) {
+        identifyUserForAnalytics(this.state.authenticatedUser);
+      }
     }
   }
 
   // This should be called only on the first mount of the provider.
   _initializeAuthenticatedUser() {
-    this._fetchAchievements();
+    const webClaimsOnlyMode = Window.isInWebApp();
+    if (!webClaimsOnlyMode) this._fetchAchievements();
     this.setState(({ authenticatedUser }) => ({
       authenticatedUser: {
         ...initialAuthenticatedUser,
@@ -221,56 +227,102 @@ export default class AuthenticatedUserProvider extends React.Component<
         onLoginWithProvider: this._doLoginWithProvider,
         onCancelLoginOrSignUp: this._cancelLoginOrSignUp,
         onLogout: this._doLogout,
-        onCreateAccount: this._doCreateAccount,
-        onEditProfile: this._doEdit,
+        onCreateAccount: webClaimsOnlyMode
+          ? async () => {}
+          : this._doCreateAccount,
+        onEditProfile: webClaimsOnlyMode ? async () => {} : this._doEdit,
         onResetPassword: this._doForgotPassword,
-        onBadgesChanged: this._fetchUserBadges,
-        onCloudProjectsChanged: this._fetchUserCloudProjects,
-        onOpenLoginDialog: () => this.openLoginDialog(true),
-        onOpenLoginWithPurchaseClaimDialog: (
-          claimedProductOptions: ClaimedProductOptions
-        ) => this.openLoginWithPurchaseClaimDialog(true, claimedProductOptions),
-        onOpenEditProfileDialog: () => this.openEditProfileDialog(true),
-        onOpenChangeEmailDialog: () => this.openChangeEmailDialog(true),
-        onOpenCreateAccountDialog: () => this.openCreateAccountDialog(true),
-        onOpenCreateAccountWithPurchaseClaimDialog: (
-          claimedProductOptions: ClaimedProductOptions
-        ) =>
-          this.openCreateAccountWithPurchaseClaimDialog(
-            true,
-            claimedProductOptions
-          ),
-        onOpenPurchaseClaimDialog: (
-          claimedProductOptions: ClaimedProductOptions
-        ) => this.openPurchaseClaimDialog(claimedProductOptions),
-        onClosePurchaseClaimDialog: () => this.openPurchaseClaimDialog(null),
-        onRefreshUserProfile: this._fetchUserProfile,
-        onRefreshFirebaseProfile: async () => {
-          await this._reloadFirebaseProfile();
-        },
-        onRefreshSubscription: this._fetchUserSubscriptionLimitsAndUsages,
-        onRefreshLimits: this._fetchUserLimits,
-        onRefreshGameTemplatePurchases: this._fetchUserGameTemplatePurchases,
+        onBadgesChanged: webClaimsOnlyMode
+          ? async () => {}
+          : this._fetchUserBadges,
+        onCloudProjectsChanged: webClaimsOnlyMode
+          ? async () => {}
+          : this._fetchUserCloudProjects,
+        onOpenLoginDialog: webClaimsOnlyMode
+          ? () => {}
+          : () => this.openLoginDialog(true),
+        onOpenAssetPackClaimLoginDialog: () => this.openLoginDialog(true),
+        onOpenLoginWithPurchaseClaimDialog: webClaimsOnlyMode
+          ? () => {}
+          : (claimedProductOptions: ClaimedProductOptions) =>
+              this.openLoginWithPurchaseClaimDialog(
+                true,
+                claimedProductOptions
+              ),
+        onOpenEditProfileDialog: webClaimsOnlyMode
+          ? () => {}
+          : () => this.openEditProfileDialog(true),
+        onOpenChangeEmailDialog: webClaimsOnlyMode
+          ? () => {}
+          : () => this.openChangeEmailDialog(true),
+        onOpenCreateAccountDialog: webClaimsOnlyMode
+          ? () => {}
+          : () => this.openCreateAccountDialog(true),
+        onOpenCreateAccountWithPurchaseClaimDialog: webClaimsOnlyMode
+          ? () => {}
+          : (claimedProductOptions: ClaimedProductOptions) =>
+              this.openCreateAccountWithPurchaseClaimDialog(
+                true,
+                claimedProductOptions
+              ),
+        onOpenPurchaseClaimDialog: webClaimsOnlyMode
+          ? () => {}
+          : (claimedProductOptions: ClaimedProductOptions) =>
+              this.openPurchaseClaimDialog(claimedProductOptions),
+        onClosePurchaseClaimDialog: webClaimsOnlyMode
+          ? () => {}
+          : () => this.openPurchaseClaimDialog(null),
+        onRefreshUserProfile: webClaimsOnlyMode
+          ? async () => {}
+          : this._fetchUserProfile,
+        onRefreshFirebaseProfile: webClaimsOnlyMode
+          ? async () => {}
+          : async () => {
+              await this._reloadFirebaseProfile();
+            },
+        onRefreshSubscription: webClaimsOnlyMode
+          ? async () => {}
+          : this._fetchUserSubscriptionLimitsAndUsages,
+        onRefreshLimits: webClaimsOnlyMode
+          ? async () => {}
+          : this._fetchUserLimits,
+        onRefreshGameTemplatePurchases: webClaimsOnlyMode
+          ? async () => {}
+          : this._fetchUserGameTemplatePurchases,
         onRefreshAssetPackPurchases: this._fetchUserAssetPackPurchases,
-        onRefreshCoursePurchases: this._fetchUserCoursePurchases,
-        onRefreshBundlePurchases: this._fetchUserBundlePurchases,
-        onRefreshEarningsBalance: this._fetchEarningsBalance,
-        onRefreshNotifications: this._fetchUserNotifications,
+        onRefreshCoursePurchases: webClaimsOnlyMode
+          ? async () => {}
+          : this._fetchUserCoursePurchases,
+        onRefreshBundlePurchases: webClaimsOnlyMode
+          ? async () => {}
+          : this._fetchUserBundlePurchases,
+        onRefreshEarningsBalance: webClaimsOnlyMode
+          ? async () => {}
+          : this._fetchEarningsBalance,
+        onRefreshNotifications: webClaimsOnlyMode
+          ? async () => {}
+          : this._fetchUserNotifications,
         onPurchaseSuccessful: this._fetchUserProducts,
-        onSendEmailVerification: this._doSendEmailVerification,
-        onOpenEmailVerificationDialog: ({
-          sendEmailAutomatically,
-          showSendEmailButton,
-        }: {|
-          sendEmailAutomatically: boolean,
-          showSendEmailButton: boolean,
-        |}) =>
-          this.openEmailVerificationDialog({
-            open: true,
-            sendEmailAutomatically,
-            showSendEmailButton,
-          }),
-        onAcceptGameStatsEmail: this._doAcceptGameStatsEmail,
+        onSendEmailVerification: webClaimsOnlyMode
+          ? async () => {}
+          : this._doSendEmailVerification,
+        onOpenEmailVerificationDialog: webClaimsOnlyMode
+          ? () => {}
+          : ({
+              sendEmailAutomatically,
+              showSendEmailButton,
+            }: {|
+              sendEmailAutomatically: boolean,
+              showSendEmailButton: boolean,
+            |}) =>
+              this.openEmailVerificationDialog({
+                open: true,
+                sendEmailAutomatically,
+                showSendEmailButton,
+              }),
+        onAcceptGameStatsEmail: webClaimsOnlyMode
+          ? async () => {}
+          : this._doAcceptGameStatsEmail,
         getAuthorizationHeader: () =>
           this.props.authentication.getAuthorizationHeader(),
       },
@@ -296,18 +348,20 @@ export default class AuthenticatedUserProvider extends React.Component<
     }));
     this._hasNotifiedUserAboutEmailVerification = false;
 
-    listDefaultRecommendations().then(
-      recommendations =>
-        this.setState(({ authenticatedUser }) => ({
-          authenticatedUser: {
-            ...authenticatedUser,
-            recommendations,
-          },
-        })),
-      error => {
-        console.error('Error while loading default recommendations:', error);
-      }
-    );
+    if (!Window.isInWebApp()) {
+      listDefaultRecommendations().then(
+        recommendations =>
+          this.setState(({ authenticatedUser }) => ({
+            authenticatedUser: {
+              ...authenticatedUser,
+              recommendations,
+            },
+          })),
+        error => {
+          console.error('Error while loading default recommendations:', error);
+        }
+      );
+    }
   }
 
   // $FlowFixMe[value-as-type]
@@ -395,6 +449,22 @@ export default class AuthenticatedUserProvider extends React.Component<
     } catch (error) {
       console.error('Unable to fetch the authenticated Firebase user:', error);
       throw error;
+    }
+
+    if (Window.isInWebApp()) {
+      const userProfile = await authentication.getUserProfile(
+        authentication.getAuthorizationHeader
+      );
+      await this._fetchWebAssetClaimData(firebaseUser.uid);
+      this.setState(({ authenticatedUser }) => ({
+        authenticatedUser: {
+          ...authenticatedUser,
+          profile: userProfile,
+          loginState: 'done',
+          authenticated: true,
+        },
+      }));
+      return;
     }
 
     // Fetching user profile related information, but independently from
@@ -1073,7 +1143,54 @@ export default class AuthenticatedUserProvider extends React.Component<
     }
   };
 
+  _fetchWebAssetClaimData = async (userId: string) => {
+    const { authentication } = this.props;
+    const [
+      receivedAssetPacks,
+      receivedAssetShortHeaders,
+      assetPackPurchases,
+    ] = await Promise.all([
+      listReceivedAssetPacks(
+        authentication.getAuthorizationHeader,
+        { userId }
+      ).catch(error => {
+        console.error('Error while loading received asset packs:', error);
+        return [];
+      }),
+      listReceivedAssetShortHeaders(
+        authentication.getAuthorizationHeader,
+        { userId }
+      ).catch(error => {
+        console.error('Error while loading received asset short headers:', error);
+        return [];
+      }),
+      listUserPurchases(authentication.getAuthorizationHeader, {
+        userId,
+        productType: 'asset-pack',
+        role: 'receiver',
+      }).catch(error => {
+        console.error('Error while loading asset pack purchases:', error);
+        return [];
+      }),
+    ]);
+
+    this.setState(({ authenticatedUser }) => ({
+      authenticatedUser: {
+        ...authenticatedUser,
+        receivedAssetPacks,
+        receivedAssetShortHeaders,
+        assetPackPurchases,
+      },
+    }));
+  };
+
   _fetchUserProducts = async () => {
+    if (Window.isInWebApp()) {
+      const { firebaseUser } = this.state.authenticatedUser;
+      if (!firebaseUser) return;
+      await this._fetchWebAssetClaimData(firebaseUser.uid);
+      return;
+    }
     await Promise.all([
       this._fetchUserAssetPacks(),
       this._fetchUserAssetShortHeaders(),
@@ -1767,7 +1884,11 @@ export default class AuthenticatedUserProvider extends React.Component<
               this._cancelLoginOrSignUp();
               this.openLoginDialog(false);
             }}
-            onGoToCreateAccount={() => this.openCreateAccountDialog(true)}
+            onGoToCreateAccount={
+              Window.isInWebApp()
+                ? undefined
+                : () => this.openCreateAccountDialog(true)
+            }
             onLogin={this._doLogin}
             onLoginWithProvider={this._doLoginWithProvider}
             loginInProgress={this.state.loginInProgress}
@@ -1856,7 +1977,7 @@ export default class AuthenticatedUserProvider extends React.Component<
               error={this.state.apiCallError}
             />
           )}
-        {this.state.createAccountDialogOpen && (
+        {!Window.isInWebApp() && this.state.createAccountDialogOpen && (
           <CreateAccountDialog
             onClose={() => {
               this._cancelLoginOrSignUp();

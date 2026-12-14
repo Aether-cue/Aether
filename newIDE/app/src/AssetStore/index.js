@@ -958,7 +958,7 @@ export const AssetStore: React.ComponentType<{
                     hidePacks ? null : publicAssetPacksSearchResults
                   }
                   privateAssetPackListingDatas={
-                    hidePacks || onlyShowAssets
+                    hidePacks || (onlyShowAssets && !Window.isInWebApp())
                       ? []
                       : privateAssetPackListingDatasSearchResults
                   }
@@ -995,7 +995,10 @@ export const AssetStore: React.ComponentType<{
                   onPrivateAssetPackSelection={selectPrivateAssetPack}
                   onPrivateGameTemplateSelection={selectPrivateGameTemplate}
                 />
-              ) : !onlyShowAssets && !!openedPrivateAssetPackListingData ? (
+              ) : (
+                (!onlyShowAssets || Window.isInWebApp()) &&
+                !!openedPrivateAssetPackListingData
+              ) ? (
                 <PrivateAssetPackInformationPage
                   privateAssetPackListingData={
                     openedPrivateAssetPackListingData

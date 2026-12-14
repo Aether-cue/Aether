@@ -32,7 +32,7 @@ const getStyles = ({ isMobile }) => {
 
 type Props = {|
   onClose: () => void,
-  onGoToCreateAccount: () => void,
+  onGoToCreateAccount?: () => void,
   onLogin: (form: LoginFormType) => Promise<void>,
   onLoginWithProvider: (provider: IdentityProvider) => Promise<void>,
   onForgotPassword: (form: ForgotPasswordForm) => Promise<void>,

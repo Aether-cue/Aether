@@ -80,7 +80,7 @@ const PlatformAwareAuthenticatedUserProvider = ({
   preferencesValues: PreferencesValues,
   children: React.Node,
 |}): React.Node => {
-  if (Window.isInWebApp() || !authentication) {
+  if (!authentication) {
     return (
       <AuthenticatedUserContext.Provider value={disconnectedAuthenticatedUser}>
         {children}

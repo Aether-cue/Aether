@@ -29,6 +29,8 @@ type CreditsUsageDialogOptions = {|
   onConfirm: () => Promise<void>,
   successMessage: React.Node,
   closeAutomaticallyAfterSuccess?: boolean,
+  confirmLabel?: React.Node,
+  showCreditsStatus?: boolean,
 |};
 
 type CreditsPackageStoreState = {|
@@ -248,6 +250,8 @@ export const CreditsPackageStoreStateProvider = ({
           closeAutomaticallyAfterSuccess={
             creditsUsageDialogConfig.closeAutomaticallyAfterSuccess
           }
+          confirmLabel={creditsUsageDialogConfig.confirmLabel}
+          showCreditsStatus={creditsUsageDialogConfig.showCreditsStatus}
         />
       )}
     </CreditsPackageStoreContext.Provider>

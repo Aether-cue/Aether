@@ -39,12 +39,15 @@ jobs:
         working-directory: newIDE/app
 
       - name: Test home navigation tabs
-        run: npm test -- --watchAll=false --runInBand --runTestsByPath src/MainFrame/EditorContainers/HomePage/HomePageMenu.spec.js
+        run: npm test -- --watchAll=false --runInBand --runTestsByPath src/MainFrame/EditorContainers/HomePage/HomePageMenu.spec.js src/AssetStore/AssetStoreUtils.spec.js
         working-directory: newIDE/app
 
       - name: Build web app
         run: npm run build
         working-directory: newIDE/app
+        env:
+          NODE_OPTIONS: --max_old_space_size=6144
+          GENERATE_SOURCEMAP: 'false'
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

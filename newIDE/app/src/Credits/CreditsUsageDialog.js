@@ -21,6 +21,8 @@ type Props = {|
   onConfirm: () => Promise<void>,
   successMessage: React.Node,
   closeAutomaticallyAfterSuccess?: boolean,
+  confirmLabel?: React.Node,
+  showCreditsStatus?: boolean,
 |};
 
 const CreditsUsageDialog = ({
@@ -30,6 +32,8 @@ const CreditsUsageDialog = ({
   onConfirm,
   successMessage,
   closeAutomaticallyAfterSuccess,
+  confirmLabel,
+  showCreditsStatus = true,
 }: Props): React.Node => {
   const [isPurchasing, setIsPurchasing] = React.useState(false);
   const [isPurchaseSuccessful, setIsPurchaseSuccessful] = React.useState(false);
@@ -112,7 +116,7 @@ const CreditsUsageDialog = ({
             !isPurchaseSuccessful && (
               <RaisedButton
                 key="confirm"
-                label={<Trans>Purchase</Trans>}
+                label={confirmLabel || <Trans>Purchase</Trans>}
                 primary
                 onClick={onPurchase}
                 disabled={isPurchasing}
@@ -121,7 +125,9 @@ const CreditsUsageDialog = ({
           ]}
         >
           <ColumnStackLayout noMargin>
-            <CreditsStatusBanner displayPurchaseAction={false} />
+            {showCreditsStatus && (
+              <CreditsStatusBanner displayPurchaseAction={false} />
+            )}
             <Column noMargin>
               {isPurchasing ? (
                 <PlaceholderLoader />

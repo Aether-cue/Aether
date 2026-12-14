@@ -1149,6 +1149,7 @@ export const defaultAuthenticatedUserWithNoSubscription: AuthenticatedUser = {
   onResetPassword: async () => {},
   onEditProfile: async () => {},
   onOpenLoginDialog: () => {},
+  onOpenAssetPackClaimLoginDialog: () => {},
   onOpenLoginWithPurchaseClaimDialog: () => {},
   onOpenEditProfileDialog: () => {},
   onOpenChangeEmailDialog: () => {},

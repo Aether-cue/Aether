@@ -73,6 +73,7 @@ export type AuthenticatedUser = {|
   ) => Promise<void>,
   onResetPassword: ForgotPasswordForm => Promise<void>,
   onOpenLoginDialog: () => void,
+  onOpenAssetPackClaimLoginDialog: () => void,
   onOpenLoginWithPurchaseClaimDialog: (
     claimedProductOptions: ClaimedProductOptions
   ) => void,
@@ -147,6 +148,7 @@ export const initialAuthenticatedUser = {
   onEditProfile: async () => {},
   onResetPassword: async () => {},
   onOpenLoginDialog: () => {},
+  onOpenAssetPackClaimLoginDialog: () => {},
   onOpenLoginWithPurchaseClaimDialog: () => {},
   onOpenEditProfileDialog: () => {},
   onOpenChangeEmailDialog: () => {},

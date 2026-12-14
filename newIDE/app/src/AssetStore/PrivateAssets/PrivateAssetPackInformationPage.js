@@ -18,6 +18,7 @@ import { t, Trans } from '@lingui/macro';
 import GridList from '@material-ui/core/GridList';
 import AlertMessage from '../../UI/AlertMessage';
 import PlaceholderLoader from '../../UI/PlaceholderLoader';
+import RaisedButton from '../../UI/RaisedButton';
 import {
   ResponsiveLineStackLayout,
   LineStackLayout,
@@ -50,6 +51,7 @@ import {
   OpenProductButton,
   PurchaseProductButtons,
 } from '../ProductPageHelper';
+import { isPrivateAssetPackClaimableForFree } from '../AssetStoreUtils';
 import { CreditsPackageStoreContext } from '../CreditsPackages/CreditsPackageStoreContext';
 import GDevelopThemeContext from '../../UI/Theme/GDevelopThemeContext';
 import SecureCheckout from '../SecureCheckout/SecureCheckout';
@@ -182,6 +184,7 @@ const PrivateAssetPackInformationPage = ({
     bundlePurchases,
     getAuthorizationHeader,
     onOpenLoginDialog,
+    onOpenAssetPackClaimLoginDialog,
   } = React.useContext(AuthenticatedUserContext);
   const { openCreditsPackageDialog, openCreditsUsageDialog } = React.useContext(
     CreditsPackageStoreContext
@@ -482,6 +485,64 @@ const PrivateAssetPackInformationPage = ({
     ]
   );
 
+  const onClickClaimFreePack = React.useCallback(
+    () => {
+      if (
+        !assetPack ||
+        !isPrivateAssetPackClaimableForFree(privateAssetPackListingData)
+      )
+        return;
+
+      if (!profile) {
+        onOpenAssetPackClaimLoginDialog();
+        return;
+      }
+
+      const creditPrice = privateAssetPackListingData.creditPrices.find(
+        price => price.usageType === selectedUsageType
+      );
+      if (!creditPrice || creditPrice.amount !== 0) return;
+
+      openCreditsUsageDialog({
+        title: <Trans>Claim {assetPack.name}</Trans>,
+        message: (
+          <Trans>
+            This asset pack is free. Claim it to use the assets in your
+            projects?
+          </Trans>
+        ),
+        onConfirm: () =>
+          buyProductWithCredits(getAuthorizationHeader, {
+            productId: privateAssetPackListingData.id,
+            usageType: selectedUsageType,
+            userId: profile.id,
+            password,
+          }),
+        successMessage: <Trans>You can now use your assets!</Trans>,
+        confirmLabel: <Trans>Claim for free</Trans>,
+        showCreditsStatus: false,
+      });
+    },
+    [
+      assetPack,
+      privateAssetPackListingData,
+      profile,
+      onOpenAssetPackClaimLoginDialog,
+      selectedUsageType,
+      openCreditsUsageDialog,
+      getAuthorizationHeader,
+      password,
+    ]
+  );
+
+  const onWillClaimFreePack = React.useCallback(
+    () => {
+      if (Window.isDev()) setDisplayPasswordPrompt(true);
+      else onClickClaimFreePack();
+    },
+    [onClickClaimFreePack]
+  );
+
   const mediaItems = React.useMemo(
     () =>
       getProductMediaItems({
@@ -597,10 +658,12 @@ const PrivateAssetPackInformationPage = ({
                           </Link>
                         </Text>
                       </LineStackLayout>
-                      <ClaimProductCallout
-                        productListingData={privateAssetPackListingData}
-                        isAlreadyReceived={isAlreadyReceived}
-                      />
+                      {!Window.isInWebApp() && (
+                        <ClaimProductCallout
+                          productListingData={privateAssetPackListingData}
+                          isAlreadyReceived={isAlreadyReceived}
+                        />
+                      )}
                       <Line noMargin>
                         <Text size="sub-title">
                           <Trans>Licensing</Trans>
@@ -625,6 +688,16 @@ const PrivateAssetPackInformationPage = ({
                           }
                           label={<Trans>Browse assets</Trans>}
                         />
+                      ) : Window.isInWebApp() ? (
+                        isPrivateAssetPackClaimableForFree(
+                          privateAssetPackListingData
+                        ) ? (
+                          <RaisedButton
+                            primary
+                            label={<Trans>Claim for free</Trans>}
+                            onClick={onWillClaimFreePack}
+                          />
+                        ) : null
                       ) : (
                         <ColumnStackLayout noMargin>
                           {!errorText && (
@@ -656,7 +729,8 @@ const PrivateAssetPackInformationPage = ({
                           )}
                         </ColumnStackLayout>
                       )}
-                      {!errorText &&
+                      {!Window.isInWebApp() &&
+                        !errorText &&
                         isAlreadyReceived &&
                         isListedInStore &&
                         !shouldUseOrSimulateAppStoreProduct && (
@@ -755,7 +829,11 @@ const PrivateAssetPackInformationPage = ({
           ) : null}
           {displayPasswordPrompt && (
             <PasswordPromptDialog
-              onApply={onClickBuyWithCredits}
+              onApply={
+                Window.isInWebApp()
+                  ? onClickClaimFreePack
+                  : onClickBuyWithCredits
+              }
               onClose={() => setDisplayPasswordPrompt(false)}
               passwordValue={password}
               setPasswordValue={setPassword}
