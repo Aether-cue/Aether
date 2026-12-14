@@ -49,7 +49,14 @@ export const findGDJS = (
   // run `newIDE/web-app/scripts/deploy-GDJS-Runtime` script.
   let gdjsRoot = `https://resources.gdevelop-app.com/GDJS-${getIDEVersionWithHash()}`;
 
-  if (Window.isDev()) {
+  // GitHub Pages builds include the matching runtime alongside the app rather
+  // than relying on an upstream CDN path for this fork's commit hash.
+  // $FlowFixMe[cannot-resolve-name]
+  if (process.env.REACT_APP_USE_BUNDLED_GDJS === 'true') {
+    const controller = navigator.serviceWorker && navigator.serviceWorker.controller;
+    const baseUrl = controller ? controller.scriptURL : window.location.href;
+    gdjsRoot = new URL('GDJS', new URL('.', baseUrl)).href;
+  } else if (Window.isDev()) {
     gdjsRoot =
       window.location.hostname === 'localhost'
         ? // Served by `watch-serve-GDJS-runtime.js` when running the IDE locally.

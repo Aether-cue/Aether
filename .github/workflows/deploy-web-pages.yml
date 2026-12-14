@@ -39,7 +39,7 @@ jobs:
         working-directory: newIDE/app
 
       - name: Test home navigation tabs
-        run: npm test -- --watchAll=false --runInBand --runTestsByPath src/MainFrame/EditorContainers/HomePage/HomePageMenu.spec.js src/AssetStore/AssetStoreUtils.spec.js src/ExportAndShare/BrowserExporters/BrowserSWPreviewLauncher/BrowserSWPreviewIndexedDB.spec.js
+        run: npm test -- --watchAll=false --runInBand --runTestsByPath src/MainFrame/EditorContainers/HomePage/HomePageMenu.spec.js src/AssetStore/AssetStoreUtils.spec.js src/ExportAndShare/BrowserExporters/BrowserSWPreviewLauncher/BrowserSWPreviewIndexedDB.spec.js src/GameEngineFinder/BrowserS3GDJSFinder.spec.js
         working-directory: newIDE/app
 
       - name: Test service worker navigation scope
@@ -52,6 +52,13 @@ jobs:
         env:
           NODE_OPTIONS: --max_old_space_size=6144
           GENERATE_SOURCEMAP: 'false'
+          REACT_APP_USE_BUNDLED_GDJS: 'true'
+
+      - name: Bundle game runtime for previews
+        run: |
+          node scripts/copy-GDJS-Runtime-to-build.js
+          test -s build/GDJS/Runtime/index.html
+        working-directory: newIDE/app
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
@@ -110,6 +117,10 @@ jobs:
                   raise RuntimeError("The deployed service worker does not resolve the app shell under its scope")
               if os.environ["GITHUB_SHA"] not in worker:
                   raise RuntimeError("The deployed service worker is not from this commit")
+
+              runtime = get_text(urljoin(page_url, "GDJS/Runtime/index.html"))
+              if not runtime.strip():
+                  raise RuntimeError("The deployed GDJS runtime entry point is empty")
 
               script_refs = re.findall(r'<script[^>]+src=["\']([^"\']+)', html, re.I)
               style_refs = re.findall(r'<link[^>]+href=["\']([^"\']+\.css(?:\?[^"\']*)?)', html, re.I)
