@@ -223,15 +223,19 @@ export default class AuthenticatedUserProvider extends React.Component<
     this.setState(({ authenticatedUser }) => ({
       authenticatedUser: {
         ...initialAuthenticatedUser,
-        onLogin: this._doLogin,
-        onLoginWithProvider: this._doLoginWithProvider,
+        onLogin: webClaimsOnlyMode ? async () => {} : this._doLogin,
+        onLoginWithProvider: webClaimsOnlyMode
+          ? async () => {}
+          : this._doLoginWithProvider,
         onCancelLoginOrSignUp: this._cancelLoginOrSignUp,
         onLogout: this._doLogout,
         onCreateAccount: webClaimsOnlyMode
           ? async () => {}
           : this._doCreateAccount,
         onEditProfile: webClaimsOnlyMode ? async () => {} : this._doEdit,
-        onResetPassword: this._doForgotPassword,
+        onResetPassword: webClaimsOnlyMode
+          ? async () => {}
+          : this._doForgotPassword,
         onBadgesChanged: webClaimsOnlyMode
           ? async () => {}
           : this._fetchUserBadges,
@@ -241,7 +245,9 @@ export default class AuthenticatedUserProvider extends React.Component<
         onOpenLoginDialog: webClaimsOnlyMode
           ? () => {}
           : () => this.openLoginDialog(true),
-        onOpenAssetPackClaimLoginDialog: () => this.openLoginDialog(true),
+        onOpenAssetPackClaimLoginDialog: webClaimsOnlyMode
+          ? () => {}
+          : () => this.openLoginDialog(true),
         onOpenLoginWithPurchaseClaimDialog: webClaimsOnlyMode
           ? () => {}
           : (claimedProductOptions: ClaimedProductOptions) =>
@@ -1878,7 +1884,7 @@ export default class AuthenticatedUserProvider extends React.Component<
     return (
       <AuthenticatedUserContext.Provider value={this.state.authenticatedUser}>
         {this.props.children}
-        {this.state.loginDialogOpen && (
+        {!Window.isInWebApp() && this.state.loginDialogOpen && (
           <LoginDialog
             onClose={() => {
               this._cancelLoginOrSignUp();
@@ -1896,7 +1902,8 @@ export default class AuthenticatedUserProvider extends React.Component<
             onForgotPassword={this._doForgotPassword}
           />
         )}
-        {this.state.loginWithPurchaseClaimDialogOpen &&
+        {!Window.isInWebApp() &&
+          this.state.loginWithPurchaseClaimDialogOpen &&
           this.state.authenticatedUser.claimedProductOptions && (
             <LoginWithPurchaseClaimDialog
               onClose={() => {
@@ -1992,7 +1999,8 @@ export default class AuthenticatedUserProvider extends React.Component<
             error={this.state.apiCallError}
           />
         )}
-        {this.state.createAccountWithPurchaseClaimDialogOpen &&
+        {!Window.isInWebApp() &&
+          this.state.createAccountWithPurchaseClaimDialogOpen &&
           this.state.authenticatedUser.claimedProductOptions && (
             <CreateAccountWithPurchaseClaimDialog
               onClose={() => {
