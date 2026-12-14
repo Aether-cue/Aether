@@ -57,6 +57,7 @@ import { type CreateProjectResult } from '../../../Utils/UseCreateProject';
 import { CreditsPackageStoreContext } from '../../../AssetStore/CreditsPackages/CreditsPackageStoreContext';
 import { type OpenAskAiOptions } from '../../../AiGeneration/Utils';
 import ClaimableProductsDialogContainer from '../../../AssetStore/ClaimableProducts/ClaimableProductsDialogContainer';
+import Window from '../../../Utils/Window';
 
 const noop = () => {};
 
@@ -75,11 +76,11 @@ const getRequestedTab = (routeArguments: RouteArguments): HomeTab | null => {
   ) {
     return 'create';
   } else if (routeArguments['initial-dialog'] === 'education') {
-    return 'team-view';
+    return Window.isInWebApp() ? 'create' : 'team-view';
   } else if (routeArguments['initial-dialog'] === 'play') {
-    return 'play';
+    return Window.isInWebApp() ? 'create' : 'play';
   } else if (routeArguments['initial-dialog'] === 'learn') {
-    return 'learn';
+    return Window.isInWebApp() ? 'create' : 'learn';
   }
 
   return null;
@@ -347,6 +348,8 @@ export const HomePage: React.ComponentType<Props> = React.memo<Props>(
         ? tabRequestedAtOpening.current
         : showCreateSectionByDefault
         ? 'create'
+        : Window.isInWebApp()
+        ? 'create'
         : 'learn';
 
       const [activeTab, setActiveTab] = React.useState<HomeTab>(initialTab);
@@ -394,15 +397,15 @@ export const HomePage: React.ComponentType<Props> = React.memo<Props>(
             if (routeArguments['asset-pack']) {
               setInitialPackUserFriendlySlug(routeArguments['asset-pack']);
             }
-            if (routeArguments['game-template']) {
+            if (!Window.isInWebApp() && routeArguments['game-template']) {
               setInitialGameTemplateUserFriendlySlug(
                 routeArguments['game-template']
               );
             }
-            if (routeArguments['bundle']) {
+            if (!Window.isInWebApp() && routeArguments['bundle']) {
               setInitialBundleUserFriendlySlugForShop(routeArguments['bundle']);
             }
-            if (routeArguments['bundle-category']) {
+            if (!Window.isInWebApp() && routeArguments['bundle-category']) {
               setInitialBundleCategoryForShop(
                 routeArguments['bundle-category']
               );
@@ -471,10 +474,12 @@ export const HomePage: React.ComponentType<Props> = React.memo<Props>(
       React.useEffect(
         () => {
           fetchExamplesAndFilters();
-          fetchGameTemplates();
-          fetchTutorials();
-          fetchBundles();
-          fetchCreditsPackages();
+          if (!Window.isInWebApp()) {
+            fetchGameTemplates();
+            fetchTutorials();
+            fetchBundles();
+            fetchCreditsPackages();
+          }
         },
         [
           fetchExamplesAndFilters,

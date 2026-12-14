@@ -15,7 +15,7 @@ describe('HomePageMenu', () => {
     test('Default desktop user', () => {
       mockFn(isNativeMobileApp).mockReturnValue(false);
 
-      const tabs = getTabsToDisplay({ limits: null });
+      const tabs = getTabsToDisplay({ limits: null, isWebApp: false });
 
       expect(tabs.map(tab => tab.tab)).toEqual([
         'learn',
@@ -31,6 +31,7 @@ describe('HomePageMenu', () => {
 
       const tabs = getTabsToDisplay({
         limits: limitsForStudentUser,
+        isWebApp: false,
       });
 
       expect(tabs.map(tab => tab.tab)).toEqual(['learn', 'create']);
@@ -39,7 +40,7 @@ describe('HomePageMenu', () => {
     test('Default mobile user', () => {
       mockFn(isNativeMobileApp).mockReturnValue(true);
 
-      const tabs = getTabsToDisplay({ limits: null });
+      const tabs = getTabsToDisplay({ limits: null, isWebApp: false });
 
       expect(tabs.map(tab => tab.tab)).toEqual([
         'learn',
@@ -52,9 +53,20 @@ describe('HomePageMenu', () => {
     test('Mobile student user', () => {
       mockFn(isNativeMobileApp).mockReturnValue(true);
 
-      const tabs = getTabsToDisplay({ limits: limitsForStudentUser });
+      const tabs = getTabsToDisplay({
+        limits: limitsForStudentUser,
+        isWebApp: false,
+      });
 
       expect(tabs.map(tab => tab.tab)).toEqual(['learn', 'create']);
+    });
+
+    test('Web app only displays create and the free-asset shop', () => {
+      mockFn(isNativeMobileApp).mockReturnValue(false);
+
+      const tabs = getTabsToDisplay({ limits: null, isWebApp: true });
+
+      expect(tabs.map(tab => tab.tab)).toEqual(['create', 'shop']);
     });
   });
 });

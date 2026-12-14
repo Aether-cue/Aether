@@ -2,6 +2,11 @@
 import * as React from 'react';
 import DragAndDropContextProvider from '../UI/DragAndDrop/DragAndDropContextProvider';
 import AuthenticatedUserProvider from '../Profile/AuthenticatedUserProvider';
+import AuthenticatedUserContext, {
+  authenticatedUserLoggedOutAttributes,
+  initialAuthenticatedUser,
+  type AuthenticatedUser,
+} from '../Profile/AuthenticatedUserContext';
 import { PublicProfileProvider } from '../Profile/PublicProfileContext';
 import Authentication from '../Utils/GDevelopServices/Authentication';
 import PreferencesProvider from './Preferences/PreferencesProvider';
@@ -48,9 +53,10 @@ import { AiRequestProvider } from '../AiGeneration/AiRequestContext';
 import { LiveMcpServerProvider } from '../LiveMcpServer/LiveMcpServerContext';
 import ExtensionChangesToKeepProvider from '../AssetStore/ExtensionStore/ExtensionChangesToKeep/ExtensionChangesToKeepProvider';
 import Window from '../Utils/Window';
+import { type PreferencesValues } from './Preferences/PreferencesContext';
 
 type Props = {|
-  authentication: Authentication,
+  authentication: ?Authentication,
   disableCheckForUpdates: boolean,
   makeEventsFunctionCodeWriter: EventsFunctionCodeWriterCallbacks => ?EventsFunctionCodeWriter,
   eventsFunctionsExtensionWriter: ?EventsFunctionsExtensionWriter,
@@ -59,6 +65,38 @@ type Props = {|
     i18n: I18nType,
   |}) => React.Node,
 |};
+
+const disconnectedAuthenticatedUser: AuthenticatedUser = {
+  ...initialAuthenticatedUser,
+  ...authenticatedUserLoggedOutAttributes,
+};
+
+const PlatformAwareAuthenticatedUserProvider = ({
+  authentication,
+  preferencesValues,
+  children,
+}: {|
+  authentication: ?Authentication,
+  preferencesValues: PreferencesValues,
+  children: React.Node,
+|}): React.Node => {
+  if (Window.isInWebApp() || !authentication) {
+    return (
+      <AuthenticatedUserContext.Provider value={disconnectedAuthenticatedUser}>
+        {children}
+      </AuthenticatedUserContext.Provider>
+    );
+  }
+
+  return (
+    <AuthenticatedUserProvider
+      authentication={authentication}
+      preferencesValues={preferencesValues}
+    >
+      {children}
+    </AuthenticatedUserProvider>
+  );
+};
 
 const PlatformAwareAiRequestProvider = ({
   children,
@@ -96,7 +134,7 @@ const Providers = ({
                     >
                       <InAppTutorialProvider>
                         <AlertProvider>
-                          <AuthenticatedUserProvider
+                          <PlatformAwareAuthenticatedUserProvider
                             authentication={authentication}
                             preferencesValues={values}
                           >
@@ -174,7 +212,7 @@ const Providers = ({
                                 )}
                               </I18n>
                             </PublicProfileProvider>
-                          </AuthenticatedUserProvider>
+                          </PlatformAwareAuthenticatedUserProvider>
                         </AlertProvider>
                       </InAppTutorialProvider>
                     </ErrorBoundary>

@@ -97,8 +97,10 @@ export const HomePageHeader = ({
                     leftIcon={<Desktop />}
                   />
                 ))}
-              <UserChip onOpenProfile={onOpenProfile} />
-              {profile && <NotificationChip />}
+              {!Window.isInWebApp() && (
+                <UserChip onOpenProfile={onOpenProfile} />
+              )}
+              {!Window.isInWebApp() && profile && <NotificationChip />}
               {isMobile ? (
                 <IconButton size="small" onClick={onOpenLanguageDialog}>
                   <TranslateIcon fontSize="small" />

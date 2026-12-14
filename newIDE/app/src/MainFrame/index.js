@@ -1818,6 +1818,7 @@ const MainFrame = (props: Props): React.MixedElement => {
 
   const onOpenProfileDialog = React.useCallback(
     () => {
+      if (Window.isInWebApp()) return;
       openProfileDialog(true);
     },
     [openProfileDialog]
@@ -6749,7 +6750,7 @@ const MainFrame = (props: Props): React.MixedElement => {
           i18n,
           resourceSources,
         })}
-        {profileDialogOpen && (
+        {!Window.isInWebApp() && profileDialogOpen && (
           // ProfileDialog is dependent on multiple contexts,
           // which are dependent of AuthenticatedUserContext.
           // So it cannot be moved inside the AuthenticatedUserProvider,

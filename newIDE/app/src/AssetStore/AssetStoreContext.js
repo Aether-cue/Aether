@@ -39,7 +39,6 @@ import {
   filterAssetsFromPaidPublicAssetPacks,
   getAssetPackFromUserFriendlySlug,
   getPrivateAssetPackListingDataFromUserFriendlySlug,
-  isPrivateAssetPackFree,
   isPublicAssetPackFree,
 } from './AssetStoreUtils';
 import useAlertDialog from '../UI/Alert/useAlertDialog';
@@ -316,7 +315,9 @@ export const AssetStoreStateProvider = ({
           } = await listAllPublicAssets({ environment });
           const fetchedAuthors = await listAllAuthors({ environment });
           const fetchedLicenses = await listAllLicenses({ environment });
-          const fetchedPrivateAssetPackListingDatas = await listListedPrivateAssetPacks();
+          const fetchedPrivateAssetPackListingDatas = Window.isInWebApp()
+            ? []
+            : await listListedPrivateAssetPacks();
           if (fetchIndex !== lastFetchIndex.current) return;
 
           const freePublicAssetPacks = {
@@ -329,9 +330,6 @@ export const AssetStoreStateProvider = ({
             fetchedPublicAssetShortHeaders,
             fetchedPublicAssetPacks
           );
-          const freePrivateAssetPackListingDatas = fetchedPrivateAssetPackListingDatas.filter(
-            isPrivateAssetPackFree
-          );
           const publicAssetPacksToDisplay = Window.isInWebApp()
             ? freePublicAssetPacks
             : fetchedPublicAssetPacks;
@@ -339,7 +337,7 @@ export const AssetStoreStateProvider = ({
             ? freePublicAssetShortHeaders
             : fetchedPublicAssetShortHeaders;
           const privateAssetPackListingDatasToDisplay = Window.isInWebApp()
-            ? freePrivateAssetPackListingDatas
+            ? []
             : fetchedPrivateAssetPackListingDatas;
 
           console.info(

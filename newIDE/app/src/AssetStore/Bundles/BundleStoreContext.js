@@ -227,7 +227,7 @@ export const BundleStoreStateProvider = ({
 
   React.useEffect(
     () => {
-      if (isLoading.current) return;
+      if (Window.isInWebApp() || isLoading.current) return;
 
       const timeoutId = setTimeout(() => {
         console.info('Pre-fetching bundles from the store...');

@@ -13,6 +13,7 @@ import {
   enumerateGameplayTests,
 } from '../ProjectManager/EnumerateProjectItems';
 import { type FileMetadata } from '../ProjectsStorage';
+import Window from '../Utils/Window';
 
 type Item =
   | gdLayout
@@ -86,7 +87,7 @@ const useMainFrameCommands = (handlers: CommandHandlers) => {
     handler: handlers.onCloseApp,
   });
 
-  useCommand('OPEN_PROFILE', true, {
+  useCommand('OPEN_PROFILE', !Window.isInWebApp(), {
     handler: handlers.onOpenProfile,
   });
 

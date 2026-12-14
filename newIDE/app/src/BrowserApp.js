@@ -3,7 +3,6 @@ import * as React from 'react';
 import MainFrame from './MainFrame';
 import Window from './Utils/Window';
 import ShareDialog from './ExportAndShare/ShareDialog';
-import Authentication from './Utils/GDevelopServices/Authentication';
 import './UI/icomoon-font.css'; // Styles for Icomoon font.
 
 // Import for browser only IDE
@@ -25,19 +24,15 @@ import Providers from './MainFrame/Providers';
 import ProjectStorageProviders from './ProjectsStorage/ProjectStorageProviders';
 import UrlStorageProvider from './ProjectsStorage/UrlStorageProvider';
 import DownloadFileStorageProvider from './ProjectsStorage/DownloadFileStorageProvider';
-import CloudStorageProvider from './ProjectsStorage/CloudStorageProvider';
 import BrowserResourceMover from './ProjectsStorage/ResourceMover/BrowserResourceMover';
 import BrowserResourceFetcher from './ProjectsStorage/ResourceFetcher/BrowserResourceFetcher';
 import BrowserEventsFunctionsExtensionOpener from './EventsFunctionsExtensionsLoader/Storage/BrowserEventsFunctionsExtensionOpener';
 import BrowserEventsFunctionsExtensionWriter from './EventsFunctionsExtensionsLoader/Storage/BrowserEventsFunctionsExtensionWriter';
-import BrowserLoginProvider from './LoginProvider/BrowserLoginProvider';
 import { isServiceWorkerSupported } from './ServiceWorkerSetup';
 import { ensureBrowserSWPreviewSession } from './ExportAndShare/BrowserExporters/BrowserSWPreviewLauncher/BrowserSWPreviewIndexedDB';
 
-export const create = (authentication: Authentication): React.Node => {
+export const create = (): React.Node => {
   Window.setUpContextMenu();
-  const loginProvider = new BrowserLoginProvider(authentication.auth);
-  authentication.setLoginProvider(loginProvider);
 
   let app = null;
   const appArguments = Window.getArguments();
@@ -49,7 +44,7 @@ export const create = (authentication: Authentication): React.Node => {
 
   app = (
     <Providers
-      authentication={authentication}
+      authentication={null}
       disableCheckForUpdates={!!appArguments['disable-update-check']}
       makeEventsFunctionCodeWriter={
         canUseBrowserSW
@@ -66,11 +61,7 @@ export const create = (authentication: Authentication): React.Node => {
       {({ i18n }) => (
         <ProjectStorageProviders
           appArguments={appArguments}
-          storageProviders={[
-            UrlStorageProvider,
-            CloudStorageProvider,
-            DownloadFileStorageProvider,
-          ]}
+          storageProviders={[UrlStorageProvider, DownloadFileStorageProvider]}
           defaultStorageProvider={UrlStorageProvider}
         >
           {({

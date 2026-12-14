@@ -23,6 +23,7 @@ import { buyProductWithCredits } from '../../../Utils/GDevelopServices/Shop';
 import PreferencesContext from '../../Preferences/PreferencesContext';
 import { selectMessageByLocale } from '../../../Utils/i18n/MessageByLocale';
 import { sendCourseBuyClicked } from '../../../Utils/Analytics/EventSender';
+import Window from '../../../Utils/Window';
 
 export type CourseChapterCompletion = {|
   completedTasks: number,
@@ -190,6 +191,10 @@ const useCourses = (): {
 
   const fetchCourses = React.useCallback(
     async (): Promise<Array<Course>> => {
+      if (Window.isInWebApp()) {
+        setCourses([]);
+        return [];
+      }
       const fetchedCourses = await listCourses(getAuthorizationHeader, {
         userId,
       });
@@ -542,6 +547,12 @@ const useCourses = (): {
     () => {
       (async () => {
         if (userStatus !== 'ready') {
+          return;
+        }
+
+        if (Window.isInWebApp()) {
+          setCourses([]);
+          setAreCoursesFetched(true);
           return;
         }
 

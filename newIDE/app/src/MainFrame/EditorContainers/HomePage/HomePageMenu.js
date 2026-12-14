@@ -21,6 +21,7 @@ import {
 } from '../../../Utils/GDevelopServices/Usage';
 import AuthenticatedUserContext from '../../../Profile/AuthenticatedUserContext';
 import { isNativeMobileApp } from '../../../Utils/Platform';
+import Window from '../../../Utils/Window';
 
 export const styles = {
   // Ensure it's always interactive, even when another iframe disable pointer events.
@@ -101,9 +102,13 @@ const homePageMenuTabs: { [tab: HomeTab]: HomePageMenuTab } = {
 
 export const getTabsToDisplay = ({
   limits,
+  isWebApp: isWebAppOverride,
 }: {|
   limits: ?Limits,
+  isWebApp?: boolean,
 |}): HomePageMenuTab[] => {
+  const isWebApp =
+    isWebAppOverride === undefined ? Window.isInWebApp() : isWebAppOverride;
   const displayPlayTab =
     !limits ||
     !(
@@ -111,6 +116,7 @@ export const getTabsToDisplay = ({
       limits.capabilities.classrooms.hidePlayTab
     );
   const displayShopTab =
+    isWebApp ||
     !limits ||
     !(
       limits.capabilities.classrooms &&
@@ -119,13 +125,17 @@ export const getTabsToDisplay = ({
   const displayTeachTab =
     !shouldHideClassroomTab(limits) && !isNativeMobileApp();
   // $FlowFixMe[incompatible-type]
-  const tabs: HomeTab[] = [
-    'learn',
-    'create',
-    displayPlayTab ? 'play' : null,
-    displayShopTab ? 'shop' : null,
-    displayTeachTab ? 'team-view' : null,
-  ].filter(Boolean);
+  const tabs: HomeTab[] = isWebApp
+    ? displayShopTab
+      ? ['create', 'shop']
+      : ['create']
+    : [
+        'learn',
+        'create',
+        displayPlayTab ? 'play' : null,
+        displayShopTab ? 'shop' : null,
+        displayTeachTab ? 'team-view' : null,
+      ].filter(Boolean);
   return tabs.map(tab => homePageMenuTabs[tab]);
 };
 

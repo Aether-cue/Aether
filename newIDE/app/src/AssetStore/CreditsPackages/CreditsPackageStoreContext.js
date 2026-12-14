@@ -8,6 +8,7 @@ import CreditsPackagesDialog from '../../Credits/CreditsPackagesDialog';
 import CreditsUsageDialog from '../../Credits/CreditsUsageDialog';
 import { CREDITS_PACKAGES_FETCH_TIMEOUT } from '../../Utils/GlobalFetchTimeouts';
 import AuthenticatedUserContext from '../../Profile/AuthenticatedUserContext';
+import Window from '../../Utils/Window';
 import {
   resolveCreditsPackageDialogDisplay,
   type CreditsPackagePlacementId,
@@ -125,7 +126,7 @@ export const CreditsPackageStoreStateProvider = ({
 
   React.useEffect(
     () => {
-      if (isLoading.current) return;
+      if (Window.isInWebApp() || isLoading.current) return;
 
       const timeoutId = setTimeout(() => {
         console.info('Pre-fetching credit packages from the store...');

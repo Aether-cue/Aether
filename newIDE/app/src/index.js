@@ -62,7 +62,7 @@ class Bootstrapper extends Component<{}, State> {
     App: null,
   };
   // $FlowFixMe[missing-local-annot]
-  authentication = new Authentication();
+  authentication: ?Authentication = electron ? new Authentication() : null;
 
   componentDidMount() {
     installAnalyticsEvents();
@@ -101,10 +101,17 @@ class Bootstrapper extends Component<{}, State> {
         sendProgramOpening();
 
         if (electron) {
+          const authentication = this.authentication;
+          if (!authentication) {
+            this.handleEditorLoadError(
+              new Error('Authentication is unavailable in the desktop app.')
+            );
+            return;
+          }
           import(/* webpackChunkName: "local-app" */ './LocalApp')
             .then(module =>
               this.setState({
-                App: module.create(this.authentication),
+                App: module.create(authentication),
                 loadingMessage: '',
               })
             )
@@ -113,7 +120,7 @@ class Bootstrapper extends Component<{}, State> {
           import(/* webpackChunkName: "browser-app" */ './BrowserApp')
             .then(module =>
               this.setState({
-                App: module.create(this.authentication),
+                App: module.create(),
                 loadingMessage: '',
               })
             )

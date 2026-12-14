@@ -125,10 +125,11 @@ const StoreSection = ({
   return (
     <SectionContainer flexBody noScroll>
       <AssetStore
+        onlyShowAssets={Window.isInWebApp()}
         onOpenPrivateGameTemplateListingData={
           onOpenPrivateGameTemplateListingData
         }
-        displayPromotions
+        displayPromotions={!Window.isInWebApp()}
         onOpenProfile={onOpenProfile}
         courses={courses}
         onCourseOpen={onCourseOpen}

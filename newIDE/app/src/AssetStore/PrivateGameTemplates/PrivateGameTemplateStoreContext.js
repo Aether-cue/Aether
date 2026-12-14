@@ -19,6 +19,7 @@ import { t } from '@lingui/macro';
 import { sendGameTemplateInformationOpened } from '../../Utils/Analytics/EventSender';
 import { PRIVATE_GAME_TEMPLATES_FETCH_TIMEOUT } from '../../Utils/GlobalFetchTimeouts';
 import AuthenticatedUserContext from '../../Profile/AuthenticatedUserContext';
+import Window from '../../Utils/Window';
 
 const defaultSearchText = '';
 const excludedTiers = new Set<string>(); // No tiers for game templates.
@@ -250,7 +251,7 @@ export const PrivateGameTemplateStoreStateProvider = ({
 
   React.useEffect(
     () => {
-      if (isLoading.current) return;
+      if (Window.isInWebApp() || isLoading.current) return;
 
       const timeoutId = setTimeout(() => {
         console.info('Pre-fetching game templates from the store...');

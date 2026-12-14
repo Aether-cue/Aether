@@ -324,14 +324,17 @@ export const AssetStore: React.ComponentType<{
     const fetchAssetsAndGameTemplates = React.useCallback(
       () => {
         fetchAssetsAndFilters();
-        fetchGameTemplates();
-        fetchBundles();
+        if (!onlyShowAssets) {
+          fetchGameTemplates();
+          fetchBundles();
+        }
       },
-      [fetchAssetsAndFilters, fetchGameTemplates, fetchBundles]
+      [fetchAssetsAndFilters, fetchGameTemplates, fetchBundles, onlyShowAssets]
     );
 
-    const storeError =
-      assetStoreError || privateGameTemplateStoreError || bundleStoreError;
+    const storeError = onlyShowAssets
+      ? assetStoreError
+      : assetStoreError || privateGameTemplateStoreError || bundleStoreError;
 
     const reApplySearchTextIfNeeded = React.useCallback(
       (page: AssetStorePageState): boolean => {
@@ -682,6 +685,7 @@ export const AssetStore: React.ComponentType<{
         if (
           onlyShowAssets &&
           (openedShopCategory === gameTemplatesCategoryId ||
+            openedPrivateAssetPackListingData ||
             openedPrivateGameTemplateListingData ||
             openedBundleListingData)
         ) {
@@ -690,6 +694,7 @@ export const AssetStore: React.ComponentType<{
       },
       [
         openedShopCategory,
+        openedPrivateAssetPackListingData,
         openedPrivateGameTemplateListingData,
         openedBundleListingData,
         onlyShowAssets,
@@ -921,16 +926,16 @@ export const AssetStore: React.ComponentType<{
                   </PlaceholderError>
                 ) : publicAssetPacks &&
                   privateAssetPackListingDatas &&
-                  privateGameTemplateListingDatas &&
-                  bundleListingDatas ? (
+                  (onlyShowAssets ||
+                    (privateGameTemplateListingDatas && bundleListingDatas)) ? (
                   <AssetsHome
                     ref={assetsHome}
                     publicAssetPacks={publicAssetPacks}
                     privateAssetPackListingDatas={privateAssetPackListingDatas}
                     privateGameTemplateListingDatas={
-                      privateGameTemplateListingDatas
+                      privateGameTemplateListingDatas || []
                     }
-                    bundleListingDatas={bundleListingDatas}
+                    bundleListingDatas={bundleListingDatas || []}
                     onPublicAssetPackSelection={selectPublicAssetPack}
                     onPrivateAssetPackSelection={selectPrivateAssetPack}
                     onPrivateGameTemplateSelection={selectPrivateGameTemplate}
@@ -953,15 +958,19 @@ export const AssetStore: React.ComponentType<{
                     hidePacks ? null : publicAssetPacksSearchResults
                   }
                   privateAssetPackListingDatas={
-                    hidePacks ? null : privateAssetPackListingDatasSearchResults
+                    hidePacks || onlyShowAssets
+                      ? []
+                      : privateAssetPackListingDatasSearchResults
                   }
                   privateGameTemplateListingDatas={
-                    hidePacks
-                      ? null
+                    hidePacks || onlyShowAssets
+                      ? []
                       : privateGameTemplateListingDatasSearchResults
                   }
                   bundleListingDatas={
-                    hidePacks ? null : bundleListingDatasSearchResults
+                    hidePacks || onlyShowAssets
+                      ? []
+                      : bundleListingDatasSearchResults
                   }
                   assetShortHeaders={displayedAssetShortHeaders}
                   ref={assetsList}
@@ -986,7 +995,7 @@ export const AssetStore: React.ComponentType<{
                   onPrivateAssetPackSelection={selectPrivateAssetPack}
                   onPrivateGameTemplateSelection={selectPrivateGameTemplate}
                 />
-              ) : !!openedPrivateAssetPackListingData ? (
+              ) : !onlyShowAssets && !!openedPrivateAssetPackListingData ? (
                 <PrivateAssetPackInformationPage
                   privateAssetPackListingData={
                     openedPrivateAssetPackListingData
@@ -998,7 +1007,7 @@ export const AssetStore: React.ComponentType<{
                     privateAssetPackListingDatasFromSameCreator
                   }
                 />
-              ) : !!openedPrivateGameTemplateListingData ? (
+              ) : !onlyShowAssets && !!openedPrivateGameTemplateListingData ? (
                 <PrivateGameTemplateInformationPage
                   privateGameTemplateListingData={
                     openedPrivateGameTemplateListingData
@@ -1016,7 +1025,9 @@ export const AssetStore: React.ComponentType<{
                     privateGameTemplateListingDatasFromSameCreator
                   }
                 />
-              ) : !!openedBundleListingData && getCourseCompletion ? (
+              ) : !onlyShowAssets &&
+                !!openedBundleListingData &&
+                getCourseCompletion ? (
                 <BundleInformationPage
                   bundleListingData={openedBundleListingData}
                   noPadding

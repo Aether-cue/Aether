@@ -411,7 +411,7 @@ export const AssetsHome: React.ComponentType<{
             </GridList>
           </>
         ) : null}
-        {allAssetPackBundleTiles.length ? (
+        {allAssetPackBundleTiles.length && !onlyShowAssets ? (
           <>
             <Column noMargin>
               <Line>

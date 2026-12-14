@@ -7,6 +7,7 @@ import RaisedButton from '../UI/RaisedButton';
 import { Column } from '../UI/Grid';
 import Text from '../UI/Text';
 import { ColumnStackLayout, ResponsiveLineStackLayout } from '../UI/Layout';
+import Window from '../Utils/Window';
 
 const styles = {
   container: {
@@ -27,34 +28,38 @@ const CreateProfile = ({
   onOpenLoginDialog,
   onOpenCreateAccountDialog,
   justifyContent,
-}: Props): React.Node => (
-  <Column alignItems="center">
-    <div style={styles.container}>
-      <ColumnStackLayout>
-        <Text noMargin align="center">
-          {message || (
-            <Trans>
-              You are not connected. Create an account to build your game for
-              Android, Windows, macOS and Linux in one click, and get access to
-              metrics for your game.
-            </Trans>
-          )}
-        </Text>
-        <ResponsiveLineStackLayout justifyContent="center" noMargin>
-          <RaisedButton
-            id="create-account-button"
-            label={<Trans>Create my account</Trans>}
-            onClick={onOpenCreateAccountDialog}
-            primary
-          />
-          <FlatButton
-            label={<Trans>Login</Trans>}
-            onClick={onOpenLoginDialog}
-          />
-        </ResponsiveLineStackLayout>
-      </ColumnStackLayout>
-    </div>
-  </Column>
-);
+}: Props): React.Node => {
+  if (Window.isInWebApp()) return null;
+
+  return (
+    <Column alignItems="center">
+      <div style={styles.container}>
+        <ColumnStackLayout>
+          <Text noMargin align="center">
+            {message || (
+              <Trans>
+                You are not connected. Create an account to build your game for
+                Android, Windows, macOS and Linux in one click, and get access
+                to metrics for your game.
+              </Trans>
+            )}
+          </Text>
+          <ResponsiveLineStackLayout justifyContent="center" noMargin>
+            <RaisedButton
+              id="create-account-button"
+              label={<Trans>Create my account</Trans>}
+              onClick={onOpenCreateAccountDialog}
+              primary
+            />
+            <FlatButton
+              label={<Trans>Login</Trans>}
+              onClick={onOpenLoginDialog}
+            />
+          </ResponsiveLineStackLayout>
+        </ColumnStackLayout>
+      </div>
+    </Column>
+  );
+};
 
 export default CreateProfile;

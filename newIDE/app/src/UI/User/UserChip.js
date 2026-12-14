@@ -15,6 +15,7 @@ import UserAvatar from './UserAvatar';
 import { useResponsiveWindowSize } from '../Responsive/ResponsiveWindowMeasurer';
 import IconButton from '../IconButton';
 import FlatButton from '../FlatButton';
+import Window from '../../Utils/Window';
 
 const styles = {
   buttonContainer: { flexShrink: 0 },
@@ -59,6 +60,8 @@ const UserChip = ({
 
   const isPremium = hasValidSubscriptionPlan(subscription);
   const { isMobile } = useResponsiveWindowSize();
+
+  if (Window.isInWebApp()) return null;
 
   return !profile && loginState === 'loggingIn' ? (
     <CircularProgress size={25} />
