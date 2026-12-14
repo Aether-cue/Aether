@@ -77,7 +77,8 @@ export const HomePageHeader = ({
           </Column>
           <Column>
             <LineStackLayout noMargin alignItems="center">
-              {!electron &&
+              {!Window.isInWebApp() &&
+                !electron &&
                 !isNativeMobileApp() &&
                 (isMobile ? (
                   <IconButton
