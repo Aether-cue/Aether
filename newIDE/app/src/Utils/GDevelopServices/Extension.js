@@ -4,6 +4,7 @@ import { GDevelopAssetApi } from './ApiConfigs';
 import { type UserPublicProfile } from './User';
 import { retryIfFailed } from '../RetryIfFailed';
 import { ensureIsArray } from '../DataValidator';
+import Window from '../Window';
 
 // This file is mocked by tests.
 // Don't put any function that is not calling services.
@@ -220,14 +221,22 @@ export const client: Axios = axios.create({
 export const cdnClient: Axios = axios.create();
 
 export const getExtensionsRegistry = async (): Promise<ExtensionsRegistry> => {
-  const response = await client.get(`/extension`, {
-    params: {
-      // Could be changed according to the editor environment, but keep
-      // reading from the "live" data for now.
-      environment: 'live',
-    },
-  });
-  const { databaseUrl } = response.data;
+  let databaseUrl;
+  if (Window.isInWebApp()) {
+    // The Asset API only allows gdevelop.io as a browser origin. Load the same
+    // public registry from its CORS-enabled CDN for the web editor instead.
+    databaseUrl =
+      'https://resources.gdevelop-app.com/extensions-database/extensions-database-v2.json';
+  } else {
+    const response = await client.get(`/extension`, {
+      params: {
+        // Could be changed according to the editor environment, but keep
+        // reading from the "live" data for now.
+        environment: 'live',
+      },
+    });
+    databaseUrl = response.data.databaseUrl;
+  }
 
   const extensionsRegistry: ExtensionsRegistry = await retryIfFailed(
     { times: 2 },
