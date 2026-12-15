@@ -15,6 +15,7 @@ import Tooltip from '@material-ui/core/Tooltip';
 import CircledInfo from '../../UI/CustomSvgIcons/SmallCircledInfo';
 import IconButton from '../../UI/IconButton';
 import GDevelopThemeContext from '../../UI/Theme/GDevelopThemeContext';
+import Window from '../../Utils/Window';
 
 const styles = {
   button: { width: '100%' },
@@ -48,6 +49,8 @@ export const ExtensionListItem = ({
   const alreadyInstalled = project.hasEventsFunctionsExtensionNamed(
     extensionShortHeader.name
   );
+  const isUnofficial =
+    Window.isInWebApp() && extensionShortHeader.tier === 'unofficial';
 
   // Test if the local extension comes from the Asset Store
   const fromStore = alreadyInstalled
@@ -129,6 +132,14 @@ export const ExtensionListItem = ({
                   size="small"
                   label={<Trans>Experimental extension</Trans>}
                   color="primary"
+                />
+              )}
+              {isUnofficial && (
+                <Chip
+                  size="small"
+                  label={<Trans>No oficial</Trans>}
+                  color="primary"
+                  variant="outlined"
                 />
               )}
               {extensionShortHeader.authors && (

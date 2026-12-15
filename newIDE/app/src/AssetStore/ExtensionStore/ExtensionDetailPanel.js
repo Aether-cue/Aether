@@ -179,7 +179,8 @@ export const useExtensionDetail = ({
           extensionUpdate &&
           installedExtension &&
           extensionShortHeader.version !== installedExtension.getVersion() ? (
-            extensionShortHeader.tier === 'experimental' ? (
+            extensionShortHeader.tier === 'experimental' ||
+            (Window.isInWebApp() && extensionShortHeader.tier === 'unofficial') ? (
               <Trans>Update (could break the project)</Trans>
             ) : (
               <Trans>Update</Trans>
@@ -265,6 +266,9 @@ const ExtensionDetailPanel = ({
     onUserReportIssue,
     renderInstallButtonLabel,
   } = extensionDetail;
+  const isUnofficial =
+    Window.isInWebApp() && extensionShortHeader.tier === 'unofficial';
+  const credits = extensionShortHeader.credits || [];
 
   const newBreakingChangesText = installedExtension
     ? formatBreakingChanges(
@@ -351,6 +355,177 @@ const ExtensionDetailPanel = ({
             extensions.
           </Trans>
         </AlertMessage>
+      )}
+      {isUnofficial && (
+        <AlertMessage kind="warning">
+          <Trans>
+            No oficial: esta extensión fue creada por la comunidad y no ha sido
+            revisada ni respaldada por GDevelop. Revisa la fuente y la licencia
+            antes de instalarla; los servicios externos pueden tener términos o
+            costos propios.
+          </Trans>
+        </AlertMessage>
+      )}
+      {isUnofficial && (
+        <ColumnStackLayout noMargin>
+          <Text size="sub-title">
+            <Trans>Créditos y licencia</Trans>
+          </Text>
+          {credits.length > 0 && (
+            <Text noMargin size="body2">
+              <Trans>Créditos</Trans>:{' '}
+              {credits.map((credit, index) => (
+                <React.Fragment key={`${credit.name}-${index}`}>
+                  {index > 0 ? '; ' : ''}
+                  {credit.url ? (
+                    <a
+                      href={credit.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {credit.name}
+                    </a>
+                  ) : (
+                    credit.name
+                  )}
+                  {credit.role === 'package-author' ? ' (autor del paquete)' : ''}
+                  {credit.role === 'source-credit'
+                    ? ' (crédito de la fuente)'
+                    : ''}
+                </React.Fragment>
+              ))}
+            </Text>
+          )}
+          {extensionShortHeader.licenseName && (
+            <Text noMargin size="body2">
+              <Trans>Licencia</Trans>: {extensionShortHeader.licenseName}
+              {extensionShortHeader.licenseTextUrl && (
+                <>
+                  {' · '}
+                  <a
+                    href={extensionShortHeader.licenseTextUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Trans>Texto completo</Trans>
+                  </a>
+                </>
+              )}
+              {extensionShortHeader.licenseUrl && (
+                <>
+                  {' · '}
+                  <a
+                    href={extensionShortHeader.licenseUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Trans>Fuente de licencia o permiso</Trans>
+                  </a>
+                </>
+              )}
+              {extensionShortHeader.licenseTextSourceUrl && (
+                <>
+                  {' · '}
+                  <a
+                    href={extensionShortHeader.licenseTextSourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Trans>Fuente del texto legal</Trans>
+                  </a>
+                </>
+              )}
+            </Text>
+          )}
+          {extensionShortHeader.authorNoticeUrl && (
+            <Text noMargin size="body2">
+              <a
+                href={extensionShortHeader.authorNoticeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Trans>Aviso original del autor</Trans>
+              </a>
+            </Text>
+          )}
+          {extensionShortHeader.sourceUrl && (
+            <Text noMargin size="body2">
+              <a
+                href={extensionShortHeader.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Trans>Fuente del proyecto</Trans>
+              </a>
+              {extensionShortHeader.sourcePackageUrl && (
+                <>
+                  {' · '}
+                  <a
+                    href={extensionShortHeader.sourcePackageUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Trans>Paquete original</Trans>
+                  </a>
+                </>
+              )}
+              {extensionShortHeader.noticeUrl && (
+                <>
+                  {' · '}
+                  <a
+                    href={extensionShortHeader.noticeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Trans>Avisos completos</Trans>
+                  </a>
+                </>
+              )}
+            </Text>
+          )}
+          {extensionShortHeader.additionalLicenses &&
+            extensionShortHeader.additionalLicenses.map(additionalLicense => (
+              <Text
+                noMargin
+                size="body2"
+                key={`${additionalLicense.name}-${additionalLicense.licenseName}`}
+              >
+                {additionalLicense.name}: {additionalLicense.licenseName}
+                {' · '}
+                <a
+                  href={additionalLicense.licenseTextUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Trans>Texto de licencia</Trans>
+                </a>
+                {' · '}
+                <a
+                  href={additionalLicense.licenseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Trans>Fuente</Trans>
+                </a>
+              </Text>
+            ))}
+          {extensionShortHeader.externalServices &&
+            extensionShortHeader.externalServices.map(service => (
+              <Text noMargin size="body2" key={service.name}>
+                <Trans>Servicio externo</Trans>:{' '}
+                <a href={service.url} target="_blank" rel="noopener noreferrer">
+                  {service.name}
+                </a>
+                {' — '}
+                {service.notice}
+              </Text>
+            ))}
+          {extensionShortHeader.aliasNote && (
+            <Text noMargin size="body2" color="secondary">
+              {extensionShortHeader.aliasNote}
+            </Text>
+          )}
+        </ColumnStackLayout>
       )}
       {!isCompatible && (
         <AlertMessage kind="error">

@@ -151,16 +151,110 @@ jobs:
                       raise RuntimeError(f"The deployed {kind} catalog is empty")
                   registries[kind] = registry
 
-              sample_extension = registries["extension"]["headers"][0]
+              extension_headers = registries["extension"]["headers"]
+              extension_ids = [header.get("name") for header in extension_headers]
+              if len(extension_ids) != len(set(extension_ids)):
+                  raise RuntimeError("The deployed extension catalog contains duplicate IDs")
+
+              unofficial_headers = [
+                  header for header in extension_headers
+                  if header.get("tier") == "unofficial"
+              ]
+              if len(unofficial_headers) != 34:
+                  raise RuntimeError(
+                      f"Expected 34 unofficial extensions, found {len(unofficial_headers)}"
+                  )
+
+              water3d = [header for header in extension_headers if header.get("name") == "Water3D"]
+              if len(water3d) != 1 or water3d[0].get("tier") != "reviewed":
+                  raise RuntimeError("Water3D must appear exactly once as an official reviewed extension")
+              if any(header.get("name") == "Water3D" for header in unofficial_headers):
+                  raise RuntimeError("Water3D was duplicated as an unofficial extension")
+
               for field in ("headerUrl", "url"):
-                  resource_url = urljoin(page_url, sample_extension[field])
-                  if urlsplit(resource_url).netloc != parsed.netloc:
-                      raise RuntimeError(f"Extension {field} is not hosted with the web app")
-                  json.loads(get_text(resource_url))
+                  official_resource_url = urljoin(page_url, water3d[0].get(field, ""))
+                  if urlsplit(official_resource_url).netloc != parsed.netloc:
+                      raise RuntimeError(f"Official extension {field} is not hosted with the web app")
+                  json.loads(get_text(official_resource_url))
+
+              public_manifest = json.loads(
+                  get_text(urljoin(page_url, "extensions-mirror/unofficial-extensions-manifest.json"))
+              )
+              manifest_entries = public_manifest.get("extensions", [])
+              if public_manifest.get("count") != 34 or len(manifest_entries) != 34:
+                  raise RuntimeError("The deployed unofficial extension manifest is incomplete")
+              if {entry.get("name") for entry in manifest_entries} != {
+                  header.get("name") for header in unofficial_headers
+              }:
+                  raise RuntimeError("The unofficial manifest and extension registry do not match")
+
+              notice_text = get_text(urljoin(page_url, "extensions-mirror/UNOFFICIAL-NOTICES.md"))
+              license_holders = {
+                  "OneSignal": "TheGemDev",
+                  "PerformanceMonitor": "Eldarduil",
+                  "EnvironmentMap": "Eldarduil",
+                  "SpriteStacking": "Eldarduil",
+                  "PBRMaps3D": "EldritchTentacles",
+              }
+              for header in unofficial_headers:
+                  for field in ("headerUrl", "url", "licenseTextUrl"):
+                      value = header.get(field)
+                      if not value:
+                          raise RuntimeError(f"Unofficial extension {header.get('name')} is missing {field}")
+                      resource_url = urljoin(page_url, value)
+                      if urlsplit(resource_url).netloc != parsed.netloc:
+                          raise RuntimeError(
+                              f"Unofficial extension {field} is not hosted with the web app"
+                          )
+                  package_url = urljoin(page_url, header["url"])
+                  header_url = urljoin(page_url, header["headerUrl"])
+                  package = json.loads(get_text(package_url))
+                  detailed_header = json.loads(get_text(header_url))
+                  if package.get("name") != header.get("name"):
+                      raise RuntimeError(f"Package ID mismatch for {header.get('name')}")
+                  if detailed_header.get("tier") != "unofficial" or not detailed_header.get("credit"):
+                      raise RuntimeError(f"Unofficial metadata is incomplete for {header.get('name')}")
+                  if not all(
+                      detailed_header.get(field)
+                      for field in (
+                          "sourceUrl",
+                          "sourcePackageUrl",
+                          "licenseName",
+                          "licenseUrl",
+                          "licenseTextUrl",
+                      )
+                  ):
+                      raise RuntimeError(f"Source or license metadata is incomplete for {header.get('name')}")
+                  license_url = urljoin(page_url, detailed_header["licenseTextUrl"])
+                  if urlsplit(license_url).netloc != parsed.netloc:
+                      raise RuntimeError(f"License text is not locally hosted for {header.get('name')}")
+                  license_text = get_text(license_url)
+                  if len(license_text.strip()) < 500:
+                      raise RuntimeError(f"License text is missing or too short for {header.get('name')}")
+                  if header.get("name") in license_holders and license_holders[header["name"]] not in license_text:
+                      raise RuntimeError(f"MIT attribution is incorrect for {header.get('name')}")
+                  for extra_license in detailed_header.get("additionalLicenses", []):
+                      extra_text_path = extra_license.get("licenseTextUrl")
+                      if not extra_text_path:
+                          raise RuntimeError(f"Bundled dependency license URL is missing for {header.get('name')}")
+                      extra_url = urljoin(page_url, extra_text_path)
+                      if urlsplit(extra_url).netloc != parsed.netloc:
+                          raise RuntimeError(f"Bundled dependency license is not local for {header.get('name')}")
+                      if len(get_text(extra_url).strip()) < 500:
+                          raise RuntimeError(f"Bundled dependency license is missing for {header.get('name')}")
+                  if detailed_header.get("authorNoticeUrl"):
+                      author_notice_url = urljoin(page_url, detailed_header["authorNoticeUrl"])
+                      if urlsplit(author_notice_url).netloc != parsed.netloc:
+                          raise RuntimeError("Weather's original author notice is not locally hosted")
+                      author_notice = get_text(author_notice_url)
+                      if "creativecommons.org/licenses/by-sa/4.0/" not in author_notice or "openweathermap.org/api" not in author_notice:
+                          raise RuntimeError("Weather's original author notice is incomplete")
+                  if header.get("name") not in notice_text:
+                      raise RuntimeError(f"Legal notices are missing {header.get('name')}")
 
               license_text = get_text(urljoin(page_url, "extensions-mirror/LICENSE"))
               if "MIT License" not in license_text:
-                  raise RuntimeError("The extension catalog license is missing")
+                  raise RuntimeError("The official extension catalog license is missing")
 
               script_refs = re.findall(r'<script[^>]+src=["\']([^"\']+)', html, re.I)
               style_refs = re.findall(r'<link[^>]+href=["\']([^"\']+\.css(?:\?[^"\']*)?)', html, re.I)
@@ -176,12 +270,12 @@ jobs:
                   with urllib.request.urlopen(request, timeout=45) as response:
                       if response.status != 200 or not response.read(1):
                           raise RuntimeError(f"Missing or empty app asset: {asset_url}")
-              return html_url, len(script_refs), len(style_refs), len(registries["extension"]["headers"])
+              return html_url, len(script_refs), len(style_refs), len(extension_headers), len(unofficial_headers)
 
           for attempt in range(1, attempts + 1):
               try:
-                  html_url, script_count, style_count, extension_count = check_live_site()
-                  print(f"Verified live GDevelop app at {html_url}; JavaScript bundles: {script_count}; stylesheets: {style_count}; locally hosted extensions: {extension_count}.")
+                  html_url, script_count, style_count, extension_count, unofficial_count = check_live_site()
+                  print(f"Verified live GDevelop app at {html_url}; JavaScript bundles: {script_count}; stylesheets: {style_count}; locally hosted extensions: {extension_count} ({unofficial_count} unofficial).")
                   sys.exit(0)
               except Exception as error:
                   if attempt == attempts:

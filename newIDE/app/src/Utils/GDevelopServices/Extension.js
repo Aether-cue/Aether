@@ -11,7 +11,26 @@ import Window from '../Window';
 
 const gd: libGDevelop = global.gd;
 
-type ExtensionTier = 'experimental' | 'reviewed' | 'installed';
+type ExtensionTier = 'experimental' | 'reviewed' | 'installed' | 'unofficial';
+
+export type ExtensionCredit = {|
+  name: string,
+  url?: string,
+  role?: 'package-author' | 'source-credit',
+|};
+
+export type ExtensionAdditionalLicense = {|
+  name: string,
+  licenseName: string,
+  licenseUrl: string,
+  licenseTextUrl: string,
+|};
+
+export type ExtensionExternalServiceNotice = {|
+  name: string,
+  url: string,
+  notice: string,
+|};
 
 export type ExtensionDependency = {
   extensionName: string,
@@ -36,6 +55,22 @@ export type ExtensionRegistryItemHeader = {
   requiredExtensions?: Array<ExtensionDependency>,
   // Added by the editor.
   isInstalled?: boolean,
+  // Web-only community extension provenance and legal notices.
+  isUnofficial?: boolean,
+  sourceUrl?: string,
+  sourcePackageUrl?: string,
+  packageMember?: string,
+  credits?: Array<ExtensionCredit>,
+  credit?: string,
+  licenseName?: string,
+  licenseUrl?: string,
+  licenseTextUrl?: string,
+  licenseTextSourceUrl?: string,
+  authorNoticeUrl?: string,
+  additionalLicenses?: Array<ExtensionAdditionalLicense>,
+  externalServices?: Array<ExtensionExternalServiceNotice>,
+  aliasNote?: string,
+  noticeUrl?: string,
 };
 
 export type EventsFunctionInsideExtensionShortHeader = {

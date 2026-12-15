@@ -1,0 +1,6007 @@
+{
+  "author": "",
+  "category": "Input",
+  "dimension": "",
+  "extensionNamespace": "",
+  "fullName": "Input manager (Full)",
+  "gdevelopVersion": "",
+  "helpPath": "",
+  "iconUrl": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAyMy4wLjMsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjxzdmcgdmVyc2lvbj0iMS4xIiBpZD0iSWNvbnMiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4Ig0KCSB2aWV3Qm94PSIwIDAgMzIgMzIiIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDMyIDMyOyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+DQo8c3R5bGUgdHlwZT0idGV4dC9jc3MiPg0KCS5zdDB7ZmlsbDpub25lO3N0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoyO3N0cm9rZS1saW5lY2FwOnJvdW5kO3N0cm9rZS1saW5lam9pbjpyb3VuZDtzdHJva2UtbWl0ZXJsaW1pdDoxMDt9DQo8L3N0eWxlPg0KPHBhdGggZD0iTTIxLDdjMC0yLjgtMi4yLTUtNS01cy01LDIuMi01LDVjMCwxLjYsMC44LDMuMSwyLDR2MTBjMCwwLjMsMC4xLDAuNSwwLjMsMC43YzAuNywwLjcsMS43LDEuMSwyLjcsMS4xczItMC40LDIuNy0xLjENCgljMC4yLTAuMiwwLjMtMC40LDAuMy0wLjdWMTFDMjAuMiwxMC4xLDIxLDguNiwyMSw3eiIvPg0KPHBhdGggZD0iTTI5LjgsMjMuNGwtMy40LTQuMmMwLDAsMCwwLDAsMEMyNS44LDE4LjQsMjUsMTgsMjQsMThoLTN2M2MwLDAuOC0wLjMsMS42LTAuOSwyLjFjLTEuMSwxLjEtMi42LDEuNy00LjEsMS43DQoJcy0zLTAuNi00LjEtMS43QzExLjMsMjIuNiwxMSwyMS44LDExLDIxdi0zSDhjLTAuOSwwLTEuOCwwLjQtMi4zLDEuMWwtMy40LDQuMkMyLjEsMjMuNiwyLDIzLjgsMiwyNHYzYzAsMS43LDEuMywzLDMsM2gyMg0KCWMxLjcsMCwzLTEuMywzLTN2LTNDMzAsMjMuOCwyOS45LDIzLjYsMjkuOCwyMy40eiIvPg0KPC9zdmc+DQo=",
+  "name": "inputManagerFull",
+  "previewIconUrl": "https://asset-resources.gdevelop.io/public-resources/Icons/Glyphster Pack/Master/SVG/Videogames/235773c5d3614f23af9b1e222846e5085700b3d71544f3d21a1847fd5c39241b_Videogames_gamer_joystick_controller.svg",
+  "shortDescription": "A robust input manager that simplifies the use of multiple types of inputs. Full version that takes into account and requires both the gamepad extension, and the multitouch joystick extension.",
+  "version": "0.0.4",
+  "description": [
+    "This input manager is meant to automatically handle the inputs of keyboards, controllers, and touch based joysticks and buttons. ",
+    "Requires both the Multitouch joystick extension and the gamepad extension.",
+    "",
+    "## HOW TO USE",
+    "### Mapping your controls",
+    "First, you create an array that contains the list of inputs in your game. It is HEAVILY recommended to have the inputs ``Up``, ``Down``, ``Left``, and ``Right``. Without those specific inputs, many of the events tied to directional inputs will not work.",
+    "",
+    "Then, you create a mapping structure. The objects inside of the structure should all be strings and should be named identically to the inputs that you created in the above array.",
+    "",
+    "Here's the default input list:",
+    "| **Input list** |",
+    "|----------------|",
+    "| up             |",
+    "| down           |",
+    "| left           |",
+    "| right          |",
+    "| a              |",
+    "| b              |",
+    "| x              |",
+    "| y              |",
+    "| back           |",
+    "| start          |",
+    "| lb             |",
+    "| rb             |",
+    "| lt             |",
+    "| rt             |",
+    "| ls             |",
+    "| rs             |",
+    "",
+    "By default, gamepads are mapped to the above",
+    "",
+    "For mapping keyboards, you simply name them the key you would input. For example, for the ``z`` key, you would simply type the letter as is, and for something like the enter/return key, you type ``Return``. The keyboard mapping also includes mouse mapping, with the format ``Mouse[The name of your mouse button]``. Touch inputs only function as the left mouse button within the extension. There is an expression that gives you the last mouse input you entered in said format, included in the extension. Useful for allowing player remapping. When using the extension, touchscreen mouse inputs have to be disabled and enabled through the extension's events, as otherwise, the extension would re-enable them, due to repeatedly disabling and re-enabling them to isolate touch input to only be recognized as the left mouse input. ",
+    "",
+    "Default mapping for keyboard:",
+    "| **Input list** | **Keyboard mapping** |",
+    "|----------------|----------------------|",
+    "| up             | ``Up``                   |",
+    "| down           | ``Down``                 |",
+    "| left           | ``Left``                 |",
+    "| right          | ``Right``                |",
+    "| a              | ``z``                    |",
+    "| b              | ``x``                    |",
+    "| x              | ``a``                    |",
+    "| y              | ``s``                    |",
+    "| back           | ``Escape``               |",
+    "| start          | ``Return``               |",
+    "| lb             | ``d``                    |",
+    "| rb             | ``c``                    |",
+    "| lt             | ``f``                    |",
+    "| rt             | ``v``                    |",
+    "| ls             | ``g``                    |",
+    "| rs             | ``b``                    |",
+    "",
+    "For mapping controllers, you instead use the names of the inputs according to the gamepad extension.",
+    "Here's the list, to make things easier:",
+    "| **Input**         | **Text**            |",
+    "|-------------------|---------------------|",
+    "| A button/X        | ``A``                   |",
+    "| B button/O        | ``B``                   |",
+    "| X button/Square   | ``X``                   |",
+    "| Y button/Triangle | ``Y``                   |",
+    "| LB/L1             | ``LB``                  |",
+    "| RB/R1             | ``RB``                  |",
+    "| LT/L2             | ``LT``                  |",
+    "| RT/R2             | ``RT``                  |",
+    "| Dpad Up           | ``Up``                  |",
+    "| Dpad down         | ``Down``                |",
+    "| Dpad left         | ``Left``                |",
+    "| Dpad right        | ``Right``               |",
+    "| Select/back/share | ``Back``                |",
+    "| start/options     | ``Start``               |",
+    "| LS press          | ``Click\\_Stick\\_Left``  |",
+    "| RS press          | ``Click\\_Stick\\_Right`` |",
+    "",
+    "You do not need to map multitouch buttons in the same way as above. Simply rename them to the input on the input list.",
+    "",
+    "### Using your controls",
+    "Assuming that your controls are adequately mapped, you can use them in many ways.",
+    "",
+    "You have the option to use the primary/left analog input as a dpad, You can get directional input angles (including on speficic axes), and you can get precise analog input from both multitouch controls and gamepad, simultaneously."
+  ],
+  "origin": {
+    "identifier": "inputManagerFull",
+    "name": "imported-file"
+  },
+  "tags": [],
+  "authorIds": [
+    "m4hBMBTUilft4s1V4FQQPakVDGx1"
+  ],
+  "dependencies": [],
+  "globalVariables": [
+    {
+      "folded": true,
+      "name": "player",
+      "persistentUuid": "1e32023f-53c0-4fb8-a09b-40b1bd53e36c",
+      "type": "array",
+      "children": [
+        {
+          "persistentUuid": "a9e6e76a-cdb9-41c3-88c8-2251e746d73e",
+          "type": "structure",
+          "children": [
+            {
+              "folded": true,
+              "name": "inputJustPressed",
+              "persistentUuid": "ac7a7550-0af7-46c9-a00e-a7e0070d570f",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "a",
+                  "persistentUuid": "55d0bf6a-b19b-4393-9eff-eaf40e64094a",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "b",
+                  "persistentUuid": "0ea4de0e-9647-4cb2-955a-79e5a6d2ce02",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "down",
+                  "persistentUuid": "07073891-b2c9-45cf-9765-bdc01c8f4ac9",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "left",
+                  "persistentUuid": "40451c06-aa19-4095-bd83-3790c2b988c1",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "right",
+                  "persistentUuid": "46cd02a1-ad07-4b46-92d4-77ecbb42b13c",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "select",
+                  "persistentUuid": "dcb256e0-6b73-4b41-8a20-73c80239695b",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "start",
+                  "persistentUuid": "aa62fe70-c930-424e-8661-2d7ee3eb106b",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "up",
+                  "persistentUuid": "40e8a08e-62c0-4240-9528-652820f63718",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "folded": true,
+              "name": "inputJustReleased",
+              "persistentUuid": "e772a854-842d-4660-9ef6-2df526fe98fa",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "a",
+                  "persistentUuid": "5ffb37ae-ec60-44d1-bdac-b42f09ab2fa0",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "b",
+                  "persistentUuid": "41748eb5-28df-4cc6-91af-a6d2b827438d",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "down",
+                  "persistentUuid": "9a4e9506-eff4-4601-b99d-bffc606b8a11",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "left",
+                  "persistentUuid": "033ee1a8-240c-44a9-8127-f3406eb24a4c",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "right",
+                  "persistentUuid": "59c847fd-0547-458b-98f0-cf83c932dc27",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "select",
+                  "persistentUuid": "8f6ff883-f9da-4ba3-8726-b8b25243e14f",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "start",
+                  "persistentUuid": "ab80e3c3-bc24-4a65-831f-cfab94e71bb1",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "up",
+                  "persistentUuid": "68223e11-2ed5-4d8a-a2c3-9675ed3386af",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "folded": true,
+              "name": "inputListController",
+              "persistentUuid": "dc772dbc-15e1-468b-b090-dd23c18bd9e0",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "a",
+                  "persistentUuid": "55cd19a4-2051-4f38-8277-68b3c13819b7",
+                  "type": "string",
+                  "value": "A"
+                },
+                {
+                  "name": "b",
+                  "persistentUuid": "0c19968f-14b7-4861-a352-6bc1d0c0e8c6",
+                  "type": "string",
+                  "value": "B"
+                },
+                {
+                  "name": "down",
+                  "persistentUuid": "74ccfd94-62ff-4829-ae28-e1db77444962",
+                  "type": "string",
+                  "value": "Down"
+                },
+                {
+                  "name": "left",
+                  "persistentUuid": "49732ed4-0f6e-4f63-880c-f3b625eff5dc",
+                  "type": "string",
+                  "value": "Left"
+                },
+                {
+                  "name": "right",
+                  "persistentUuid": "b4ccc613-725c-4701-9298-fea0a9690a9d",
+                  "type": "string",
+                  "value": "Right"
+                },
+                {
+                  "name": "select",
+                  "persistentUuid": "45a8759b-b82d-4981-bf84-07a79bb97b38",
+                  "type": "string",
+                  "value": "Back"
+                },
+                {
+                  "name": "start",
+                  "persistentUuid": "7c2096df-5ed0-48c1-8729-066823e23100",
+                  "type": "string",
+                  "value": "Start"
+                },
+                {
+                  "name": "up",
+                  "persistentUuid": "bf3467f2-0abe-4998-abef-c589d941f9e1",
+                  "type": "string",
+                  "value": "Up"
+                }
+              ]
+            },
+            {
+              "folded": true,
+              "name": "inputListKeyboard",
+              "persistentUuid": "2e456ece-24f4-4a4d-9c6d-0db5dcc37888",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "a",
+                  "persistentUuid": "ed31092d-1bfb-41bf-96a9-3ece78bc1481",
+                  "type": "string",
+                  "value": "z"
+                },
+                {
+                  "name": "b",
+                  "persistentUuid": "f66ca8cd-750d-478c-a550-16027b6ce0f1",
+                  "type": "string",
+                  "value": "x"
+                },
+                {
+                  "name": "down",
+                  "persistentUuid": "758d908c-7780-4312-9544-d75a0d517729",
+                  "type": "string",
+                  "value": "Down"
+                },
+                {
+                  "name": "left",
+                  "persistentUuid": "84a976aa-44c5-42b9-98aa-76b31d917337",
+                  "type": "string",
+                  "value": "Left"
+                },
+                {
+                  "name": "right",
+                  "persistentUuid": "3bdb7b24-7f32-4e2a-a3db-6bba4afefaca",
+                  "type": "string",
+                  "value": "Right"
+                },
+                {
+                  "name": "select",
+                  "persistentUuid": "8d368372-2d11-4c54-98d5-84f09a1e5a07",
+                  "type": "string",
+                  "value": "Escape"
+                },
+                {
+                  "name": "start",
+                  "persistentUuid": "660c11bf-2204-4de2-8e9f-1055fe4b7709",
+                  "type": "string",
+                  "value": "Return"
+                },
+                {
+                  "name": "up",
+                  "persistentUuid": "195548c1-d7a9-4389-b63b-8dbcbc252077",
+                  "type": "string",
+                  "value": "Up"
+                }
+              ]
+            },
+            {
+              "folded": true,
+              "name": "inputTriggered",
+              "persistentUuid": "bd679643-fbcd-4542-b8a4-17c1f7f53001",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "a",
+                  "persistentUuid": "436f8494-17a9-48b9-a2c1-bf23d8c2df89",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "b",
+                  "persistentUuid": "5c69a7a7-2154-46ad-8929-bf94a525f3d0",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "down",
+                  "persistentUuid": "534e85da-9206-4ca2-ab7b-0af0eac1b68c",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "left",
+                  "persistentUuid": "4db464b2-d3dc-4c38-bddf-c639200f9baf",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "right",
+                  "persistentUuid": "2eb5ebd9-4c54-49ff-bc8e-bf7c240ff718",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "select",
+                  "persistentUuid": "e1b31401-cd75-4ae1-b23a-7f526d07f296",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "start",
+                  "persistentUuid": "822006d7-a53a-40a3-bd5f-e2c5f9d61f26",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "up",
+                  "persistentUuid": "8d2ab23a-8e3b-49e4-9942-376fc363bcda",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "folded": true,
+          "persistentUuid": "c8739869-e48d-4fef-a57a-b97d4fe0fa77",
+          "type": "structure",
+          "children": [
+            {
+              "folded": true,
+              "name": "inputJustPressed",
+              "persistentUuid": "6af87aa1-d999-4ed4-88d2-ae71742bba40",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "a",
+                  "persistentUuid": "9c3aa219-c62c-42e5-aed2-7bbd03c8454d",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "b",
+                  "persistentUuid": "ac7c757f-48d2-4dd6-819d-4fd03358118b",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "down",
+                  "persistentUuid": "231bf813-10d1-49a4-a664-50b8970c69c1",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "left",
+                  "persistentUuid": "3ecb8611-34fe-4a5b-9ddf-0bc4d7b3338c",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "right",
+                  "persistentUuid": "e50f7344-35d1-4121-8bcb-177b911e2fc3",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "select",
+                  "persistentUuid": "7c1706ed-0e89-4fd3-b875-447b2098a315",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "start",
+                  "persistentUuid": "55d453f2-439e-404f-9aed-652d9dad3e1f",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "up",
+                  "persistentUuid": "7b1a4dae-7f20-4967-8fa6-c3f4a7a79560",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "folded": true,
+              "name": "inputJustReleased",
+              "persistentUuid": "1e2f6647-1c16-4da6-99a3-725afa6575b8",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "a",
+                  "persistentUuid": "5603147f-9b60-4d74-b6b8-0459ba73094d",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "b",
+                  "persistentUuid": "a895d8ab-d934-48a6-aedf-119559e9dbe7",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "down",
+                  "persistentUuid": "5ff20d0e-3b43-4d6e-b580-572adbc3c4e4",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "left",
+                  "persistentUuid": "0a94ad49-def6-4278-9c41-fe682fcfd5ba",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "right",
+                  "persistentUuid": "7bcbd977-1c75-4f1f-aa2c-29b20097ef74",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "select",
+                  "persistentUuid": "b5b72c51-9802-410d-b6bc-6bbb0a811416",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "start",
+                  "persistentUuid": "4ba182b5-b2cd-4e68-8c93-d5e62d230b8e",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "up",
+                  "persistentUuid": "8dc4e16c-5efe-4773-ba57-924935b8baeb",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "folded": true,
+              "name": "inputListController",
+              "persistentUuid": "9930a09a-4dd2-4945-8cb3-c516b062efc1",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "a",
+                  "persistentUuid": "e646b803-3130-4b63-bb9e-cb7f0320ecf1",
+                  "type": "string",
+                  "value": "A"
+                },
+                {
+                  "name": "b",
+                  "persistentUuid": "184c5169-e440-46f7-b7ae-8a95e8629ac3",
+                  "type": "string",
+                  "value": "B"
+                },
+                {
+                  "name": "down",
+                  "persistentUuid": "63872565-0415-48c9-b928-a229f02ba68b",
+                  "type": "string",
+                  "value": "Down"
+                },
+                {
+                  "name": "left",
+                  "persistentUuid": "b1c15de5-174c-4397-be73-88cc544dd13b",
+                  "type": "string",
+                  "value": "Left"
+                },
+                {
+                  "name": "right",
+                  "persistentUuid": "594e2148-e42b-4215-a905-4f97880a581a",
+                  "type": "string",
+                  "value": "Right"
+                },
+                {
+                  "name": "select",
+                  "persistentUuid": "3ec49b43-bb9c-4a77-9622-d2caaf3f985c",
+                  "type": "string",
+                  "value": "Back"
+                },
+                {
+                  "name": "start",
+                  "persistentUuid": "4526e592-29ab-49c1-9500-dbcc3c94d2c1",
+                  "type": "string",
+                  "value": "Start"
+                },
+                {
+                  "name": "up",
+                  "persistentUuid": "de8f0105-8a97-439e-b878-c249f70a44e0",
+                  "type": "string",
+                  "value": "Up"
+                }
+              ]
+            },
+            {
+              "name": "inputListKeyboard",
+              "persistentUuid": "dc911848-bc6b-4c1c-8060-667eb481677f",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "a",
+                  "persistentUuid": "51a1d3f0-bf84-494f-b457-e0d53f582372",
+                  "type": "string",
+                  "value": "z"
+                },
+                {
+                  "name": "b",
+                  "persistentUuid": "0156ce08-d4c3-4d15-b819-6a278c546274",
+                  "type": "string",
+                  "value": "x"
+                },
+                {
+                  "name": "down",
+                  "persistentUuid": "aa15e611-ea50-474c-8721-fb2364a6b7b9",
+                  "type": "string",
+                  "value": "Down"
+                },
+                {
+                  "name": "left",
+                  "persistentUuid": "26743eff-54f0-4d5b-abc2-7b3f144d0597",
+                  "type": "string",
+                  "value": "Left"
+                },
+                {
+                  "name": "right",
+                  "persistentUuid": "1a170f67-2aba-42d0-8137-160a786be755",
+                  "type": "string",
+                  "value": "Right"
+                },
+                {
+                  "name": "select",
+                  "persistentUuid": "077633c8-431e-44e5-ad89-1303388f929f",
+                  "type": "string",
+                  "value": "Escape"
+                },
+                {
+                  "name": "start",
+                  "persistentUuid": "1e6eb900-efa7-4d29-b019-74ec0ce8d5b7",
+                  "type": "string",
+                  "value": "Return"
+                },
+                {
+                  "name": "up",
+                  "persistentUuid": "b21fc4f9-c64f-4044-ab6a-e06faae7b876",
+                  "type": "string",
+                  "value": "Up"
+                }
+              ]
+            },
+            {
+              "folded": true,
+              "name": "inputTriggered",
+              "persistentUuid": "742de4e9-cf63-4db0-8317-2dabe1ec0929",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "a",
+                  "persistentUuid": "9266e849-f90a-4a59-bc94-4c0ff2093af0",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "b",
+                  "persistentUuid": "9d307ca0-e086-4938-9885-41bc10710eaf",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "down",
+                  "persistentUuid": "884d444a-33e3-4f76-befe-33eb8a6d9969",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "left",
+                  "persistentUuid": "098af554-b291-49c4-bcca-e348e0eb4f5a",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "right",
+                  "persistentUuid": "ee3c52af-7389-412e-a6a4-5a0923d826e5",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "select",
+                  "persistentUuid": "2b94e2cc-062a-4119-93ce-78ee509e0a5a",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "start",
+                  "persistentUuid": "9dfce627-593a-4ebd-a6bb-0e41672f2e62",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "up",
+                  "persistentUuid": "61d6d667-d6d4-48d9-9079-c319790449d1",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "folded": true,
+          "persistentUuid": "8e7d804f-a799-42d8-b026-b0e5532037ed",
+          "type": "structure",
+          "children": [
+            {
+              "folded": true,
+              "name": "inputJustPressed",
+              "persistentUuid": "b1705caf-457a-44cc-b30f-778a4490917d",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "a",
+                  "persistentUuid": "e53e5673-e9ca-4573-8483-650ffe9e005f",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "b",
+                  "persistentUuid": "6769a660-acf6-4406-9c7c-10c995ebef8f",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "down",
+                  "persistentUuid": "90ff74ae-0e34-4a37-b519-2c23eff3bf38",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "left",
+                  "persistentUuid": "813c0289-2980-486e-855a-46c6647e6ea5",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "right",
+                  "persistentUuid": "6b234b49-6b7b-48ff-a9c2-7293be4cb62d",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "select",
+                  "persistentUuid": "63d85545-cf3f-49f7-b05d-4792a69835fe",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "start",
+                  "persistentUuid": "40aabd9c-38c0-439b-b492-0a6bbe2ef5cb",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "up",
+                  "persistentUuid": "36fbe6d9-9d0d-4ee0-a8cb-aac58a4eb8a6",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "folded": true,
+              "name": "inputJustReleased",
+              "persistentUuid": "ea4dc338-667b-4ceb-a108-0c45accf6f06",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "a",
+                  "persistentUuid": "38d6c09b-4cf8-4e44-8c7a-9367d5fc4839",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "b",
+                  "persistentUuid": "82930ec4-c280-46fb-9236-3136a34897dc",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "down",
+                  "persistentUuid": "ea420817-38fe-4a23-88f1-c7c3d9338f45",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "left",
+                  "persistentUuid": "63bd320e-869f-4e49-a45e-86c719590fec",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "right",
+                  "persistentUuid": "618af9aa-b769-4d15-99a9-b122d9e74f16",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "select",
+                  "persistentUuid": "aced70bb-1edc-4368-a7d5-2116e193c694",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "start",
+                  "persistentUuid": "a0dfd368-e07d-4738-b98f-a7d4ccd91b06",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "up",
+                  "persistentUuid": "67dc04b5-6762-4978-8da8-4cbef7545541",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "folded": true,
+              "name": "inputListController",
+              "persistentUuid": "dcd46a72-6007-4e69-8b7e-2503375327a9",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "a",
+                  "persistentUuid": "3485851b-77dd-457d-9a4d-f172738ee51b",
+                  "type": "string",
+                  "value": "A"
+                },
+                {
+                  "name": "b",
+                  "persistentUuid": "01468871-1cdb-4ee8-bcd1-b9ad1b0c4d8b",
+                  "type": "string",
+                  "value": "B"
+                },
+                {
+                  "name": "down",
+                  "persistentUuid": "8ff08202-667a-48e2-bd59-6d91ec1cbc20",
+                  "type": "string",
+                  "value": "Down"
+                },
+                {
+                  "name": "left",
+                  "persistentUuid": "d0bb96df-9ff4-4e73-8216-290f61a22a23",
+                  "type": "string",
+                  "value": "Left"
+                },
+                {
+                  "name": "right",
+                  "persistentUuid": "b3deccb4-5c3b-4172-a19e-d37f472301d8",
+                  "type": "string",
+                  "value": "Right"
+                },
+                {
+                  "name": "select",
+                  "persistentUuid": "874b32b5-ea44-47a8-9099-711e16a8ff79",
+                  "type": "string",
+                  "value": "Back"
+                },
+                {
+                  "name": "start",
+                  "persistentUuid": "58d950ab-a227-4bd6-bf3a-671ddef35737",
+                  "type": "string",
+                  "value": "Start"
+                },
+                {
+                  "name": "up",
+                  "persistentUuid": "8d04fccb-e25b-4e4a-bb75-c92e09ff1a5d",
+                  "type": "string",
+                  "value": "Up"
+                }
+              ]
+            },
+            {
+              "name": "inputListKeyboard",
+              "persistentUuid": "41392732-3346-4b05-a939-8cc2f166be54",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "a",
+                  "persistentUuid": "30d2319b-56fe-4cbf-8845-42e830fb6364",
+                  "type": "string",
+                  "value": "z"
+                },
+                {
+                  "name": "b",
+                  "persistentUuid": "460de9d4-e596-4a64-a346-84391bd81264",
+                  "type": "string",
+                  "value": "x"
+                },
+                {
+                  "name": "down",
+                  "persistentUuid": "c83959ce-ac70-44b2-b032-64061e88f740",
+                  "type": "string",
+                  "value": "Down"
+                },
+                {
+                  "name": "left",
+                  "persistentUuid": "d7818409-697d-4bce-9da2-508a31a865cc",
+                  "type": "string",
+                  "value": "Left"
+                },
+                {
+                  "name": "right",
+                  "persistentUuid": "70bebee2-af96-4496-b104-9de74de42cd4",
+                  "type": "string",
+                  "value": "Right"
+                },
+                {
+                  "name": "select",
+                  "persistentUuid": "45041ff6-dabc-4e58-9caa-18b030375e72",
+                  "type": "string",
+                  "value": "Escape"
+                },
+                {
+                  "name": "start",
+                  "persistentUuid": "e45f86eb-a18f-41ee-a740-f268dc67cc27",
+                  "type": "string",
+                  "value": "Return"
+                },
+                {
+                  "name": "up",
+                  "persistentUuid": "23ceb30e-7b07-40dd-9da9-168e34f4356c",
+                  "type": "string",
+                  "value": "Up"
+                }
+              ]
+            },
+            {
+              "folded": true,
+              "name": "inputTriggered",
+              "persistentUuid": "dc491856-2b8d-461b-878f-eccc78963cc6",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "a",
+                  "persistentUuid": "914faf89-eed8-4593-85b6-b9f0c4d11c0b",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "b",
+                  "persistentUuid": "d9451a6a-e42b-4651-82c2-04b8aca4b714",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "down",
+                  "persistentUuid": "5d1c2104-9874-4d8c-9874-2a1aa0b2a15f",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "left",
+                  "persistentUuid": "87f398db-2d46-4320-b12f-9e224dae36e3",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "right",
+                  "persistentUuid": "6b690897-6aef-4b92-9568-eb0595800f6c",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "select",
+                  "persistentUuid": "32ba0849-a3b9-48b7-87cf-983692c90f56",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "start",
+                  "persistentUuid": "f60d4d45-f0b3-4128-a462-a7083aa21c72",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "up",
+                  "persistentUuid": "41f29a1d-1b86-4ab0-86bb-0224d48c0dab",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "folded": true,
+          "persistentUuid": "790b626c-2a8f-44a7-a797-ff33fd729e19",
+          "type": "structure",
+          "children": [
+            {
+              "folded": true,
+              "name": "inputJustPressed",
+              "persistentUuid": "96aefe76-8f6b-4ee3-b9cc-568ba7cb3b11",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "a",
+                  "persistentUuid": "d9b30b74-4869-4346-932c-5cf3bcf6872d",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "b",
+                  "persistentUuid": "20344b7d-c94b-4f53-9b2a-c0f776c1d346",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "down",
+                  "persistentUuid": "2715bb80-48d7-4ee4-af7a-84f3c928dfc3",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "left",
+                  "persistentUuid": "af5c8578-6e96-48ca-b92c-04f808cacb3a",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "right",
+                  "persistentUuid": "1c3a4078-9129-4f06-a613-e4aec039a579",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "select",
+                  "persistentUuid": "78272a08-ec1b-4e6b-b5e1-3bb9becab4b3",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "start",
+                  "persistentUuid": "6530c26b-5439-4bb3-80a8-22b3b763fc86",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "up",
+                  "persistentUuid": "797551eb-7df1-43eb-9175-c8db8365c903",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "folded": true,
+              "name": "inputJustReleased",
+              "persistentUuid": "59cf8bf8-4daa-4b59-9808-535b862e43f2",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "a",
+                  "persistentUuid": "ad17aa7c-48f4-4c15-b31f-94468aa050e9",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "b",
+                  "persistentUuid": "513c49f4-a842-4fcf-b11a-e74ec2b00dcf",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "down",
+                  "persistentUuid": "388ab01a-9637-44d2-be77-a2b6ad060311",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "left",
+                  "persistentUuid": "ad15bde8-8c2b-4385-b588-100b0996b406",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "right",
+                  "persistentUuid": "51211e6c-6281-4443-a161-0d21304539c9",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "select",
+                  "persistentUuid": "a7ef07b1-c05a-493e-8c78-621179a564d4",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "start",
+                  "persistentUuid": "d546b56d-3f16-4a53-ab86-609fe1ad9ce6",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "up",
+                  "persistentUuid": "f9961e4c-3b56-43a9-bd6f-5e22fd181f1b",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "folded": true,
+              "name": "inputListController",
+              "persistentUuid": "ec632031-27b7-40f4-87ac-827e21f1af99",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "a",
+                  "persistentUuid": "ef4e219d-817b-434b-b426-fc4344154d05",
+                  "type": "string",
+                  "value": "A"
+                },
+                {
+                  "name": "b",
+                  "persistentUuid": "8be38eef-5109-4ad0-9b07-e1a2ba0a1ef7",
+                  "type": "string",
+                  "value": "B"
+                },
+                {
+                  "name": "down",
+                  "persistentUuid": "d16738e1-ef21-414d-b0b2-618bf2b7033e",
+                  "type": "string",
+                  "value": "Down"
+                },
+                {
+                  "name": "left",
+                  "persistentUuid": "5e162e18-97eb-44c2-a4ce-fe8653931867",
+                  "type": "string",
+                  "value": "Left"
+                },
+                {
+                  "name": "right",
+                  "persistentUuid": "85f30710-cd4e-43df-bcd6-999d3b05460b",
+                  "type": "string",
+                  "value": "Right"
+                },
+                {
+                  "name": "select",
+                  "persistentUuid": "0c575a58-b361-4a09-a0cf-722d90ad3b0e",
+                  "type": "string",
+                  "value": "Back"
+                },
+                {
+                  "name": "start",
+                  "persistentUuid": "889a499f-eb16-4281-9c4d-b65923d2dbd4",
+                  "type": "string",
+                  "value": "Start"
+                },
+                {
+                  "name": "up",
+                  "persistentUuid": "fa6f98df-45f3-4203-a351-32362c617026",
+                  "type": "string",
+                  "value": "Up"
+                }
+              ]
+            },
+            {
+              "name": "inputListKeyboard",
+              "persistentUuid": "e7790996-de7d-45e2-a369-042313fd062f",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "a",
+                  "persistentUuid": "aa7e8eeb-33ff-474f-afb2-7ef9c08d61c0",
+                  "type": "string",
+                  "value": "z"
+                },
+                {
+                  "name": "b",
+                  "persistentUuid": "933910c6-1385-4b21-babe-6705b1b6cbc9",
+                  "type": "string",
+                  "value": "x"
+                },
+                {
+                  "name": "down",
+                  "persistentUuid": "c0ee5d75-d81c-4424-9c91-016af6292a8b",
+                  "type": "string",
+                  "value": "Down"
+                },
+                {
+                  "name": "left",
+                  "persistentUuid": "b4c49088-c59c-4bbf-bd49-10bca3271df9",
+                  "type": "string",
+                  "value": "Left"
+                },
+                {
+                  "name": "right",
+                  "persistentUuid": "bf61057c-f1ba-41f1-b7be-a436c1d00c10",
+                  "type": "string",
+                  "value": "Right"
+                },
+                {
+                  "name": "select",
+                  "persistentUuid": "379239ff-1f1c-49d1-be5b-36be1769d72c",
+                  "type": "string",
+                  "value": "Escape"
+                },
+                {
+                  "name": "start",
+                  "persistentUuid": "f7db5827-8c73-4de9-87e1-0bf4784fc02c",
+                  "type": "string",
+                  "value": "Return"
+                },
+                {
+                  "name": "up",
+                  "persistentUuid": "af6249c4-45f7-4898-b253-b20100553309",
+                  "type": "string",
+                  "value": "Up"
+                }
+              ]
+            },
+            {
+              "folded": true,
+              "name": "inputTriggered",
+              "persistentUuid": "4a3777f4-a698-4513-a289-9495be927c4e",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "a",
+                  "persistentUuid": "f2a54e62-b33b-40bf-8fa6-45489a571cf1",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "b",
+                  "persistentUuid": "59e40d2a-7514-40b9-b8ad-41bd384ec48d",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "down",
+                  "persistentUuid": "6ba681a6-6465-4b2a-b549-24198ec2983d",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "left",
+                  "persistentUuid": "f721eb78-32d8-4c5c-8610-b3750fe2db0e",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "right",
+                  "persistentUuid": "3fd0f551-0f60-4a32-b4de-250df775638b",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "select",
+                  "persistentUuid": "4ebcb8af-b3b8-48e6-9f8b-bc7f7ba25139",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "start",
+                  "persistentUuid": "080db77c-1a43-4a8f-a1bb-d8e22f303554",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "up",
+                  "persistentUuid": "9afd7ce2-8f45-4a80-9c73-043dce4bc336",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "folded": true,
+      "name": "inputlist",
+      "persistentUuid": "b50844bb-614c-4746-956b-c1c89fefc5a0",
+      "type": "array",
+      "children": [
+        {
+          "persistentUuid": "765c9ba4-2a8b-4796-ab49-378419288666",
+          "type": "string",
+          "value": "up"
+        },
+        {
+          "persistentUuid": "f89bbdec-6815-4b2c-a766-e12c4f9d48c8",
+          "type": "string",
+          "value": "down"
+        },
+        {
+          "persistentUuid": "c9b52c31-97eb-4c09-bd17-faf82d5d25be",
+          "type": "string",
+          "value": "left"
+        },
+        {
+          "persistentUuid": "1cc6255f-c99a-4baa-adf3-9eeee9a8a83f",
+          "type": "string",
+          "value": "right"
+        },
+        {
+          "persistentUuid": "31d90a72-158a-4cac-92c4-9d587f508347",
+          "type": "string",
+          "value": "a"
+        },
+        {
+          "persistentUuid": "2a2cbfc9-846d-443d-bae4-de4e012087f5",
+          "type": "string",
+          "value": "b"
+        },
+        {
+          "persistentUuid": "701397dc-548f-4d1d-ac44-4bed645afb39",
+          "type": "string",
+          "value": "x"
+        },
+        {
+          "persistentUuid": "65d520cb-4e13-483c-8039-8103fc105460",
+          "type": "string",
+          "value": "y"
+        },
+        {
+          "persistentUuid": "0f76886d-7a59-4198-8a04-094f63c8335c",
+          "type": "string",
+          "value": "back"
+        },
+        {
+          "persistentUuid": "cdeab1df-5f35-4577-b756-1281ba3af532",
+          "type": "string",
+          "value": "start"
+        },
+        {
+          "persistentUuid": "0e17546d-1e41-4c02-85d6-5e6bf942ae78",
+          "type": "string",
+          "value": "lb"
+        },
+        {
+          "persistentUuid": "01f5bd93-eaf5-4166-b82b-aff4cfaca3bf",
+          "type": "string",
+          "value": "rb"
+        },
+        {
+          "persistentUuid": "d7cb050d-0ce3-4178-8060-d54e8efc21e6",
+          "type": "string",
+          "value": "lt"
+        },
+        {
+          "persistentUuid": "94fb2c4c-fd1b-42f6-a7cc-c5c5f11cc6cc",
+          "type": "string",
+          "value": "rt"
+        },
+        {
+          "persistentUuid": "6ab37353-8599-4b27-a1d2-2cac80d399a5",
+          "type": "string",
+          "value": "ls"
+        },
+        {
+          "persistentUuid": "b250f656-19cb-4a8a-8fc3-3a3bca2384da",
+          "type": "string",
+          "value": "rs"
+        }
+      ]
+    },
+    {
+      "name": "keyboardReserved",
+      "persistentUuid": "1bd10beb-6376-4d27-b926-a77eb0c1d0b0",
+      "type": "boolean",
+      "value": true
+    },
+    {
+      "name": "keyboardReservation",
+      "persistentUuid": "8b031d8f-bed7-4693-85fc-745f3547336f",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "folded": true,
+      "name": "inputListControllerDefault",
+      "persistentUuid": "3e2ffb4e-413e-4b36-abac-ba22ecfe4992",
+      "type": "structure",
+      "children": [
+        {
+          "name": "a",
+          "persistentUuid": "655806a2-73ca-4c32-addc-1db8681ef40d",
+          "type": "string",
+          "value": "A"
+        },
+        {
+          "name": "b",
+          "persistentUuid": "764a1909-4665-49f2-a24e-ae71fce5bb0b",
+          "type": "string",
+          "value": "B"
+        },
+        {
+          "name": "back",
+          "persistentUuid": "08cd92b1-344b-4a3f-8972-cb5c364562b3",
+          "type": "string",
+          "value": "Back"
+        },
+        {
+          "name": "down",
+          "persistentUuid": "882d8fea-0630-43aa-a12a-63e14346bcb9",
+          "type": "string",
+          "value": "Down"
+        },
+        {
+          "name": "lb",
+          "persistentUuid": "3a7cb115-c711-49b8-b43b-ca32a254fb07",
+          "type": "string",
+          "value": "LB"
+        },
+        {
+          "name": "left",
+          "persistentUuid": "d2562bdb-5569-46b7-b508-366c1db52810",
+          "type": "string",
+          "value": "Left"
+        },
+        {
+          "name": "ls",
+          "persistentUuid": "c9caf40f-3dbe-4095-8d0f-04db243ae2f1",
+          "type": "string",
+          "value": "Click_Stick_Left"
+        },
+        {
+          "name": "lt",
+          "persistentUuid": "92402f0e-c0b1-431d-b5d8-6bddf5b5cb9e",
+          "type": "string",
+          "value": "LT"
+        },
+        {
+          "name": "rb",
+          "persistentUuid": "932f2699-1c00-4e38-8222-ef78998e02e9",
+          "type": "string",
+          "value": "RB"
+        },
+        {
+          "name": "right",
+          "persistentUuid": "3eb95d20-5698-4a24-b3da-3913344321ab",
+          "type": "string",
+          "value": "Right"
+        },
+        {
+          "name": "rs",
+          "persistentUuid": "8c1e973d-d161-4682-b87d-a4159662b054",
+          "type": "string",
+          "value": "Click_Stick_Right"
+        },
+        {
+          "name": "rt",
+          "persistentUuid": "f89859f1-2e23-4b2d-b5a6-dc127e90811b",
+          "type": "string",
+          "value": "RT"
+        },
+        {
+          "name": "start",
+          "persistentUuid": "06ff9fb1-5aa7-460d-8b63-5c045ec11b1b",
+          "type": "string",
+          "value": "Start"
+        },
+        {
+          "name": "up",
+          "persistentUuid": "858dbd64-0e08-462c-9ea6-8392f4dad4ff",
+          "type": "string",
+          "value": "Up"
+        },
+        {
+          "name": "x",
+          "persistentUuid": "4cfd8208-4005-4d71-a2c9-d5925c0cbdfd",
+          "type": "string",
+          "value": "X"
+        },
+        {
+          "name": "y",
+          "persistentUuid": "904a824b-dc39-41a3-ade9-b425dd5dbbe0",
+          "type": "string",
+          "value": "Y"
+        }
+      ]
+    },
+    {
+      "folded": true,
+      "name": "inputListKeyboardDefault",
+      "persistentUuid": "a28193bc-332b-4031-904b-1238149a0dd6",
+      "type": "structure",
+      "children": [
+        {
+          "name": "a",
+          "persistentUuid": "24917a8e-2a0a-4360-8264-30c8017d9e6f",
+          "type": "string",
+          "value": "z"
+        },
+        {
+          "name": "b",
+          "persistentUuid": "96e8b594-4ada-4bac-b7d3-0cee6f5f7098",
+          "type": "string",
+          "value": "x"
+        },
+        {
+          "name": "back",
+          "persistentUuid": "d2d97202-d702-4552-aeaf-b0025eeb86c2",
+          "type": "string",
+          "value": "Escape"
+        },
+        {
+          "name": "down",
+          "persistentUuid": "93b9b72a-2512-4e3a-8187-36604e66ffec",
+          "type": "string",
+          "value": "Down"
+        },
+        {
+          "name": "lb",
+          "persistentUuid": "5a8f74ea-67a3-4194-aa99-06c33e982113",
+          "type": "string",
+          "value": "d"
+        },
+        {
+          "name": "left",
+          "persistentUuid": "ae75074e-305d-4c3d-be73-2c60b9c194c1",
+          "type": "string",
+          "value": "Left"
+        },
+        {
+          "name": "ls",
+          "persistentUuid": "44cb33b7-bcf7-4f27-92a3-7f3c7991ce1a",
+          "type": "string",
+          "value": "g"
+        },
+        {
+          "name": "lt",
+          "persistentUuid": "20337578-e640-4621-b1a8-6f3cc60d005a",
+          "type": "string",
+          "value": "c"
+        },
+        {
+          "name": "rb",
+          "persistentUuid": "a03efdb1-ad51-48e6-8422-7030b62f89cd",
+          "type": "string",
+          "value": "f"
+        },
+        {
+          "name": "right",
+          "persistentUuid": "722358e4-3ee0-41e7-b9c4-f52974a6ed8b",
+          "type": "string",
+          "value": "Right"
+        },
+        {
+          "name": "rs",
+          "persistentUuid": "d70a43fc-3546-47b5-9c5e-eb1c53a459e1",
+          "type": "string",
+          "value": "b"
+        },
+        {
+          "name": "rt",
+          "persistentUuid": "f303447e-c367-493c-9e8f-2157a5d3f0fd",
+          "type": "string",
+          "value": "v"
+        },
+        {
+          "name": "start",
+          "persistentUuid": "1ea8a7d5-a745-4830-bbdc-6f27f135ae7e",
+          "type": "string",
+          "value": "Return"
+        },
+        {
+          "name": "up",
+          "persistentUuid": "ec2d775a-3722-4e89-822f-0ea83184ed83",
+          "type": "string",
+          "value": "Up"
+        },
+        {
+          "name": "x",
+          "persistentUuid": "58b08fb0-d5e4-415c-afa5-a6c5b9bdfac9",
+          "type": "string",
+          "value": "a"
+        },
+        {
+          "name": "y",
+          "persistentUuid": "8af2b61e-7c7e-4d80-8f33-2e34c11801fa",
+          "type": "string",
+          "value": "s"
+        }
+      ]
+    },
+    {
+      "folded": true,
+      "name": "joystick",
+      "persistentUuid": "971e1255-87ec-4127-b946-f48c5142f35a",
+      "type": "structure",
+      "children": [
+        {
+          "name": "down",
+          "persistentUuid": "6ea79b3e-cb8a-4aec-bf2a-ac0066f93f72",
+          "type": "string",
+          "value": "Down"
+        },
+        {
+          "name": "left",
+          "persistentUuid": "06d8d9c5-36d7-4c1b-8f17-a36c0c1d1c20",
+          "type": "string",
+          "value": "Left"
+        },
+        {
+          "name": "right",
+          "persistentUuid": "ba1c6edf-21d1-48a9-b3bb-5a3cca836d4f",
+          "type": "string",
+          "value": "Right"
+        },
+        {
+          "name": "up",
+          "persistentUuid": "00ea979a-2bde-4a1b-9bf1-1676cb4ec624",
+          "type": "string",
+          "value": "Up"
+        }
+      ]
+    },
+    {
+      "name": "leftStickActsAsDPAD",
+      "persistentUuid": "5e9f70e6-d868-4faf-ba39-0e64d4e947d1",
+      "type": "boolean",
+      "value": false
+    },
+    {
+      "name": "touchscreenEnabled",
+      "persistentUuid": "5321b15a-b723-4cf5-ac67-d8895ceb9c2c",
+      "type": "boolean",
+      "value": true
+    },
+    {
+      "name": "lastMouseButtonPressed",
+      "persistentUuid": "d5b65e05-1037-4006-8eaa-bc62f2954227",
+      "type": "string",
+      "value": ""
+    }
+  ],
+  "sceneVariables": [],
+  "eventsFunctions": [
+    {
+      "description": "Detect when a player's button is pressed",
+      "fullName": "Input pressed",
+      "functionType": "Condition",
+      "group": "I-O",
+      "name": "ButtonPressed",
+      "sentence": "player _PARAM1_ _PARAM2_ button pressed",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "SetReturnBoolean"
+              },
+              "parameters": [
+                "False"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "BooleanVariable"
+              },
+              "parameters": [
+                "player[playerNo-1].inputTriggered[input]",
+                "True",
+                ""
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "SetReturnBoolean"
+              },
+              "parameters": [
+                "True"
+              ]
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "description": "Player number",
+          "name": "playerNo",
+          "supplementaryInformation": "[\"1\",\"2\",\"3\",\"4\"]",
+          "type": "numberWithChoices"
+        },
+        {
+          "description": "Button",
+          "name": "input",
+          "supplementaryInformation": "[\"up\",\"down\",\"left\",\"right\",\"a\",\"b\",\"start\",\"select\"]",
+          "type": "stringWithSelector"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "fullName": "",
+      "functionType": "Action",
+      "name": "onScenePreEvents",
+      "sentence": "",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "inputManagerFull::clear_unmapped_inputs"
+              },
+              "parameters": [
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "folded": true,
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "BooleanVariable"
+                  },
+                  "parameters": [
+                    "touchscreenEnabled",
+                    "=",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "TouchSimulateMouse"
+                  },
+                  "parameters": [
+                    "",
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "BooleanVariable"
+                  },
+                  "parameters": [
+                    "touchscreenEnabled",
+                    "True",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "TouchSimulateMouse"
+                  },
+                  "parameters": [
+                    "",
+                    "yes"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [],
+              "actions": [
+                {
+                  "type": {
+                    "value": "inputManagerFull::record_last_mouse_key_pressed"
+                  },
+                  "parameters": [
+                    "",
+                    ""
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::ForEachChildVariable",
+          "iterableVariableName": "player",
+          "valueIteratorVariableName": "PlayerValues",
+          "keyIteratorVariableName": "PlayerNo",
+          "conditions": [],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [],
+              "actions": []
+            },
+            {
+              "type": "BuiltinCommonInstructions::ForEachChildVariable",
+              "iterableVariableName": "player[PlayerNo].inputListController",
+              "valueIteratorVariableName": "child",
+              "keyIteratorVariableName": "",
+              "conditions": [],
+              "actions": [],
+              "variables": [
+                {
+                  "name": "controllerSpecificInput",
+                  "persistentUuid": "dce33fc0-bb45-485a-8863-e30c55e9f6dc",
+                  "type": "string",
+                  "value": ""
+                },
+                {
+                  "name": "controllerSpecificInputName",
+                  "type": "number",
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::ForEachChildVariable",
+              "iterableVariableName": "player[PlayerNo].inputJustPressed",
+              "valueIteratorVariableName": "currentInput",
+              "keyIteratorVariableName": "currentInputName",
+              "conditions": [],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetBooleanVariable"
+                  },
+                  "parameters": [
+                    "player[PlayerNo].inputJustPressed[currentInputName]",
+                    "False",
+                    ""
+                  ]
+                }
+              ],
+              "variables": [
+                {
+                  "name": "currentInput",
+                  "persistentUuid": "220c3bc8-12e1-4626-9d86-4b6c9ec86aa0",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "currentInputName",
+                  "persistentUuid": "c896b5c8-192d-43f8-9433-776850155000",
+                  "type": "string",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::ForEachChildVariable",
+              "iterableVariableName": "player[PlayerNo].inputJustReleased",
+              "valueIteratorVariableName": "currentInput",
+              "keyIteratorVariableName": "currentInputName",
+              "conditions": [],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetBooleanVariable"
+                  },
+                  "parameters": [
+                    "player[PlayerNo].inputJustReleased[currentInputName]",
+                    "False",
+                    ""
+                  ]
+                }
+              ],
+              "variables": [
+                {
+                  "name": "currentInput",
+                  "persistentUuid": "220c3bc8-12e1-4626-9d86-4b6c9ec86aa0",
+                  "type": "boolean",
+                  "value": false
+                },
+                {
+                  "name": "currentInputName",
+                  "persistentUuid": "c896b5c8-192d-43f8-9433-776850155000",
+                  "type": "string",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Comment",
+              "color": {
+                "b": 109,
+                "g": 230,
+                "r": 255,
+                "textB": 0,
+                "textG": 0,
+                "textR": 0
+              },
+              "comment": "Deprecated"
+            },
+            {
+              "disabled": true,
+              "folded": true,
+              "type": "BuiltinCommonInstructions::ForEachChildVariable",
+              "iterableVariableName": "inputlist",
+              "valueIteratorVariableName": "currentInputName",
+              "keyIteratorVariableName": "",
+              "conditions": [],
+              "actions": [],
+              "events": [
+                {
+                  "folded": true,
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BuiltinCommonInstructions::Or"
+                      },
+                      "parameters": [],
+                      "subInstructions": [
+                        {
+                          "type": {
+                            "value": "BuiltinCommonInstructions::And"
+                          },
+                          "parameters": [],
+                          "subInstructions": [
+                            {
+                              "type": {
+                                "value": "KeyFromTextPressed"
+                              },
+                              "parameters": [
+                                "",
+                                "player[PlayerNo].inputListKeyboard[currentInputName]"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "BuiltinCommonInstructions::Or"
+                              },
+                              "parameters": [],
+                              "subInstructions": [
+                                {
+                                  "type": {
+                                    "value": "BooleanVariable"
+                                  },
+                                  "parameters": [
+                                    "keyboardReserved",
+                                    "=",
+                                    ""
+                                  ]
+                                },
+                                {
+                                  "type": {
+                                    "value": "NumberVariable"
+                                  },
+                                  "parameters": [
+                                    "keyboardReservation",
+                                    "=",
+                                    "PlayerNo"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "Gamepads::C_Button_pressed"
+                          },
+                          "parameters": [
+                            "",
+                            "PlayerNo+1",
+                            "player[PlayerNo].inputListController[currentInputName]",
+                            ""
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "Gamepads::C_Axis_pushed"
+                          },
+                          "parameters": [
+                            "",
+                            "PlayerNo+1",
+                            "\"Left\"",
+                            "joystick[currentInputName]",
+                            ""
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SpriteMultitouchJoystick::IsButtonPressed"
+                          },
+                          "parameters": [
+                            "",
+                            "PlayerNo+1",
+                            "currentInputName",
+                            "joystick[currentInputName]"
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "actions": [],
+                  "events": [
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "BooleanVariable"
+                          },
+                          "parameters": [
+                            "player[PlayerNo].inputTriggered[currentInputName]",
+                            "=",
+                            ""
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetBooleanVariable"
+                          },
+                          "parameters": [
+                            "player[PlayerNo].inputJustPressed[currentInputName]",
+                            "True",
+                            ""
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetBooleanVariable"
+                          },
+                          "parameters": [
+                            "player[PlayerNo].inputTriggered[currentInputName]",
+                            "True",
+                            ""
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "folded": true,
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "inverted": true,
+                        "value": "SpriteMultitouchJoystick::IsButtonPressed"
+                      },
+                      "parameters": [
+                        "",
+                        "PlayerNo+1",
+                        "currentInputName",
+                        "joystick[currentInputName]"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "inverted": true,
+                        "value": "Gamepads::C_Button_pressed"
+                      },
+                      "parameters": [
+                        "",
+                        "PlayerNo+1",
+                        "player[PlayerNo].inputListController[currentInputName]",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "inverted": true,
+                        "value": "Gamepads::C_Axis_pushed"
+                      },
+                      "parameters": [
+                        "",
+                        "PlayerNo+1",
+                        "\"Left\"",
+                        "joystick[currentInputName]",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "BuiltinCommonInstructions::And"
+                      },
+                      "parameters": [],
+                      "subInstructions": [
+                        {
+                          "type": {
+                            "inverted": true,
+                            "value": "KeyFromTextPressed"
+                          },
+                          "parameters": [
+                            "",
+                            "player[PlayerNo].inputListKeyboard[currentInputName]"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "BuiltinCommonInstructions::Or"
+                          },
+                          "parameters": [],
+                          "subInstructions": [
+                            {
+                              "type": {
+                                "value": "BooleanVariable"
+                              },
+                              "parameters": [
+                                "keyboardReserved",
+                                "=",
+                                ""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "NumberVariable"
+                              },
+                              "parameters": [
+                                "keyboardReservation",
+                                "=",
+                                "PlayerNo"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "actions": [],
+                  "events": [
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "BooleanVariable"
+                          },
+                          "parameters": [
+                            "player[PlayerNo].inputTriggered[currentInputName]",
+                            "True",
+                            ""
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetBooleanVariable"
+                          },
+                          "parameters": [
+                            "player[PlayerNo].inputJustReleased[currentInputName]",
+                            "True",
+                            ""
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetBooleanVariable"
+                          },
+                          "parameters": [
+                            "player[PlayerNo].inputTriggered[currentInputName]",
+                            "False",
+                            ""
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "variables": [
+                {
+                  "name": "currentInputName",
+                  "persistentUuid": "e8c997fc-4658-4f26-8dff-e33f3c8ec187",
+                  "type": "string",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Comment",
+              "color": {
+                "b": 109,
+                "g": 230,
+                "r": 255,
+                "textB": 0,
+                "textG": 0,
+                "textR": 0
+              },
+              "comment": "Separating the detection for buttons and directions. This way, we no longer get spammed with an error in the console. Important for debugging."
+            },
+            {
+              "type": "BuiltinCommonInstructions::Comment",
+              "color": {
+                "b": 134,
+                "g": 233,
+                "r": 184,
+                "textB": 0,
+                "textG": 0,
+                "textR": 0
+              },
+              "comment": "Buttons (no directions when simulating left joystick as dpad)"
+            },
+            {
+              "type": "BuiltinCommonInstructions::ForEachChildVariable",
+              "iterableVariableName": "inputlist",
+              "valueIteratorVariableName": "currentInputName",
+              "keyIteratorVariableName": "",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "BuiltinCommonInstructions::Not"
+                  },
+                  "parameters": [],
+                  "subInstructions": [
+                    {
+                      "type": {
+                        "value": "BooleanVariable"
+                      },
+                      "parameters": [
+                        "leftStickActsAsDPAD",
+                        "True",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "BuiltinCommonInstructions::Or"
+                      },
+                      "parameters": [],
+                      "subInstructions": [
+                        {
+                          "type": {
+                            "value": "StringVariable"
+                          },
+                          "parameters": [
+                            "currentInputName",
+                            "=",
+                            "\"up\""
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "StringVariable"
+                          },
+                          "parameters": [
+                            "currentInputName",
+                            "=",
+                            "\"down\""
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "StringVariable"
+                          },
+                          "parameters": [
+                            "currentInputName",
+                            "=",
+                            "\"left\""
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "StringVariable"
+                          },
+                          "parameters": [
+                            "currentInputName",
+                            "=",
+                            "\"right\""
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "actions": [],
+              "events": [
+                {
+                  "folded": true,
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BuiltinCommonInstructions::Or"
+                      },
+                      "parameters": [],
+                      "subInstructions": [
+                        {
+                          "type": {
+                            "value": "BuiltinCommonInstructions::And"
+                          },
+                          "parameters": [],
+                          "subInstructions": [
+                            {
+                              "type": {
+                                "value": "VariableChildExists2"
+                              },
+                              "parameters": [
+                                "player[PlayerNo].inputListKeyboard",
+                                "currentInputName"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "BuiltinCommonInstructions::Or"
+                              },
+                              "parameters": [],
+                              "subInstructions": [
+                                {
+                                  "type": {
+                                    "value": "KeyFromTextPressed"
+                                  },
+                                  "parameters": [
+                                    "",
+                                    "player[PlayerNo].inputListKeyboard[currentInputName]"
+                                  ]
+                                },
+                                {
+                                  "type": {
+                                    "value": "inputManagerFull::mouse_detection"
+                                  },
+                                  "parameters": [
+                                    "",
+                                    "player[PlayerNo].inputListKeyboard[currentInputName]",
+                                    ""
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "BuiltinCommonInstructions::Or"
+                              },
+                              "parameters": [],
+                              "subInstructions": [
+                                {
+                                  "type": {
+                                    "value": "BooleanVariable"
+                                  },
+                                  "parameters": [
+                                    "keyboardReserved",
+                                    "=",
+                                    ""
+                                  ]
+                                },
+                                {
+                                  "type": {
+                                    "value": "NumberVariable"
+                                  },
+                                  "parameters": [
+                                    "keyboardReservation",
+                                    "=",
+                                    "PlayerNo"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "BuiltinCommonInstructions::And"
+                          },
+                          "parameters": [],
+                          "subInstructions": [
+                            {
+                              "type": {
+                                "value": "VariableChildExists2"
+                              },
+                              "parameters": [
+                                "player[PlayerNo].inputListController",
+                                "currentInputName"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "Gamepads::C_Button_pressed"
+                              },
+                              "parameters": [
+                                "",
+                                "PlayerNo+1",
+                                "player[PlayerNo].inputListController[currentInputName]",
+                                ""
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SpriteMultitouchJoystick::IsButtonPressed"
+                          },
+                          "parameters": [
+                            "",
+                            "PlayerNo+1",
+                            "currentInputName",
+                            "joystick[currentInputName]"
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "actions": [],
+                  "events": [
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "BooleanVariable"
+                          },
+                          "parameters": [
+                            "player[PlayerNo].inputTriggered[currentInputName]",
+                            "=",
+                            ""
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetBooleanVariable"
+                          },
+                          "parameters": [
+                            "player[PlayerNo].inputJustPressed[currentInputName]",
+                            "True",
+                            ""
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetBooleanVariable"
+                          },
+                          "parameters": [
+                            "player[PlayerNo].inputTriggered[currentInputName]",
+                            "True",
+                            ""
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Else",
+                  "conditions": [],
+                  "actions": [],
+                  "events": [
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "BooleanVariable"
+                          },
+                          "parameters": [
+                            "player[PlayerNo].inputTriggered[currentInputName]",
+                            "True",
+                            ""
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetBooleanVariable"
+                          },
+                          "parameters": [
+                            "player[PlayerNo].inputJustReleased[currentInputName]",
+                            "True",
+                            ""
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetBooleanVariable"
+                          },
+                          "parameters": [
+                            "player[PlayerNo].inputTriggered[currentInputName]",
+                            "False",
+                            ""
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "variables": [
+                {
+                  "name": "currentInputName",
+                  "persistentUuid": "e8c997fc-4658-4f26-8dff-e33f3c8ec187",
+                  "type": "string",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Comment",
+              "color": {
+                "b": 134,
+                "g": 233,
+                "r": 184,
+                "textB": 0,
+                "textG": 0,
+                "textR": 0
+              },
+              "comment": "Only directions (when simulating left joystick as dpad"
+            },
+            {
+              "type": "BuiltinCommonInstructions::ForEachChildVariable",
+              "iterableVariableName": "inputlist",
+              "valueIteratorVariableName": "currentInputName",
+              "keyIteratorVariableName": "",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "BooleanVariable"
+                  },
+                  "parameters": [
+                    "leftStickActsAsDPAD",
+                    "True",
+                    ""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "BuiltinCommonInstructions::Or"
+                  },
+                  "parameters": [],
+                  "subInstructions": [
+                    {
+                      "type": {
+                        "value": "StringVariable"
+                      },
+                      "parameters": [
+                        "currentInputName",
+                        "=",
+                        "\"up\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "StringVariable"
+                      },
+                      "parameters": [
+                        "currentInputName",
+                        "=",
+                        "\"down\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "StringVariable"
+                      },
+                      "parameters": [
+                        "currentInputName",
+                        "=",
+                        "\"left\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "StringVariable"
+                      },
+                      "parameters": [
+                        "currentInputName",
+                        "=",
+                        "\"right\""
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "actions": [],
+              "events": [
+                {
+                  "folded": true,
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BuiltinCommonInstructions::Or"
+                      },
+                      "parameters": [],
+                      "subInstructions": [
+                        {
+                          "type": {
+                            "value": "BuiltinCommonInstructions::And"
+                          },
+                          "parameters": [],
+                          "subInstructions": [
+                            {
+                              "type": {
+                                "value": "BuiltinCommonInstructions::Or"
+                              },
+                              "parameters": [],
+                              "subInstructions": [
+                                {
+                                  "type": {
+                                    "value": "KeyFromTextPressed"
+                                  },
+                                  "parameters": [
+                                    "",
+                                    "player[PlayerNo].inputListKeyboard[currentInputName]"
+                                  ]
+                                },
+                                {
+                                  "type": {
+                                    "value": "inputManagerFull::mouse_detection"
+                                  },
+                                  "parameters": [
+                                    "",
+                                    "player[PlayerNo].inputListKeyboard[currentInputName]",
+                                    ""
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "BuiltinCommonInstructions::Or"
+                              },
+                              "parameters": [],
+                              "subInstructions": [
+                                {
+                                  "type": {
+                                    "value": "BooleanVariable"
+                                  },
+                                  "parameters": [
+                                    "keyboardReserved",
+                                    "=",
+                                    ""
+                                  ]
+                                },
+                                {
+                                  "type": {
+                                    "value": "NumberVariable"
+                                  },
+                                  "parameters": [
+                                    "keyboardReservation",
+                                    "=",
+                                    "PlayerNo"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "BuiltinCommonInstructions::And"
+                          },
+                          "parameters": [],
+                          "subInstructions": [
+                            {
+                              "type": {
+                                "value": "VariableChildExists2"
+                              },
+                              "parameters": [
+                                "player[PlayerNo].inputListController",
+                                "currentInputName"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "Gamepads::C_Button_pressed"
+                              },
+                              "parameters": [
+                                "",
+                                "PlayerNo+1",
+                                "player[PlayerNo].inputListController[currentInputName]",
+                                ""
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "Gamepads::C_Axis_pushed"
+                          },
+                          "parameters": [
+                            "",
+                            "PlayerNo+1",
+                            "\"Left\"",
+                            "joystick[currentInputName]",
+                            ""
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "inputManagerFull::multitouch_joystick_inclusive_direction_mapping"
+                          },
+                          "parameters": [
+                            "",
+                            "PlayerNo+1",
+                            "\"Primary\"",
+                            "joystick[currentInputName]",
+                            ""
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SpriteMultitouchJoystick::IsButtonPressed"
+                          },
+                          "parameters": [
+                            "",
+                            "PlayerNo+1",
+                            "currentInputName",
+                            "joystick[currentInputName]"
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "actions": [],
+                  "events": [
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "BooleanVariable"
+                          },
+                          "parameters": [
+                            "player[PlayerNo].inputTriggered[currentInputName]",
+                            "=",
+                            ""
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetBooleanVariable"
+                          },
+                          "parameters": [
+                            "player[PlayerNo].inputJustPressed[currentInputName]",
+                            "True",
+                            ""
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetBooleanVariable"
+                          },
+                          "parameters": [
+                            "player[PlayerNo].inputTriggered[currentInputName]",
+                            "True",
+                            ""
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Else",
+                  "conditions": [],
+                  "actions": [],
+                  "events": [
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "BooleanVariable"
+                          },
+                          "parameters": [
+                            "player[PlayerNo].inputTriggered[currentInputName]",
+                            "True",
+                            ""
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetBooleanVariable"
+                          },
+                          "parameters": [
+                            "player[PlayerNo].inputJustReleased[currentInputName]",
+                            "True",
+                            ""
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetBooleanVariable"
+                          },
+                          "parameters": [
+                            "player[PlayerNo].inputTriggered[currentInputName]",
+                            "False",
+                            ""
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "variables": [
+                {
+                  "name": "currentInputName",
+                  "persistentUuid": "e8c997fc-4658-4f26-8dff-e33f3c8ec187",
+                  "type": "string",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "variables": [
+            {
+              "name": "PlayerNo",
+              "persistentUuid": "46fd3f93-36a9-4603-91d4-d1e6762c8155",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "PlayerValues",
+              "persistentUuid": "b33b6036-22e5-4dbb-8a2c-3363e4f52753",
+              "type": "structure",
+              "children": []
+            }
+          ]
+        }
+      ],
+      "parameters": [],
+      "objectGroups": []
+    },
+    {
+      "description": "Detect when a player's button was just pressed",
+      "fullName": "Input just pressed",
+      "functionType": "Condition",
+      "group": "I-O",
+      "name": "ButtonJustPressed",
+      "sentence": "player _PARAM1_ _PARAM2_ button just pressed",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "SetReturnBoolean"
+              },
+              "parameters": [
+                "False"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "BooleanVariable"
+              },
+              "parameters": [
+                "player[playerNo-1].inputJustPressed[input]",
+                "True",
+                ""
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "SetReturnBoolean"
+              },
+              "parameters": [
+                "True"
+              ]
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "description": "Player number",
+          "name": "playerNo",
+          "supplementaryInformation": "[\"1\",\"2\",\"3\",\"4\"]",
+          "type": "numberWithChoices"
+        },
+        {
+          "description": "Button",
+          "name": "input",
+          "supplementaryInformation": "[\"up\",\"down\",\"left\",\"right\",\"a\",\"b\",\"start\",\"select\"]",
+          "type": "stringWithSelector"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "Detect when a player's button was just released",
+      "fullName": "Input just released",
+      "functionType": "Condition",
+      "group": "I-O",
+      "name": "ButtonJustReleased",
+      "sentence": "player _PARAM1_ _PARAM2_ button just released",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "SetReturnBoolean"
+              },
+              "parameters": [
+                "False"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "BooleanVariable"
+              },
+              "parameters": [
+                "player[playerNo-1].inputJustReleased[input]",
+                "True",
+                ""
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "SetReturnBoolean"
+              },
+              "parameters": [
+                "True"
+              ]
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "description": "Player number",
+          "name": "playerNo",
+          "supplementaryInformation": "[\"1\",\"2\",\"3\",\"4\"]",
+          "type": "numberWithChoices"
+        },
+        {
+          "description": "Button",
+          "name": "input",
+          "supplementaryInformation": "[\"up\",\"down\",\"left\",\"right\",\"a\",\"b\",\"start\",\"select\"]",
+          "type": "stringWithSelector"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "the angle of a player's digital directional input",
+      "fullName": "Directional input angle",
+      "functionType": "ExpressionAndCondition",
+      "group": "I-O",
+      "name": "InputDirection",
+      "sentence": "The angle of player _PARAM1_'s digital directional input",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "inputManagerFull::ButtonPressed"
+                  },
+                  "parameters": [
+                    "",
+                    "playerNo",
+                    "\"up\"",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "VerticalDir",
+                    "-",
+                    "1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "inputManagerFull::ButtonPressed"
+                  },
+                  "parameters": [
+                    "",
+                    "playerNo",
+                    "\"down\"",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "VerticalDir",
+                    "+",
+                    "1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "inputManagerFull::ButtonPressed"
+                  },
+                  "parameters": [
+                    "",
+                    "playerNo",
+                    "\"left\"",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "HorizontalDir",
+                    "-",
+                    "1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "inputManagerFull::ButtonPressed"
+                  },
+                  "parameters": [
+                    "",
+                    "playerNo",
+                    "\"right\"",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "HorizontalDir",
+                    "+",
+                    "1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetReturnNumber"
+                  },
+                  "parameters": [
+                    "AngleBetweenPositions(0,0,HorizontalDir,VerticalDir)"
+                  ]
+                }
+              ]
+            }
+          ],
+          "variables": [
+            {
+              "name": "VerticalDir",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "HorizontalDir",
+              "type": "number",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "expressionType": {
+        "type": "expression"
+      },
+      "parameters": [
+        {
+          "description": "",
+          "name": "playerNo",
+          "supplementaryInformation": "[\"1\",\"2\",\"3\",\"4\"]",
+          "type": "numberWithChoices"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "Detect if a directional input was pressed",
+      "fullName": "Direction pressed",
+      "functionType": "Condition",
+      "group": "I-O",
+      "name": "DirectionalInputPressed",
+      "sentence": "Player _PARAM1_ direction pressed",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "inputManagerFull::ButtonPressed"
+                  },
+                  "parameters": [
+                    "",
+                    "playerNo",
+                    "\"up\"",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "VerticalDir",
+                    "-",
+                    "1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "inputManagerFull::ButtonPressed"
+                  },
+                  "parameters": [
+                    "",
+                    "playerNo",
+                    "\"down\"",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "VerticalDir",
+                    "+",
+                    "1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "inputManagerFull::ButtonPressed"
+                  },
+                  "parameters": [
+                    "",
+                    "playerNo",
+                    "\"left\"",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "HorizontalDir",
+                    "-",
+                    "1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "inputManagerFull::ButtonPressed"
+                  },
+                  "parameters": [
+                    "",
+                    "playerNo",
+                    "\"right\"",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "HorizontalDir",
+                    "+",
+                    "1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "BuiltinCommonInstructions::Or"
+                  },
+                  "parameters": [],
+                  "subInstructions": [
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "HorizontalDir",
+                        "!=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "VerticalDir",
+                        "!=",
+                        "0"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetReturnBoolean"
+                  },
+                  "parameters": [
+                    "True"
+                  ]
+                }
+              ]
+            }
+          ],
+          "variables": [
+            {
+              "name": "VerticalDir",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "HorizontalDir",
+              "type": "number",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "description": "",
+          "name": "playerNo",
+          "supplementaryInformation": "[\"1\",\"2\",\"3\",\"4\"]",
+          "type": "numberWithChoices"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "Detect when a player's button is pressed",
+      "fullName": "Any input pressed",
+      "functionType": "Condition",
+      "group": "I-O",
+      "name": "AnyButtonPressed",
+      "sentence": "player _PARAM1_ button pressed",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "SetReturnBoolean"
+              },
+              "parameters": [
+                "False"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": []
+        },
+        {
+          "type": "BuiltinCommonInstructions::ForEachChildVariable",
+          "iterableVariableName": "player[playerNo-1].inputTriggered",
+          "valueIteratorVariableName": "child",
+          "keyIteratorVariableName": "input",
+          "conditions": [
+            {
+              "type": {
+                "value": "BooleanVariable"
+              },
+              "parameters": [
+                "player[playerNo-1].inputTriggered[input]",
+                "True",
+                ""
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "SetReturnBoolean"
+              },
+              "parameters": [
+                "True"
+              ]
+            }
+          ],
+          "variables": [
+            {
+              "name": "input",
+              "persistentUuid": "42f06104-997b-4fde-9404-18d8b373fce3",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "name": "child",
+              "persistentUuid": "364a0760-28c8-43fe-be58-b7ed1a14dbda",
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "description": "Player number",
+          "name": "playerNo",
+          "supplementaryInformation": "[\"1\",\"2\",\"3\",\"4\"]",
+          "type": "numberWithChoices"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "Detect when a player's button is pressed",
+      "fullName": "Any input just pressed",
+      "functionType": "Condition",
+      "group": "I-O",
+      "name": "AnyButtonJustPressed",
+      "sentence": "player _PARAM1_ button pressed",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "SetReturnBoolean"
+              },
+              "parameters": [
+                "False"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": []
+        },
+        {
+          "type": "BuiltinCommonInstructions::ForEachChildVariable",
+          "iterableVariableName": "player[playerNo-1].inputJustPressed",
+          "valueIteratorVariableName": "child",
+          "keyIteratorVariableName": "input",
+          "conditions": [
+            {
+              "type": {
+                "value": "BooleanVariable"
+              },
+              "parameters": [
+                "player[playerNo-1].inputJustPressed[input]",
+                "True",
+                ""
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "SetReturnBoolean"
+              },
+              "parameters": [
+                "True"
+              ]
+            }
+          ],
+          "variables": [
+            {
+              "name": "input",
+              "persistentUuid": "42f06104-997b-4fde-9404-18d8b373fce3",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "name": "child",
+              "persistentUuid": "364a0760-28c8-43fe-be58-b7ed1a14dbda",
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "description": "Player number",
+          "name": "playerNo",
+          "supplementaryInformation": "[\"1\",\"2\",\"3\",\"4\"]",
+          "type": "numberWithChoices"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "Detect when a player's button is pressed",
+      "fullName": "Any input just released",
+      "functionType": "Condition",
+      "group": "I-O",
+      "name": "AnyButtonJustReleased",
+      "sentence": "player _PARAM1_ button pressed",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "SetReturnBoolean"
+              },
+              "parameters": [
+                "False"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": []
+        },
+        {
+          "type": "BuiltinCommonInstructions::ForEachChildVariable",
+          "iterableVariableName": "player[playerNo-1].inputJustReleased",
+          "valueIteratorVariableName": "child",
+          "keyIteratorVariableName": "input",
+          "conditions": [
+            {
+              "type": {
+                "value": "BooleanVariable"
+              },
+              "parameters": [
+                "player[playerNo-1].inputJustReleased[input]",
+                "True",
+                ""
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "SetReturnBoolean"
+              },
+              "parameters": [
+                "True"
+              ]
+            }
+          ],
+          "variables": [
+            {
+              "name": "input",
+              "persistentUuid": "42f06104-997b-4fde-9404-18d8b373fce3",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "name": "child",
+              "persistentUuid": "364a0760-28c8-43fe-be58-b7ed1a14dbda",
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "description": "Player number",
+          "name": "playerNo",
+          "supplementaryInformation": "[\"1\",\"2\",\"3\",\"4\"]",
+          "type": "numberWithChoices"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "The direction of an analog input, in degrees",
+      "fullName": "Analog Direction",
+      "functionType": "ExpressionAndCondition",
+      "group": "I-O",
+      "name": "analogInputDirection",
+      "sentence": "The direction of the _PARAM2_ analog input on controller _PARAM1_",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "StringVariable"
+              },
+              "parameters": [
+                "chosen_joystick",
+                "=",
+                "\"primary\""
+              ]
+            }
+          ],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "Gamepads::StickForce"
+                  },
+                  "parameters": [
+                    "",
+                    ">",
+                    "SpriteMultitouchJoystick::StickForce(ControllerNo,\"Primary\")",
+                    "1",
+                    "\"Left\"",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetReturnNumber"
+                  },
+                  "parameters": [
+                    "Gamepads::StickAngle(ControllerNo,\"Left\")"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Else",
+              "conditions": [],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetReturnNumber"
+                  },
+                  "parameters": [
+                    "SpriteMultitouchJoystick::StickAngle(ControllerNo,\"Primary\")"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "StringVariable"
+              },
+              "parameters": [
+                "chosen_joystick",
+                "=",
+                "\"secondary\""
+              ]
+            }
+          ],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "Gamepads::StickForce"
+                  },
+                  "parameters": [
+                    "",
+                    ">",
+                    "SpriteMultitouchJoystick::StickForce(ControllerNo,\"Secondary\")",
+                    "1",
+                    "\"Right\"",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetReturnNumber"
+                  },
+                  "parameters": [
+                    "Gamepads::StickAngle(ControllerNo,\"Right\")"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Else",
+              "conditions": [],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetReturnNumber"
+                  },
+                  "parameters": [
+                    "SpriteMultitouchJoystick::StickAngle(ControllerNo,\"Secondary\")"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "expressionType": {
+        "type": "expression"
+      },
+      "parameters": [
+        {
+          "description": "Controller",
+          "name": "ControllerNo",
+          "supplementaryInformation": "[\"1\",\"2\",\"3\",\"4\"]",
+          "type": "numberWithChoices"
+        },
+        {
+          "description": "a pick between the primary and secondary joystick (left is primary, right is secondary)",
+          "name": "chosen_joystick",
+          "supplementaryInformation": "[\"primary\",\"secondary\"]",
+          "type": "stringWithSelector"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "The force of an analog input, from 0 to 1.",
+      "fullName": "Analog Force",
+      "functionType": "ExpressionAndCondition",
+      "group": "I-O",
+      "name": "analogInputForce",
+      "sentence": "The force of the _PARAM2_ analog input on controller _PARAM1_",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "StringVariable"
+              },
+              "parameters": [
+                "chosen_joystick",
+                "=",
+                "\"primary\""
+              ]
+            }
+          ],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "Gamepads::StickForce"
+                  },
+                  "parameters": [
+                    "",
+                    ">",
+                    "SpriteMultitouchJoystick::StickForce(ControllerNo,\"Primary\")",
+                    "1",
+                    "\"Left\"",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetReturnNumber"
+                  },
+                  "parameters": [
+                    "Gamepads::StickForce(ControllerNo,\"Left\")"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Else",
+              "conditions": [],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetReturnNumber"
+                  },
+                  "parameters": [
+                    "SpriteMultitouchJoystick::StickForce(ControllerNo,\"Primary\")"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "StringVariable"
+              },
+              "parameters": [
+                "chosen_joystick",
+                "=",
+                "\"secondary\""
+              ]
+            }
+          ],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "Gamepads::StickForce"
+                  },
+                  "parameters": [
+                    "",
+                    ">",
+                    "SpriteMultitouchJoystick::StickForce(ControllerNo,\"Primary\")",
+                    "1",
+                    "\"Left\"",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetReturnNumber"
+                  },
+                  "parameters": [
+                    "Gamepads::StickForce(ControllerNo,\"Right\")"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Else",
+              "conditions": [],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetReturnNumber"
+                  },
+                  "parameters": [
+                    "SpriteMultitouchJoystick::StickForce(ControllerNo,\"Secondary\")"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "expressionType": {
+        "type": "expression"
+      },
+      "parameters": [
+        {
+          "description": "Controller",
+          "name": "ControllerNo",
+          "supplementaryInformation": "[\"1\",\"2\",\"3\",\"4\"]",
+          "type": "numberWithChoices"
+        },
+        {
+          "description": "a pick between the primary and secondary joystick (left is primary, right is secondary)",
+          "name": "chosen_joystick",
+          "supplementaryInformation": "[\"primary\",\"secondary\"]",
+          "type": "stringWithSelector"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "the direction of a player's vertical digital directional input",
+      "fullName": "Vertical digital direction",
+      "functionType": "ExpressionAndCondition",
+      "group": "I-O",
+      "name": "InputDirectionVertical",
+      "sentence": "The direction of player _PARAM1_'s vertical digital directional input",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "inputManagerFull::ButtonPressed"
+                  },
+                  "parameters": [
+                    "",
+                    "playerNo",
+                    "\"up\"",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "VerticalDir",
+                    "-",
+                    "1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "inputManagerFull::ButtonPressed"
+                  },
+                  "parameters": [
+                    "",
+                    "playerNo",
+                    "\"down\"",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "VerticalDir",
+                    "+",
+                    "1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetReturnNumber"
+                  },
+                  "parameters": [
+                    "AngleBetweenPositions(0,0,HorizontalDir,VerticalDir)"
+                  ]
+                }
+              ]
+            }
+          ],
+          "variables": [
+            {
+              "name": "VerticalDir",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "HorizontalDir",
+              "type": "number",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "expressionType": {
+        "type": "expression"
+      },
+      "parameters": [
+        {
+          "description": "",
+          "name": "playerNo",
+          "supplementaryInformation": "[\"1\",\"2\",\"3\",\"4\"]",
+          "type": "numberWithChoices"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "the angle of a player's horizontal digital directional input",
+      "fullName": "Horizontal digital direction",
+      "functionType": "ExpressionAndCondition",
+      "group": "I-O",
+      "name": "InputDirectionHorizontal",
+      "sentence": "The direction of player _PARAM1_'s horizontal digital directional input",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "inputManagerFull::ButtonPressed"
+                  },
+                  "parameters": [
+                    "",
+                    "playerNo",
+                    "\"left\"",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "HorizontalDir",
+                    "-",
+                    "1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "inputManagerFull::ButtonPressed"
+                  },
+                  "parameters": [
+                    "",
+                    "playerNo",
+                    "\"right\"",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "HorizontalDir",
+                    "+",
+                    "1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetReturnNumber"
+                  },
+                  "parameters": [
+                    "AngleBetweenPositions(0,0,HorizontalDir,VerticalDir)"
+                  ]
+                }
+              ]
+            }
+          ],
+          "variables": [
+            {
+              "name": "VerticalDir",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "HorizontalDir",
+              "type": "number",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "expressionType": {
+        "type": "expression"
+      },
+      "parameters": [
+        {
+          "description": "",
+          "name": "playerNo",
+          "supplementaryInformation": "[\"1\",\"2\",\"3\",\"4\"]",
+          "type": "numberWithChoices"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "Detect if a horizontal directional input was pressed",
+      "fullName": "Horizontal direction pressed",
+      "functionType": "Condition",
+      "group": "I-O",
+      "name": "HorizontalInputPressed",
+      "sentence": "Player _PARAM1_ horizontal direction pressed",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "inputManagerFull::ButtonPressed"
+                  },
+                  "parameters": [
+                    "",
+                    "playerNo",
+                    "\"left\"",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "HorizontalDir",
+                    "-",
+                    "1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "inputManagerFull::ButtonPressed"
+                  },
+                  "parameters": [
+                    "",
+                    "playerNo",
+                    "\"right\"",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "HorizontalDir",
+                    "+",
+                    "1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "BuiltinCommonInstructions::Or"
+                  },
+                  "parameters": [],
+                  "subInstructions": [
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "HorizontalDir",
+                        "!=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "VerticalDir",
+                        "!=",
+                        "0"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetReturnBoolean"
+                  },
+                  "parameters": [
+                    "True"
+                  ]
+                }
+              ]
+            }
+          ],
+          "variables": [
+            {
+              "name": "VerticalDir",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "HorizontalDir",
+              "type": "number",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "description": "",
+          "name": "playerNo",
+          "supplementaryInformation": "[\"1\",\"2\",\"3\",\"4\"]",
+          "type": "numberWithChoices"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "Detect if a vertical directional input was pressed",
+      "fullName": "Vertical Direction pressed",
+      "functionType": "Condition",
+      "group": "I-O",
+      "name": "VerticalInputPressed",
+      "sentence": "Player _PARAM1_ vertical direction pressed",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "inputManagerFull::ButtonPressed"
+                  },
+                  "parameters": [
+                    "",
+                    "playerNo",
+                    "\"up\"",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "VerticalDir",
+                    "-",
+                    "1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "inputManagerFull::ButtonPressed"
+                  },
+                  "parameters": [
+                    "",
+                    "playerNo",
+                    "\"down\"",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "VerticalDir",
+                    "+",
+                    "1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "BuiltinCommonInstructions::Or"
+                  },
+                  "parameters": [],
+                  "subInstructions": [
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "HorizontalDir",
+                        "!=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "VerticalDir",
+                        "!=",
+                        "0"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetReturnBoolean"
+                  },
+                  "parameters": [
+                    "True"
+                  ]
+                }
+              ]
+            }
+          ],
+          "variables": [
+            {
+              "name": "VerticalDir",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "HorizontalDir",
+              "type": "number",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "description": "",
+          "name": "playerNo",
+          "supplementaryInformation": "[\"1\",\"2\",\"3\",\"4\"]",
+          "type": "numberWithChoices"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "fullName": "",
+      "functionType": "Action",
+      "name": "onFirstSceneLoaded",
+      "sentence": "",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "if (gdjs._inputManager){",
+            "    return;",
+            "}",
+            "gdjs._inputManager = {}",
+            "function cleanClone(sender, receiver) {",
+            "    if (receiver.getType() == sender.getType()) {",
+            "        console.log(\"The two are of the same type (\" + sender.getType() + \"). The sender will now overwrite the receiver.\")",
+            "        if (sender.isPrimitive()) {",
+            "            //receiver.setValue(sender.getValue())",
+            "            gdjs.Variable.copy(sender, receiver, false)",
+            "            console.log(\"The receiver value is now\" + '\"' + receiver.getValue() + '\"' + \".\")",
+            "        }",
+            "        else {",
+            "            //receiver.replaceChildren(sender.getAllChildren())",
+            "            gdjs.Variable.copy(sender, receiver, false)",
+            "            console.log(\"Successfully cloned structure/array.\")",
+            "",
+            "        }",
+            "    }",
+            "    else {",
+            "        console.log(\"The two variables are not of the same type. The sender will not overwrite the receiver.\")",
+            "    }",
+            "",
+            "}",
+            "",
+            "gdjs._inputManager.clone = cleanClone"
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false
+        },
+        {
+          "type": "BuiltinCommonInstructions::Repeat",
+          "repeatExpression": "4",
+          "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "inputManagerFull::set_structure_variable_to_another"
+              },
+              "parameters": [
+                "",
+                "player[LoopIndex].inputListController",
+                "inputListControllerDefault",
+                ""
+              ]
+            }
+          ],
+          "variables": [
+            {
+              "name": "LoopIndex",
+              "persistentUuid": "c4e6b414-451c-4b71-a2c5-81fbc8c7c52f",
+              "type": "number",
+              "value": 0
+            }
+          ],
+          "loopIndexVariable": "LoopIndex"
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "DebuggerTools::ConsoleLog"
+              },
+              "parameters": [
+                "\"successfully mapped all controllers\"",
+                "\"info\"",
+                "\"Input Manager\""
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Repeat",
+          "repeatExpression": "4",
+          "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "inputManagerFull::set_structure_variable_to_another"
+              },
+              "parameters": [
+                "",
+                "player[LoopIndex].inputListKeyboard",
+                "inputListKeyboardDefault",
+                ""
+              ]
+            }
+          ],
+          "variables": [
+            {
+              "name": "LoopIndex",
+              "persistentUuid": "c4e6b414-451c-4b71-a2c5-81fbc8c7c52f",
+              "type": "number",
+              "value": 0
+            }
+          ],
+          "loopIndexVariable": "LoopIndex"
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "DebuggerTools::ConsoleLog"
+              },
+              "parameters": [
+                "\"Successfully mapped keyboard\"",
+                "\"info\"",
+                "\"Input Manager\""
+              ]
+            }
+          ]
+        }
+      ],
+      "parameters": [],
+      "objectGroups": []
+    },
+    {
+      "description": "Turns the first variable into the second one. The two must be the same type.",
+      "fullName": "Assign the values of one variable to another.",
+      "functionType": "Action",
+      "name": "set_structure_variable_to_another",
+      "private": true,
+      "sentence": "Turn _PARAM1_ into _PARAM2_",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "var var1 = eventsFunctionContext.getArgument(\"receiver\")",
+            "var var2 = eventsFunctionContext.getArgument(\"sender\")",
+            "if (var1.getType() == var2.getType()){",
+            "    console.log(\"The two are of the same type (\"+var2.getType()+\"). The sender will now overwrite the receiver.\")",
+            "    if (var2.isPrimitive()){",
+            "        //var1.setValue(var2.getValue())",
+            "        gdjs.Variable.copy(var2,var1,false)",
+            "        console.log(\"The receiver value is now\"+'\"'+ var1.getValue()+'\"'+\".\")",
+            "    }",
+            "    else{",
+            "        //var1.replaceChildren(var2.getAllChildren())",
+            "        gdjs.Variable.copy(var2,var1,false)",
+            "        console.log(\"Successfully cloned structure/array.\")",
+            "        ",
+            "    }",
+            "}",
+            "else{",
+            "    console.log(\"The two variables are not of the same type. The sender will not overwrite the receiver.\")",
+            "}",
+            ""
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false
+        }
+      ],
+      "parameters": [
+        {
+          "description": "",
+          "name": "receiver",
+          "type": "variable"
+        },
+        {
+          "description": "",
+          "name": "sender",
+          "type": "variable"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "Confirm that an analog input is pressed into a direction.",
+      "fullName": "Analog input direction",
+      "functionType": "Condition",
+      "group": "I-O",
+      "name": "joystickPressedInDirection",
+      "sentence": "player _PARAM1_ controller _PARAM2_ analog joystick is pressed in _PARAM3_ direction",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "SetReturnBoolean"
+              },
+              "parameters": [
+                "False"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "BuiltinCommonInstructions::Or"
+              },
+              "parameters": [],
+              "subInstructions": [
+                {
+                  "type": {
+                    "value": "Gamepads::C_Axis_pushed"
+                  },
+                  "parameters": [
+                    "",
+                    "playerNo",
+                    "\"Left\"",
+                    "direction",
+                    ""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "inputManagerFull::multitouch_joystick_inclusive_direction_mapping"
+                  },
+                  "parameters": [
+                    "",
+                    "playerNo",
+                    "\"Primary\"",
+                    "direction",
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "type": {
+                "value": "StringVariable"
+              },
+              "parameters": [
+                "Joystick",
+                "=",
+                "\"Primary\""
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "SetReturnBoolean"
+              },
+              "parameters": [
+                "True"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "BuiltinCommonInstructions::Or"
+              },
+              "parameters": [],
+              "subInstructions": [
+                {
+                  "type": {
+                    "value": "Gamepads::C_Axis_pushed"
+                  },
+                  "parameters": [
+                    "",
+                    "playerNo",
+                    "\"Right\"",
+                    "direction",
+                    ""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "inputManagerFull::multitouch_joystick_inclusive_direction_mapping"
+                  },
+                  "parameters": [
+                    "",
+                    "playerNo",
+                    "\"Secondary\"",
+                    "direction",
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "type": {
+                "value": "StringVariable"
+              },
+              "parameters": [
+                "Joystick",
+                "=",
+                "\"Secondary\""
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "SetReturnBoolean"
+              },
+              "parameters": [
+                "True"
+              ]
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "description": "Player",
+          "name": "playerNo",
+          "supplementaryInformation": "[\"1\",\"2\",\"3\",\"4\"]",
+          "type": "numberWithChoices"
+        },
+        {
+          "description": "Primary or secondary joystick (left or right)",
+          "name": "Joystick",
+          "supplementaryInformation": "[\"Primary\",\"Secondary\"]",
+          "type": "stringWithSelector"
+        },
+        {
+          "description": "Direction",
+          "name": "direction",
+          "supplementaryInformation": "[\"Up\",\"Down\",\"Left\",\"Right\"]",
+          "type": "stringWithSelector"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "Overwrite the input manager's input list. You will also have to map the newly listed inputs to the correct controller and keyboard inputs. Only accepts arrays, will fail otherwise.",
+      "fullName": "Overwrite input list",
+      "functionType": "Action",
+      "group": "remapping utilities",
+      "name": "set_input_list",
+      "sentence": "Turn input list into _PARAM1_",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": []
+        },
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "var inputlist = runtimeScene.getGame().getVariablesForExtension(\"inputManagerFull\").get(\"inputlist\")",
+            "var newInputList = eventsFunctionContext.getArgument(\"chosenArray\")",
+            "gdjs._inputManager.clone(newInputList,inputlist)"
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "DebuggerTools::ConsoleLog"
+              },
+              "parameters": [
+                "ToJSON(inputlist)",
+                "\"info\"",
+                ""
+              ]
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "description": "The array containing the list of inputs",
+          "name": "chosenArray",
+          "type": "variable"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "Overwrites one player's controller input mapping. Only works with structure variables.",
+      "fullName": "Overwrite a player's controller mappings",
+      "functionType": "Action",
+      "group": "remapping utilities",
+      "name": "set_controller_input_mapping",
+      "sentence": "Turn player _PARAM2_  controller input mappings into _PARAM1_",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": []
+        },
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "var player = eventsFunctionContext.getArgument(\"playerNo\")-1",
+            "var inputlist = runtimeScene.getGame().getVariablesForExtension(\"inputManagerFull\").get(\"player\").getChildAt(player).getChildNamed(\"inputListController\")",
+            "var newInputList = eventsFunctionContext.getArgument(\"chosenStruct\")",
+            "gdjs._inputManager.clone(newInputList,inputlist)"
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false
+        }
+      ],
+      "parameters": [
+        {
+          "description": "the structure associating controller mappings to inputs.",
+          "name": "chosenStruct",
+          "type": "variable"
+        },
+        {
+          "description": "The player number",
+          "name": "playerNo",
+          "supplementaryInformation": "[\"1\",\"2\",\"3\",\"4\"]",
+          "type": "numberWithChoices"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "Overwrites one player's keyboard input mapping. Only works with structure variables.",
+      "fullName": "Overwrite a player's keyboard mappings",
+      "functionType": "Action",
+      "group": "remapping utilities",
+      "name": "set_keyboard_input_mapping",
+      "sentence": "Turn player _PARAM2_  keyboard input mappings into _PARAM1_",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": []
+        },
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "var player = eventsFunctionContext.getArgument(\"playerNo\")-1",
+            "var inputlist = runtimeScene.getGame().getVariablesForExtension(\"inputManagerFull\").get(\"player\").getChildAt(player).getChild(\"inputListKeyboard\")",
+            "var newInputList = eventsFunctionContext.getArgument(\"chosenStruct\")",
+            "gdjs._inputManager.clone(newInputList,inputlist)"
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false
+        }
+      ],
+      "parameters": [
+        {
+          "description": "the structure associating controller mappings to inputs.",
+          "name": "chosenStruct",
+          "type": "variable"
+        },
+        {
+          "description": "The player number",
+          "name": "playerNo",
+          "supplementaryInformation": "[\"1\",\"2\",\"3\",\"4\"]",
+          "type": "numberWithChoices"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "Get the input manager's input list, and place it in an array. Will fail if you try to place it outside of an array.",
+      "fullName": "Get input list",
+      "functionType": "Action",
+      "group": "remapping utilities",
+      "name": "get_input_list",
+      "sentence": "Turn _PARAM1_ into input list ",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": []
+        },
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "var inputlist = runtimeScene.getGame().getVariablesForExtension(\"inputManagerFull\").get(\"inputlist\")",
+            "var newInputList = eventsFunctionContext.getArgument(\"chosenArray\")",
+            "gdjs._inputManager.clone(inputlist,newInputList)"
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false
+        }
+      ],
+      "parameters": [
+        {
+          "description": "The array containing the list of inputs",
+          "name": "chosenArray",
+          "type": "variable"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "places one player's controller input mapping in a variable. Only works with structure variables.",
+      "fullName": "Get a player's controller mappings",
+      "functionType": "Action",
+      "group": "remapping utilities",
+      "name": "get_controller_input_mapping",
+      "sentence": "Turn  _PARAM1_ into player _PARAM2_ controller input mappings",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": []
+        },
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "var player = eventsFunctionContext.getArgument(\"playerNo\")-1",
+            "var inputlist = runtimeScene.getGame().getVariablesForExtension(\"inputManagerFull\").get(\"player\").getChildAt(player).getChildNamed(\"inputListController\")",
+            "var newInputList = eventsFunctionContext.getArgument(\"chosenStruct\")",
+            "gdjs._inputManager.clone(inputlist,newInputList)"
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false
+        }
+      ],
+      "parameters": [
+        {
+          "description": "the structure associating controller mappings to inputs.",
+          "name": "chosenStruct",
+          "type": "variable"
+        },
+        {
+          "description": "The player number",
+          "name": "playerNo",
+          "supplementaryInformation": "[\"1\",\"2\",\"3\",\"4\"]",
+          "type": "numberWithChoices"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "places one player's keyboard input mapping in a variable. Only works with structure variables.",
+      "fullName": "Get a player's keyboard mappings",
+      "functionType": "Action",
+      "group": "remapping utilities",
+      "name": "get_keyboard_input_mapping",
+      "sentence": "Turn  _PARAM1_ into player _PARAM2_ keyboard input mappings",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": []
+        },
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "var player = eventsFunctionContext.getArgument(\"playerNo\")-1",
+            "var inputlist = runtimeScene.getGame().getVariablesForExtension(\"inputManagerFull\").get(\"player\").getChildAt(player).getChild(\"inputListKeyboard\")",
+            "var newInputList = eventsFunctionContext.getArgument(\"chosenStruct\")",
+            "gdjs._inputManager.clone(inputlist,newInputList)"
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false
+        }
+      ],
+      "parameters": [
+        {
+          "description": "the structure associating controller mappings to inputs.",
+          "name": "chosenStruct",
+          "type": "variable"
+        },
+        {
+          "description": "The player number",
+          "name": "playerNo",
+          "supplementaryInformation": "[\"1\",\"2\",\"3\",\"4\"]",
+          "type": "numberWithChoices"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "Enable the use of the left/primary analog stick/joystick as a dpad.\n\n(Details: the analog input from the touch joystick or any gamepad will now also toggle the \"up/down/left/right\" inputs in the input list.\nAnalog input will still be available)",
+      "fullName": "Use analog stick as DPAD",
+      "functionType": "Action",
+      "group": "remapping utilities",
+      "name": "toggle_analog_as_dpad",
+      "sentence": "Use primary analog input as dpad: _PARAM1_",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "BooleanVariable"
+              },
+              "parameters": [
+                "enabled",
+                "True",
+                ""
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "SetBooleanVariable"
+              },
+              "parameters": [
+                "leftStickActsAsDPAD",
+                "True",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "BooleanVariable"
+              },
+              "parameters": [
+                "enabled",
+                "False",
+                ""
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "SetBooleanVariable"
+              },
+              "parameters": [
+                "leftStickActsAsDPAD",
+                "False",
+                ""
+              ]
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "description": "",
+          "name": "enabled",
+          "type": "trueorfalse"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "Check if cardinal direction is pressed by given player's multitouch joystick.\n(Inclusive, e.g: top left input makes both up and left true)",
+      "fullName": "Inclusive 4 way input for multitouch joystick",
+      "functionType": "Condition",
+      "name": "multitouch_joystick_inclusive_direction_mapping",
+      "private": true,
+      "sentence": "multitouch joystick _PARAM2_ of player _PARAM1_ is pressed into direction _PARAM3_",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "BuiltinCommonInstructions::CompareStrings"
+              },
+              "parameters": [
+                "dirIndex[mod(round(SpriteMultitouchJoystick::StickAngle(controller,virtJoystick)* 8 / 360), 8)]",
+                "contains",
+                "direction"
+              ]
+            },
+            {
+              "type": {
+                "value": "BuiltinCommonInstructions::CompareNumbers"
+              },
+              "parameters": [
+                "SpriteMultitouchJoystick::StickForce(controller,virtJoystick)",
+                ">",
+                "0"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "SetReturnBoolean"
+              },
+              "parameters": [
+                "True"
+              ]
+            }
+          ],
+          "variables": [
+            {
+              "name": "dirIndex",
+              "persistentUuid": "995bfe56-935a-4347-b296-5d1f0b000d0e",
+              "type": "array",
+              "children": [
+                {
+                  "persistentUuid": "522aca06-741e-481d-979b-7c6bd7d8bcc0",
+                  "type": "string",
+                  "value": "Right"
+                },
+                {
+                  "persistentUuid": "e5913092-1cd1-49e8-bf6c-41282f51f596",
+                  "type": "string",
+                  "value": "DownRight"
+                },
+                {
+                  "persistentUuid": "79aa46f8-c085-4df5-a0dd-80f6b0195d06",
+                  "type": "string",
+                  "value": "Down"
+                },
+                {
+                  "persistentUuid": "d5a5cc0a-5113-4a0a-add8-9ff2f0b3a0d1",
+                  "type": "string",
+                  "value": "DownLeft"
+                },
+                {
+                  "persistentUuid": "532ec96d-adcf-40a6-91a5-238804662cca",
+                  "type": "string",
+                  "value": "Left"
+                },
+                {
+                  "persistentUuid": "c9e419a2-6bc3-40b7-9215-07b276f7b3f4",
+                  "type": "string",
+                  "value": "UpLeft"
+                },
+                {
+                  "persistentUuid": "05cbf680-478f-410e-a9d5-30f7b240eb75",
+                  "type": "string",
+                  "value": "Up"
+                },
+                {
+                  "persistentUuid": "92c36997-d96a-436b-92ea-50b82fe32b01",
+                  "type": "string",
+                  "value": "UpRight"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "description": "Player number",
+          "name": "controller",
+          "supplementaryInformation": "[\"1\",\"2\",\"3\",\"4\"]",
+          "type": "numberWithChoices"
+        },
+        {
+          "description": "multitouch joystick name",
+          "name": "virtJoystick",
+          "supplementaryInformation": "[\"Primary\",\"Secondary\"]",
+          "type": "stringWithSelector"
+        },
+        {
+          "description": "Direction",
+          "name": "direction",
+          "supplementaryInformation": "[\"Up\",\"Down\",\"Left\",\"Right\"]",
+          "type": "stringWithSelector"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "Sets the player to which the keyboard is reserved",
+      "fullName": "Choose player to reserve keyboard to",
+      "functionType": "Action",
+      "group": "remapping utilities",
+      "name": "choose_keyboard_player",
+      "sentence": "Keyboard reserved to player _PARAM1_",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "SetNumberVariable"
+              },
+              "parameters": [
+                "keyboardReservation",
+                "=",
+                "playerNo-1"
+              ]
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "description": "",
+          "name": "playerNo",
+          "supplementaryInformation": "[\"1\",\"2\",\"3\",\"4\"]",
+          "type": "numberWithChoices"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "Reserves the keyboard for a specific player. No other player can use keyboard input.",
+      "fullName": "Reserve the keyboard for a specific player?",
+      "functionType": "Action",
+      "group": "remapping utilities",
+      "name": "reserve_keyboard_for_specific_player",
+      "sentence": "Reserve keyboard for specific player? _PARAM1_",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "BooleanVariable"
+              },
+              "parameters": [
+                "reserve",
+                "=",
+                ""
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "SetBooleanVariable"
+              },
+              "parameters": [
+                "keyboardReserved",
+                "False",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "BooleanVariable"
+              },
+              "parameters": [
+                "reserve",
+                "True",
+                ""
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "SetBooleanVariable"
+              },
+              "parameters": [
+                "keyboardReserved",
+                "True",
+                ""
+              ]
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "description": "",
+          "name": "reserve",
+          "type": "yesorno"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "Gives mouse inputs",
+      "fullName": "Detect if mouse button is pressed (Touchscreen only counts as left mouse button)",
+      "functionType": "Condition",
+      "name": "mouse_detection",
+      "private": true,
+      "sentence": "mouse button _PARAM1_ is pressed",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "SetReturnBoolean"
+              },
+              "parameters": [
+                "False"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::ForEachChildVariable",
+              "iterableVariableName": "mouseButtonNames",
+              "valueIteratorVariableName": "buttonName",
+              "keyIteratorVariableName": "",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "StringVariable"
+                  },
+                  "parameters": [
+                    "mouseButton",
+                    "=",
+                    "buttonName"
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetBooleanVariable"
+                  },
+                  "parameters": [
+                    "mouseButtonOnTheList",
+                    "True",
+                    ""
+                  ]
+                }
+              ],
+              "variables": [
+                {
+                  "name": "mouseButtonNames",
+                  "persistentUuid": "ff5c78f0-80c2-4a7a-b747-e07782d1e945",
+                  "type": "array",
+                  "children": [
+                    {
+                      "persistentUuid": "dca0d066-132e-4995-889f-95146a9aa41b",
+                      "type": "string",
+                      "value": "MouseLeft"
+                    },
+                    {
+                      "persistentUuid": "32813be1-cffe-4d9e-934f-e665b7df8ce0",
+                      "type": "string",
+                      "value": "MouseRight"
+                    },
+                    {
+                      "persistentUuid": "3afff7a6-6d81-46d6-a9c9-6e46d5ca2df8",
+                      "type": "string",
+                      "value": "MouseMiddle"
+                    },
+                    {
+                      "persistentUuid": "7ed6f28d-407e-438d-b7a2-595ab5e51118",
+                      "type": "string",
+                      "value": "MouseBack"
+                    },
+                    {
+                      "persistentUuid": "bb29437d-ba16-47dc-abdf-bfef422f9b1d",
+                      "type": "string",
+                      "value": "MouseForward"
+                    }
+                  ]
+                },
+                {
+                  "name": "buttonName",
+                  "type": "string",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "BooleanVariable"
+                  },
+                  "parameters": [
+                    "mouseButtonOnTheList",
+                    "True",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [],
+              "events": [
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "MouseButtonFromTextPressed"
+                      },
+                      "parameters": [
+                        "",
+                        "\"Left\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "StringVariable"
+                      },
+                      "parameters": [
+                        "mouseButton",
+                        "=",
+                        "\"MouseLeft\""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetReturnBoolean"
+                      },
+                      "parameters": [
+                        "True"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "TouchSimulateMouse"
+                      },
+                      "parameters": [
+                        "",
+                        ""
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "MouseButtonFromTextPressed"
+                      },
+                      "parameters": [
+                        "",
+                        "StrReplaceAll(mouseButton, \"Mouse\", \"\")"
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetReturnBoolean"
+                      },
+                      "parameters": [
+                        "True"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BooleanVariable"
+                      },
+                      "parameters": [
+                        "touchscreenEnabled",
+                        "True",
+                        ""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "TouchSimulateMouse"
+                      },
+                      "parameters": [
+                        "",
+                        "yes"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "variables": [
+            {
+              "name": "mouseButtonOnTheList",
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "description": "Mouse button",
+          "name": "mouseButton",
+          "supplementaryInformation": "[\"MouseLeft\",\"MouseRight\",\"MouseMiddle\",\"MouseBack\",\"MouseForward\"]",
+          "type": "stringWithSelector"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "Enables or disables touchscreens as mice. Must be done with the extension event while the extension is active, otherwise the extension will reactivate touch while detecting mouse inputs.",
+      "fullName": "Enable/disable touch as mouse",
+      "functionType": "Action",
+      "group": "remapping utilities",
+      "name": "enable_touchscreen",
+      "sentence": "Enable touchscreen as mouse: _PARAM1_",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "BooleanVariable"
+              },
+              "parameters": [
+                "MouseEnabled",
+                "=",
+                ""
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "TouchSimulateMouse"
+              },
+              "parameters": [
+                "",
+                ""
+              ]
+            },
+            {
+              "type": {
+                "value": "SetBooleanVariable"
+              },
+              "parameters": [
+                "touchscreenEnabled",
+                "False",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "BooleanVariable"
+              },
+              "parameters": [
+                "MouseEnabled",
+                "True",
+                ""
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "TouchSimulateMouse"
+              },
+              "parameters": [
+                "",
+                "yes"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetBooleanVariable"
+              },
+              "parameters": [
+                "touchscreenEnabled",
+                "True",
+                ""
+              ]
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "description": "touchscreen as mouse is enabled?",
+          "name": "MouseEnabled",
+          "type": "yesorno"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "Gives mouse inputs",
+      "fullName": "Record last mouse key pressed (Touchscreen only counts as left mouse button)",
+      "functionType": "Action",
+      "name": "record_last_mouse_key_pressed",
+      "private": true,
+      "sentence": "Record the last mouse input pressed in the system's format.",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "MouseButtonFromTextPressed"
+              },
+              "parameters": [
+                "",
+                "\"Left\""
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "SetStringVariable"
+              },
+              "parameters": [
+                "lastMouseButtonPressed",
+                "=",
+                "\"MouseLeft\""
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "TouchSimulateMouse"
+              },
+              "parameters": [
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::ForEachChildVariable",
+          "iterableVariableName": "mouseButtonNames",
+          "valueIteratorVariableName": "buttonName",
+          "keyIteratorVariableName": "",
+          "conditions": [
+            {
+              "type": {
+                "value": "MouseButtonFromTextPressed"
+              },
+              "parameters": [
+                "",
+                "buttonName"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "SetStringVariable"
+              },
+              "parameters": [
+                "lastMouseButtonPressed",
+                "=",
+                "\"Mouse\"+buttonName"
+              ]
+            }
+          ],
+          "variables": [
+            {
+              "name": "mouseButtonNames",
+              "persistentUuid": "ff5c78f0-80c2-4a7a-b747-e07782d1e945",
+              "type": "array",
+              "children": [
+                {
+                  "persistentUuid": "dca0d066-132e-4995-889f-95146a9aa41b",
+                  "type": "string",
+                  "value": "MouseLeft"
+                },
+                {
+                  "persistentUuid": "32813be1-cffe-4d9e-934f-e665b7df8ce0",
+                  "type": "string",
+                  "value": "MouseRight"
+                },
+                {
+                  "persistentUuid": "3afff7a6-6d81-46d6-a9c9-6e46d5ca2df8",
+                  "type": "string",
+                  "value": "MouseMiddle"
+                },
+                {
+                  "persistentUuid": "7ed6f28d-407e-438d-b7a2-595ab5e51118",
+                  "type": "string",
+                  "value": "MouseBack"
+                },
+                {
+                  "persistentUuid": "bb29437d-ba16-47dc-abdf-bfef422f9b1d",
+                  "type": "string",
+                  "value": "MouseForward"
+                }
+              ]
+            },
+            {
+              "name": "buttonName",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "BooleanVariable"
+              },
+              "parameters": [
+                "touchscreenEnabled",
+                "True",
+                ""
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "TouchSimulateMouse"
+              },
+              "parameters": [
+                "",
+                "yes"
+              ]
+            }
+          ]
+        }
+      ],
+      "parameters": [],
+      "objectGroups": []
+    },
+    {
+      "description": "The last mouse key pressed by the player, in the extension's format.",
+      "fullName": "Last mouse Button Pressed",
+      "functionType": "StringExpression",
+      "group": "I-O",
+      "name": "LastMouseButtonPressed",
+      "sentence": "",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "SetReturnString"
+              },
+              "parameters": [
+                "lastMouseButtonPressed"
+              ]
+            }
+          ]
+        }
+      ],
+      "expressionType": {
+        "type": "string"
+      },
+      "parameters": [],
+      "objectGroups": []
+    },
+    {
+      "description": "Clear unmapped inputs from controller and keyboard bindings",
+      "fullName": "clear unmapped inputs",
+      "functionType": "Action",
+      "name": "clear_unmapped_inputs",
+      "private": true,
+      "sentence": "Clear unmapped inputs from controller and keyboard bindings",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::ForEachChildVariable",
+          "iterableVariableName": "player",
+          "valueIteratorVariableName": "Variable",
+          "keyIteratorVariableName": "playerNo",
+          "conditions": [],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::ForEachChildVariable",
+              "iterableVariableName": "player[playerNo].inputListController",
+              "valueIteratorVariableName": "currentParsedInput",
+              "keyIteratorVariableName": "currentParsedInputName",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "StringVariable"
+                  },
+                  "parameters": [
+                    "currentParsedInput",
+                    "=",
+                    "\"\""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "RemoveVariableChild"
+                  },
+                  "parameters": [
+                    "player[playerNo].inputListController",
+                    "currentParsedInputName"
+                  ]
+                }
+              ],
+              "variables": [
+                {
+                  "name": "currentParsedInput",
+                  "persistentUuid": "133f6a53-fc7f-4bca-9225-6e9e6332fbdc",
+                  "type": "string",
+                  "value": ""
+                },
+                {
+                  "name": "currentParsedInputName",
+                  "type": "string",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::ForEachChildVariable",
+              "iterableVariableName": "player[playerNo].inputListKeyboard",
+              "valueIteratorVariableName": "currentParsedInput",
+              "keyIteratorVariableName": "currentParsedInputName",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "StringVariable"
+                  },
+                  "parameters": [
+                    "currentParsedInput",
+                    "=",
+                    "\"\""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "RemoveVariableChild"
+                  },
+                  "parameters": [
+                    "player[playerNo].inputListKeyboard",
+                    "currentParsedInputName"
+                  ]
+                }
+              ],
+              "variables": [
+                {
+                  "name": "currentParsedInput",
+                  "persistentUuid": "133f6a53-fc7f-4bca-9225-6e9e6332fbdc",
+                  "type": "string",
+                  "value": ""
+                },
+                {
+                  "name": "currentParsedInputName",
+                  "type": "string",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "variables": [
+            {
+              "name": "playerNo",
+              "persistentUuid": "a78a337a-ef3c-432a-9de3-833bbc21204f",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Variable",
+              "type": "structure",
+              "children": []
+            }
+          ]
+        }
+      ],
+      "parameters": [],
+      "objectGroups": []
+    }
+  ],
+  "eventsFunctionsFolderStructure": {
+    "folderName": "__ROOT",
+    "children": [
+      {
+        "folderName": "remapping utilities",
+        "children": [
+          {
+            "functionName": "enable_touchscreen"
+          },
+          {
+            "functionName": "toggle_analog_as_dpad"
+          },
+          {
+            "functionName": "set_input_list"
+          },
+          {
+            "functionName": "get_input_list"
+          },
+          {
+            "functionName": "set_controller_input_mapping"
+          },
+          {
+            "functionName": "get_controller_input_mapping"
+          },
+          {
+            "functionName": "set_keyboard_input_mapping"
+          },
+          {
+            "functionName": "get_keyboard_input_mapping"
+          },
+          {
+            "functionName": "choose_keyboard_player"
+          },
+          {
+            "functionName": "reserve_keyboard_for_specific_player"
+          }
+        ]
+      },
+      {
+        "folderName": "I-O",
+        "children": [
+          {
+            "functionName": "analogInputForce"
+          },
+          {
+            "functionName": "analogInputDirection"
+          },
+          {
+            "functionName": "InputDirectionHorizontal"
+          },
+          {
+            "functionName": "InputDirectionVertical"
+          },
+          {
+            "functionName": "InputDirection"
+          },
+          {
+            "functionName": "LastMouseButtonPressed"
+          },
+          {
+            "functionName": "HorizontalInputPressed"
+          },
+          {
+            "functionName": "VerticalInputPressed"
+          },
+          {
+            "functionName": "DirectionalInputPressed"
+          },
+          {
+            "functionName": "AnyButtonJustReleased"
+          },
+          {
+            "functionName": "AnyButtonJustPressed"
+          },
+          {
+            "functionName": "AnyButtonPressed"
+          },
+          {
+            "functionName": "ButtonJustReleased"
+          },
+          {
+            "functionName": "ButtonJustPressed"
+          },
+          {
+            "functionName": "ButtonPressed"
+          },
+          {
+            "functionName": "joystickPressedInDirection"
+          }
+        ]
+      },
+      {
+        "functionName": "onFirstSceneLoaded"
+      },
+      {
+        "functionName": "onScenePreEvents"
+      },
+      {
+        "functionName": "clear_unmapped_inputs"
+      },
+      {
+        "functionName": "set_structure_variable_to_another"
+      },
+      {
+        "functionName": "multitouch_joystick_inclusive_direction_mapping"
+      },
+      {
+        "functionName": "mouse_detection"
+      },
+      {
+        "functionName": "record_last_mouse_key_pressed"
+      }
+    ]
+  },
+  "eventsBasedBehaviors": [],
+  "eventsBasedObjects": [],
+  "requiredExtensions": [
+    {
+      "extensionName": "Gamepads",
+      "extensionVersion": "0.9.3"
+    },
+    {
+      "extensionName": "SpriteMultitouchJoystick",
+      "extensionVersion": "1.9.4"
+    }
+  ]
+}

@@ -1,0 +1,1099 @@
+{
+  "author": "ZeroX4",
+  "category": "User interface",
+  "dimension": "",
+  "extensionNamespace": "",
+  "fullName": "Heart Pie Clones",
+  "gdevelopVersion": "",
+  "helpPath": "https://github.com/ZeroAlvein/Gdevelop-Extensions",
+  "iconUrl": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDEuMS8vRU4iICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmVyc2lvbj0iMS4xIiBpZD0ibWRpLWhlYXJ0LW11bHRpcGxlIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEzLjUsMjBDNi45LDEzLjkgMy41LDEwLjggMy41LDcuMUMzLjUsNCA1LjksMS42IDksMS42QzEwLjcsMS42IDEyLjQsMi40IDEzLjUsMy43QzE0LjYsMi40IDE2LjMsMS42IDE4LDEuNkMyMS4xLDEuNiAyMy41LDQgMjMuNSw3LjFDMjMuNSwxMC45IDIwLjEsMTQgMTMuNSwyME0xMiwyMS4xQzUuNCwxNS4yIDEuNSwxMS43IDEuNSw3QzEuNSw2LjggMS41LDYuNiAxLjUsNi40QzAuOSw3LjMgMC41LDguNCAwLjUsOS42QzAuNSwxMy40IDMuOSwxNi41IDEwLjUsMjIuNEwxMiwyMS4xWiIgLz48L3N2Zz4=",
+  "name": "HeartPieClones",
+  "previewIconUrl": "https://asset-resources.gdevelop.io/public-resources/Icons/f8ffcc9717d0e955ddcb3a315988b900e172eac3d51898a56d89a6ccb827b379_heart-multiple.svg",
+  "shortDescription": "Display multiple hearts in different state based on health",
+  "version": "",
+  "description": [
+    "Useful for displaying health as images with different states.",
+    "For example hearts (heart pie) which have different fill animations based on your health",
+    "Clones will be created if you change animation or health or clones count",
+    "This action should run every frame",
+    "",
+    "Import all your images as single animation and use one action to control it.",
+    "Tips are in action description in events sheet.",
+    "Stay healthly <3"
+  ],
+  "tags": [
+    "heart",
+    "health",
+    "pie",
+    "clone"
+  ],
+  "authorIds": [
+    "SoOZOqN0VgdXUsFHOtG7nUU2DNB2"
+  ],
+  "dependencies": [],
+  "globalVariables": [],
+  "sceneVariables": [
+    {
+      "name": "Z",
+      "type": "structure",
+      "children": []
+    }
+  ],
+  "eventsFunctions": [
+    {
+      "description": "Clones will be created if you change animation or health or clones count\nThis action should run every frame\nTips\n- set of images (different state/fill of your object) needs to be added as one animation\n- using expression in X and Y position add layer to expression for example CameraBorderLeft(\"UILayer\", ) or CursorX(\"CursorLayer\", )\n- inflict damage with SET TO max(YOURHPVar - 1 , 0 ) to block it from going below 0\n- replenish clones (heal) with set to min(YOURHPvar + 1 , clones * (frames - 1))\n- if you only want to create/delete clones then make 2 frames one for full clone other for empty\n- in above scenario you will need to set frames to 2 and now 1 HP = 1 clone\n- if clones fill in wrong order then set frames order to reverse\n- to control parameters which have only two choices with boolean variable put in them expression StrRepeat(\"Horizontal\",MyBoolVar)+StrRepeat(\"Vertical\",abs(MyBoolVar-1))\n- in above experession you need to put in qoutes what parameter expects so for frames order it would be \"Normal\" \"Reverse\"",
+      "fullName": "Create and animate heart pie clones",
+      "functionType": "Action",
+      "group": "Heart Pie Clones",
+      "name": "Create",
+      "sentence": "Create _PARAM2_ clones of _PARAM1_ with profile _PARAM3_  at X: _PARAM4_ and Y: _PARAM5_ (on layer: _PARAM6_ with clones scale _PARAM7_) distance between each clone H: _PARAM8_ V: _PARAM9_, using animation _PARAM10_ with _PARAM11_ frames in _PARAM12_ frames order and _PARAM13_ orientation, into H: _PARAM14_ V: _PARAM15_ direction, flip each clone H: _PARAM16_, V: _PARAM17_,   start new line after _PARAM18_ clones, animate them using health variable _PARAM19_ ",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "SetNumberVariable"
+              },
+              "parameters": [
+                "Z[ID][\"HP\"]",
+                "=",
+                "HP"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetNumberVariable"
+              },
+              "parameters": [
+                "Z[ID][\"Lines\"]",
+                "=",
+                "Lines"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetNumberVariable"
+              },
+              "parameters": [
+                "Z[ID][\"Clones\"]",
+                "=",
+                "Clones"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetNumberVariable"
+              },
+              "parameters": [
+                "Z[ID][\"StartX\"]",
+                "=",
+                "StartX"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetNumberVariable"
+              },
+              "parameters": [
+                "Z[ID][\"StartY\"]",
+                "=",
+                "StartY"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "inverted": true,
+                "value": "SceneJustBegins"
+              },
+              "parameters": [
+                ""
+              ]
+            },
+            {
+              "type": {
+                "value": "BuiltinCommonInstructions::Or"
+              },
+              "parameters": [],
+              "subInstructions": [
+                {
+                  "type": {
+                    "inverted": true,
+                    "value": "NumberVariable"
+                  },
+                  "parameters": [
+                    "Z[ID][\"HPCHP\"]",
+                    "=",
+                    "Z[ID][\"HP\"]"
+                  ]
+                },
+                {
+                  "type": {
+                    "inverted": true,
+                    "value": "NumberVariable"
+                  },
+                  "parameters": [
+                    "Z[ID][\"HPCC\"]",
+                    "=",
+                    "Z[ID][\"Clones\"]"
+                  ]
+                },
+                {
+                  "type": {
+                    "inverted": true,
+                    "value": "NumberVariable"
+                  },
+                  "parameters": [
+                    "Z[ID][\"HPCA\"]",
+                    "=",
+                    "Z[ID][\"Animation\"]"
+                  ]
+                },
+                {
+                  "type": {
+                    "inverted": true,
+                    "value": "BooleanVariable"
+                  },
+                  "parameters": [
+                    "Z[ID][\"Update\"]",
+                    "=",
+                    "Z[ID][\"Animation\"]"
+                  ]
+                }
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "SetNumberVariable"
+              },
+              "parameters": [
+                "Z[ID][\"Animation\"]",
+                "=",
+                "Animation"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetNumberVariable"
+              },
+              "parameters": [
+                "Z[ID][\"Frames\"]",
+                "=",
+                "Frames"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetNumberVariable"
+              },
+              "parameters": [
+                "Z[ID][\"DistanceX\"]",
+                "=",
+                "abs(DistanceX)"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetNumberVariable"
+              },
+              "parameters": [
+                "Z[ID][\"DistanceY\"]",
+                "=",
+                "abs(DistanceY)"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetStringVariable"
+              },
+              "parameters": [
+                "Z[ID][\"Orientation\"]",
+                "=",
+                "Orientation"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetStringVariable"
+              },
+              "parameters": [
+                "Z[ID][\"Order\"]",
+                "=",
+                "Order"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetStringVariable"
+              },
+              "parameters": [
+                "Z[ID][\"HFlip\"]",
+                "=",
+                "HFlip"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetStringVariable"
+              },
+              "parameters": [
+                "Z[ID][\"VFlip\"]",
+                "=",
+                "VFlip"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetNumberVariable"
+              },
+              "parameters": [
+                "Z[ID][\"AdvX\"]",
+                "=",
+                "0"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetNumberVariable"
+              },
+              "parameters": [
+                "Z[ID][\"AdvY\"]",
+                "=",
+                "0"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetNumberVariable"
+              },
+              "parameters": [
+                "Z[ID][\"Multi\"]",
+                "=",
+                "0"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetStringVariable"
+              },
+              "parameters": [
+                "Z[ID][\"LR\"]",
+                "=",
+                "LR"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetStringVariable"
+              },
+              "parameters": [
+                "Z[ID][\"UD\"]",
+                "=",
+                "UD"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetStringVariable"
+              },
+              "parameters": [
+                "Z[ID][\"Scale\"]",
+                "=",
+                "Scale"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "VarObjetTxt"
+                  },
+                  "parameters": [
+                    "Object",
+                    "Z[ID][\"Profile\"]",
+                    "=",
+                    "ID"
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "Delete"
+                  },
+                  "parameters": [
+                    "Object",
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Repeat",
+              "repeatExpression": "Z[ID][\"Clones\"]",
+              "conditions": [],
+              "actions": [],
+              "events": [
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "Z[ID][\"AdvX\"]",
+                        "=",
+                        "Z[ID][\"Lines\"]"
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "Z[ID][\"AdvX\"]",
+                        "=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "Z[ID][\"AdvY\"]",
+                        "+",
+                        "1"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BuiltinCommonInstructions::CompareStrings"
+                      },
+                      "parameters": [
+                        "Z[ID][\"Orientation\"]",
+                        "=",
+                        "\"Horizontal\""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "Z[ID][\"Switch\"]",
+                        "=",
+                        "0"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BuiltinCommonInstructions::CompareStrings"
+                      },
+                      "parameters": [
+                        "Z[ID][\"Orientation\"]",
+                        "=",
+                        "\"Vertical\""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "Z[ID][\"Switch\"]",
+                        "=",
+                        "1"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BuiltinCommonInstructions::CompareStrings"
+                      },
+                      "parameters": [
+                        "Z[ID][\"Order\"]",
+                        "=",
+                        "\"Normal\""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetStringVariable"
+                      },
+                      "parameters": [
+                        "Z[ID][\"Order\"]",
+                        "=",
+                        "\"0\""
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BuiltinCommonInstructions::CompareStrings"
+                      },
+                      "parameters": [
+                        "Z[ID][\"Order\"]",
+                        "=",
+                        "\"Reverse\""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetStringVariable"
+                      },
+                      "parameters": [
+                        "Z[ID][\"Order\"]",
+                        "=",
+                        "\"1\""
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BuiltinCommonInstructions::CompareStrings"
+                      },
+                      "parameters": [
+                        "Z[ID][\"LR\"]",
+                        "=",
+                        "\"Right\""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetStringVariable"
+                      },
+                      "parameters": [
+                        "Z[ID][\"LR\"]",
+                        "=",
+                        "\"0\""
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BuiltinCommonInstructions::CompareStrings"
+                      },
+                      "parameters": [
+                        "Z[ID][\"LR\"]",
+                        "=",
+                        "\"Left\""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetStringVariable"
+                      },
+                      "parameters": [
+                        "Z[ID][\"LR\"]",
+                        "=",
+                        "\"1\""
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BuiltinCommonInstructions::CompareStrings"
+                      },
+                      "parameters": [
+                        "Z[ID][\"UD\"]",
+                        "=",
+                        "\"Down\""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetStringVariable"
+                      },
+                      "parameters": [
+                        "Z[ID][\"UD\"]",
+                        "=",
+                        "\"0\""
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BuiltinCommonInstructions::CompareStrings"
+                      },
+                      "parameters": [
+                        "Z[ID][\"UD\"]",
+                        "=",
+                        "\"Up\""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetStringVariable"
+                      },
+                      "parameters": [
+                        "Z[ID][\"UD\"]",
+                        "=",
+                        "\"1\""
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "Create"
+                      },
+                      "parameters": [
+                        "",
+                        "Object",
+                        "Z[ID][\"StartX\"] + (Z[ID][\"DistanceX\"] * (Z[ID][\"AdvX\"] * abs(Z[ID][\"Switch\"] - 1) + (Z[ID][\"AdvY\"] * Z[ID][\"Switch\"])))",
+                        "Z[ID][\"StartY\"] + (Z[ID][\"DistanceY\"] * (Z[ID][\"AdvY\"] * abs(Z[ID][\"Switch\"] - 1) + (Z[ID][\"AdvX\"] * Z[ID][\"Switch\"])))",
+                        "Layer"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "ScalableCapability::ScalableBehavior::SetValue"
+                      },
+                      "parameters": [
+                        "Object",
+                        "Scale",
+                        "=",
+                        "Z[ID][\"Scale\"]"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "ModVarObjetTxt"
+                      },
+                      "parameters": [
+                        "Object",
+                        "Z[ID][\"Profile\"]",
+                        "=",
+                        "ID"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "ModVarObjet"
+                      },
+                      "parameters": [
+                        "Object",
+                        "Z[ID][\"X\"]",
+                        "=",
+                        "((Z[ID][\"DistanceX\"] * (1 - (2 * Z[ID][\"LR\"]))) * (Z[ID][\"AdvX\"] * abs(Z[ID][\"Switch\"] - 1) + (Z[ID][\"AdvY\"] * Z[ID][\"Switch\"])))"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "ModVarObjet"
+                      },
+                      "parameters": [
+                        "Object",
+                        "Z[ID][\"Y\"]",
+                        "=",
+                        "((Z[ID][\"DistanceY\"] * (1 - (2 * Z[ID][\"UD\"]))) * (Z[ID][\"AdvY\"] * abs(Z[ID][\"Switch\"] - 1) + (Z[ID][\"AdvX\"] * Z[ID][\"Switch\"])))"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "AnimatableCapability::AnimatableBehavior::SetIndex"
+                      },
+                      "parameters": [
+                        "Object",
+                        "Animation",
+                        "=",
+                        "Z[ID][\"Animation\"]"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "AnimatableCapability::AnimatableBehavior::PauseAnimation"
+                      },
+                      "parameters": [
+                        "Object",
+                        "Animation"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "ChangeSprite"
+                      },
+                      "parameters": [
+                        "Object",
+                        "=",
+                        "abs(((Z[ID][\"Frames\"] -1) * ToNumber(Z[ID][\"Order\"])) - (clamp(clamp(trunc(Z[ID][\"HP\"]), 0, Z[ID][\"Clones\"] * (Z[ID][\"Frames\"] - 1)) - Z[ID][\"Multi\"] * (Z[ID][\"Frames\"] - 1), 0, Z[ID][\"Frames\"] - 1)))"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "Z[ID][\"AdvX\"]",
+                        "+",
+                        "1"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "Z[ID][\"Multi\"]",
+                        "+",
+                        "1"
+                      ]
+                    }
+                  ],
+                  "events": [
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "BuiltinCommonInstructions::CompareStrings"
+                          },
+                          "parameters": [
+                            "Z[ID][\"HFlip\"]",
+                            "=",
+                            "\"Yes\""
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "FlippableCapability::FlippableBehavior::FlipX"
+                          },
+                          "parameters": [
+                            "Object",
+                            "Flippable",
+                            "yes"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "BuiltinCommonInstructions::CompareStrings"
+                          },
+                          "parameters": [
+                            "Z[ID][\"VFlip\"]",
+                            "=",
+                            "\"Yes\""
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "FlippableCapability::FlippableBehavior::FlipY"
+                          },
+                          "parameters": [
+                            "Object",
+                            "Flippable",
+                            "yes"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "VarObjetTxt"
+              },
+              "parameters": [
+                "Object",
+                "Z[ID][\"Profile\"]",
+                "=",
+                "ID"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "SetXY"
+              },
+              "parameters": [
+                "Object",
+                "=",
+                "Z[ID][\"StartX\"] - (Object.Width() * ToNumber(Z[ID][\"LR\"])) + Object.Variable(Z[ID][\"X\"])",
+                "=",
+                "Z[ID][\"StartY\"] - (Object.Height() * ToNumber(Z[ID][\"UD\"])) + Object.Variable(Z[ID][\"Y\"])"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "inverted": true,
+                "value": "SceneJustBegins"
+              },
+              "parameters": [
+                ""
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "SetNumberVariable"
+              },
+              "parameters": [
+                "Z[ID][\"HPCHP\"]",
+                "=",
+                "Z[ID][\"HP\"]"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetNumberVariable"
+              },
+              "parameters": [
+                "Z[ID][\"HPCC\"]",
+                "=",
+                "Z[ID][\"Clones\"]"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetNumberVariable"
+              },
+              "parameters": [
+                "Z[ID][\"HPCA\"]",
+                "=",
+                "Z[ID][\"Animation\"]"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetBooleanVariable"
+              },
+              "parameters": [
+                "Z[ID][\"Update\"]",
+                "False",
+                ""
+              ]
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "description": "Object to clone",
+          "name": "Object",
+          "supplementaryInformation": "Sprite",
+          "type": "objectList"
+        },
+        {
+          "description": "How many clones to create?",
+          "name": "Clones",
+          "type": "expression"
+        },
+        {
+          "description": "Profile (for example \"Player1\")",
+          "name": "ID",
+          "type": "string"
+        },
+        {
+          "description": "X position",
+          "name": "StartX",
+          "type": "expression"
+        },
+        {
+          "description": "Y position",
+          "name": "StartY",
+          "type": "expression"
+        },
+        {
+          "description": "Select layer",
+          "name": "Layer",
+          "type": "layer"
+        },
+        {
+          "description": "Scale (original = 1)",
+          "name": "Scale",
+          "type": "expression"
+        },
+        {
+          "description": "Horizontal distance between each clone",
+          "name": "DistanceX",
+          "type": "expression"
+        },
+        {
+          "description": "Vertical distance between each clone",
+          "name": "DistanceY",
+          "type": "expression"
+        },
+        {
+          "description": "Animation by number (default 0)",
+          "name": "Animation",
+          "type": "expression"
+        },
+        {
+          "description": "Animation frames/images count",
+          "name": "Frames",
+          "type": "expression"
+        },
+        {
+          "description": "Frames order",
+          "name": "Order",
+          "supplementaryInformation": "[\"Normal\",\"Reverse\"]",
+          "type": "stringWithSelector"
+        },
+        {
+          "description": "Orientation",
+          "name": "Orientation",
+          "supplementaryInformation": "[\"Horizontal\",\"Vertical\"]",
+          "type": "stringWithSelector"
+        },
+        {
+          "description": "H Direction",
+          "name": "LR",
+          "supplementaryInformation": "[\"Right\",\"Left\"]",
+          "type": "stringWithSelector"
+        },
+        {
+          "description": "V Direction",
+          "name": "UD",
+          "supplementaryInformation": "[\"Down\",\"Up\"]",
+          "type": "stringWithSelector"
+        },
+        {
+          "description": "Flip horizontally?",
+          "name": "HFlip",
+          "supplementaryInformation": "[\"No\",\"Yes\"]",
+          "type": "stringWithSelector"
+        },
+        {
+          "description": "Flip vertically?",
+          "name": "VFlip",
+          "supplementaryInformation": "[\"No\",\"Yes\"]",
+          "type": "stringWithSelector"
+        },
+        {
+          "description": "How many clones per line?",
+          "name": "Lines",
+          "type": "expression"
+        },
+        {
+          "description": "Health variable",
+          "name": "HP",
+          "type": "expression"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "Delete clones.",
+      "fullName": "Delete clones",
+      "functionType": "Action",
+      "group": "Heart Pie Clones",
+      "name": "Delete",
+      "sentence": "Delete clones of _PARAM1_ with profile _PARAM2_",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "VarObjetTxt"
+              },
+              "parameters": [
+                "Object",
+                "Z[ID][\"Profile\"]",
+                "=",
+                "ID"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "Delete"
+              },
+              "parameters": [
+                "Object",
+                ""
+              ]
+            },
+            {
+              "type": {
+                "value": "SetBooleanVariable"
+              },
+              "parameters": [
+                "Z[ID][\"Update\"]",
+                "True",
+                ""
+              ]
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "description": "Clone object",
+          "name": "Object",
+          "supplementaryInformation": "Sprite",
+          "type": "objectList"
+        },
+        {
+          "description": "Profile (for example Player1)",
+          "name": "ID",
+          "type": "string"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "Pick clones with specific profile.",
+      "fullName": "Pick clones",
+      "functionType": "Condition",
+      "group": "Heart Pie Clones",
+      "name": "Pick",
+      "sentence": "Pick clones of _PARAM1_ with profile _PARAM2_",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "VarObjetTxt"
+              },
+              "parameters": [
+                "Object",
+                "Z[ID][\"Profile\"]",
+                "=",
+                "ID"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "SetReturnBoolean"
+              },
+              "parameters": [
+                "True"
+              ]
+            }
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "description": "Clone object",
+          "name": "Object",
+          "supplementaryInformation": "Sprite",
+          "type": "objectList"
+        },
+        {
+          "description": "Profile (for example Player1)",
+          "name": "ID",
+          "type": "string"
+        }
+      ],
+      "objectGroups": []
+    }
+  ],
+  "eventsFunctionsFolderStructure": {
+    "folderName": "__ROOT",
+    "children": [
+      {
+        "folderName": "Heart Pie Clones",
+        "children": [
+          {
+            "functionName": "Create"
+          },
+          {
+            "functionName": "Delete"
+          },
+          {
+            "functionName": "Pick"
+          }
+        ]
+      }
+    ]
+  },
+  "eventsBasedBehaviors": [],
+  "eventsBasedObjects": []
+}
