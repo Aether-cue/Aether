@@ -180,7 +180,8 @@ export const useExtensionDetail = ({
           installedExtension &&
           extensionShortHeader.version !== installedExtension.getVersion() ? (
             extensionShortHeader.tier === 'experimental' ||
-            (Window.isInWebApp() && extensionShortHeader.tier === 'unofficial') ? (
+            (Window.isInWebApp() &&
+              extensionShortHeader.tier === 'unofficial') ? (
               <Trans>Update (could break the project)</Trans>
             ) : (
               <Trans>Update</Trans>
@@ -359,21 +360,21 @@ const ExtensionDetailPanel = ({
       {isUnofficial && (
         <AlertMessage kind="warning">
           <Trans>
-            No oficial: esta extensión fue creada por la comunidad y no ha sido
-            revisada ni respaldada por GDevelop. Revisa la fuente y la licencia
-            antes de instalarla; los servicios externos pueden tener términos o
-            costos propios.
+            Unofficial: This extension was created by the community and has not
+            been reviewed or endorsed by GDevelop. Review its source and license
+            before installing it; external services may have their own terms or
+            costs.
           </Trans>
         </AlertMessage>
       )}
       {isUnofficial && (
         <ColumnStackLayout noMargin>
           <Text size="sub-title">
-            <Trans>Créditos y licencia</Trans>
+            <Trans>Credits and license</Trans>
           </Text>
           {credits.length > 0 && (
             <Text noMargin size="body2">
-              <Trans>Créditos</Trans>:{' '}
+              <Trans>Credits</Trans>:{' '}
               {credits.map((credit, index) => (
                 <React.Fragment key={`${credit.name}-${index}`}>
                   {index > 0 ? '; ' : ''}
@@ -388,17 +389,27 @@ const ExtensionDetailPanel = ({
                   ) : (
                     credit.name
                   )}
-                  {credit.role === 'package-author' ? ' (autor del paquete)' : ''}
-                  {credit.role === 'source-credit'
-                    ? ' (crédito de la fuente)'
-                    : ''}
+                  {credit.role === 'package-author' && (
+                    <>
+                      {' ('}
+                      <Trans>package author</Trans>
+                      {')'}
+                    </>
+                  )}
+                  {credit.role === 'source-credit' && (
+                    <>
+                      {' ('}
+                      <Trans>source credit</Trans>
+                      {')'}
+                    </>
+                  )}
                 </React.Fragment>
               ))}
             </Text>
           )}
           {extensionShortHeader.licenseName && (
             <Text noMargin size="body2">
-              <Trans>Licencia</Trans>: {extensionShortHeader.licenseName}
+              <Trans>License</Trans>: {extensionShortHeader.licenseName}
               {extensionShortHeader.licenseTextUrl && (
                 <>
                   {' · '}
@@ -407,7 +418,7 @@ const ExtensionDetailPanel = ({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <Trans>Texto completo</Trans>
+                    <Trans>Full text</Trans>
                   </a>
                 </>
               )}
@@ -419,7 +430,7 @@ const ExtensionDetailPanel = ({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <Trans>Fuente de licencia o permiso</Trans>
+                    <Trans>License source or permission</Trans>
                   </a>
                 </>
               )}
@@ -431,7 +442,7 @@ const ExtensionDetailPanel = ({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <Trans>Fuente del texto legal</Trans>
+                    <Trans>Legal text source</Trans>
                   </a>
                 </>
               )}
@@ -444,7 +455,7 @@ const ExtensionDetailPanel = ({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Trans>Aviso original del autor</Trans>
+                <Trans>Original author notice</Trans>
               </a>
             </Text>
           )}
@@ -455,7 +466,7 @@ const ExtensionDetailPanel = ({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Trans>Fuente del proyecto</Trans>
+                <Trans>Project source</Trans>
               </a>
               {extensionShortHeader.sourcePackageUrl && (
                 <>
@@ -465,7 +476,7 @@ const ExtensionDetailPanel = ({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <Trans>Paquete original</Trans>
+                    <Trans>Original package</Trans>
                   </a>
                 </>
               )}
@@ -477,7 +488,7 @@ const ExtensionDetailPanel = ({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <Trans>Avisos completos</Trans>
+                    <Trans>Full notices</Trans>
                   </a>
                 </>
               )}
@@ -488,7 +499,9 @@ const ExtensionDetailPanel = ({
               <Text
                 noMargin
                 size="body2"
-                key={`${additionalLicense.name}-${additionalLicense.licenseName}`}
+                key={`${additionalLicense.name}-${
+                  additionalLicense.licenseName
+                }`}
               >
                 {additionalLicense.name}: {additionalLicense.licenseName}
                 {' · '}
@@ -497,7 +510,7 @@ const ExtensionDetailPanel = ({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Trans>Texto de licencia</Trans>
+                  <Trans>License text</Trans>
                 </a>
                 {' · '}
                 <a
@@ -505,14 +518,14 @@ const ExtensionDetailPanel = ({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Trans>Fuente</Trans>
+                  <Trans>Source</Trans>
                 </a>
               </Text>
             ))}
           {extensionShortHeader.externalServices &&
             extensionShortHeader.externalServices.map(service => (
               <Text noMargin size="body2" key={service.name}>
-                <Trans>Servicio externo</Trans>:{' '}
+                <Trans>External service</Trans>:{' '}
                 <a href={service.url} target="_blank" rel="noopener noreferrer">
                   {service.name}
                 </a>

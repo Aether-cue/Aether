@@ -16,12 +16,13 @@ import CircledInfo from '../../UI/CustomSvgIcons/SmallCircledInfo';
 import IconButton from '../../UI/IconButton';
 import GDevelopThemeContext from '../../UI/Theme/GDevelopThemeContext';
 import Window from '../../Utils/Window';
+import PreferencesContext from '../../MainFrame/Preferences/PreferencesContext';
+import { isLtr } from '../../Utils/i18n/RtlLanguages';
 
 const styles = {
   button: { width: '100%' },
   container: {
     display: 'flex',
-    textAlign: 'left',
     overflow: 'hidden',
     width: '100%',
   },
@@ -45,6 +46,8 @@ export const ExtensionListItem = ({
   onHeightComputed,
 }: Props): React.Node => {
   const gdevelopTheme = React.useContext(GDevelopThemeContext);
+  const { values } = React.useContext(PreferencesContext);
+  const textAlign = isLtr(values.language) ? 'left' : 'right';
 
   const alreadyInstalled = project.hasEventsFunctionsExtensionNamed(
     extensionShortHeader.name
@@ -90,8 +93,8 @@ export const ExtensionListItem = ({
       <div
         style={
           hover
-            ? { ...styles.container, ...gdevelopTheme.list.hover }
-            : styles.container
+            ? { ...styles.container, ...gdevelopTheme.list.hover, textAlign }
+            : { ...styles.container, textAlign }
         }
         onPointerEnter={() => setHover(true)}
         onPointerLeave={() => setHover(false)}
@@ -137,7 +140,7 @@ export const ExtensionListItem = ({
               {isUnofficial && (
                 <Chip
                   size="small"
-                  label={<Trans>No oficial</Trans>}
+                  label={<Trans>Unofficial</Trans>}
                   color="primary"
                   variant="outlined"
                 />
