@@ -11,16 +11,22 @@ import DeepBlueTheme from './DeepBlueTheme';
 import Window from '../../Utils/Window';
 
 /*eslint no-useless-computed-key: "off"*/
-export const getThemesForPlatform = (isWebApp: boolean) => ({
+const allThemes = {
   ['GDevelop default Dark']: DefaultDarkTheme,
   ['GDevelop default Light']: DefaultLightTheme,
-  ...(isWebApp ? { ['Material You']: MaterialYouTheme } : {}),
+  ['Material You']: MaterialYouTheme,
   ['Blue Dark']: BlueDarkTheme,
   ['Nord']: NordTheme,
   ['Solarized Dark']: SolarizedDarkTheme,
   ['One Dark']: OneDarkTheme,
   ['Rosé Pine']: RosePineTheme,
   ['Deep Blue']: DeepBlueTheme,
-});
+};
+
+export const getThemesForPlatform = (isWebApp: boolean) => {
+  const availableThemes = { ...allThemes };
+  if (!isWebApp) delete availableThemes['Material You'];
+  return availableThemes;
+};
 
 export const themes = getThemesForPlatform(Window.isInWebApp());

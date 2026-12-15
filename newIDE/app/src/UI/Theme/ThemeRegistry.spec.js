@@ -1,7 +1,15 @@
 // @flow
 import { getThemesForPlatform } from './ThemeRegistry';
+const readThemeRegistry = require('../../../scripts/lib/ReadThemeRegistry');
 
 describe('theme registry', () => {
+  it('exposes the correct Material You identifier to the resource generator', () => {
+    expect(readThemeRegistry()).toContainEqual({
+      name: 'Material You',
+      id: 'MaterialYouTheme',
+    });
+  });
+
   it('registers Material You for the web app with its light palette and rounder corners', () => {
     const materialYouTheme = getThemesForPlatform(true)['Material You'];
 
