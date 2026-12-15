@@ -55,6 +55,7 @@ import FileWithLines from '../UI/CustomSvgIcons/FileWithLines';
 import TextButton from '../UI/TextButton';
 import { getRelativeOrAbsoluteDisplayDate } from '../Utils/DateDisplay';
 import Window from '../Utils/Window';
+import { deleteStoredBrowserLocalProject } from '../ProjectsStorage/BrowserLocalStorageProvider/BrowserLocalProjectDatabase';
 
 // It's important to use remote and not electron for folder actions,
 // otherwise they will be opened in the background.
@@ -678,6 +679,11 @@ const GameDashboardCard = ({
               click: async () => {
                 // Extract word translation to ensure it is not wrongly translated in the sentence.
                 const translatedConfirmText = i18n._(t`delete`);
+                const file = projectsList[0];
+                const isBrowserLocalProject =
+                  Window.isInWebApp() &&
+                  file &&
+                  file.storageProviderName === 'BrowserLocalStorage';
 
                 const hasBeenPublished = isPublishedOnGdGames
                   ? t`Is published on gd.games`
@@ -697,9 +703,13 @@ const GameDashboardCard = ({
                 const answer = await showDeleteConfirmation({
                   title: gameName ? t`Delete ${gameName}` : t`Delete project`,
                   header: renderThumbnail(),
-                  message: message,
+                  message: isBrowserLocalProject
+                    ? t`Permanently delete the project?`
+                    : message,
 
-                  confirmButtonLabel: t`Delete game`,
+                  confirmButtonLabel: isBrowserLocalProject
+                    ? t`Delete project`
+                    : t`Delete game`,
                   fieldMessage: t`To confirm, type "${translatedConfirmText}"`,
                   confirmText: translatedConfirmText,
                 });
@@ -707,7 +717,8 @@ const GameDashboardCard = ({
 
                 // If the game is registered, unregister it.
                 // If it fails, this will throw, to prevent deleting a game with leaderboards or not owned.
-                if (game) {
+                // Browser-local projects must not change the remote game when they are deleted.
+                if (game && !isBrowserLocalProject) {
                   try {
                     await onUnregisterGame();
                   } catch (error) {
@@ -717,12 +728,22 @@ const GameDashboardCard = ({
                   }
                 }
 
-                // If there is a project file (local or cloud), remove it.
-                // There can be only one here, thanks to the check above.
-                const file = projectsList[0];
                 if (file) {
                   if (file.storageProviderName === 'Cloud') {
                     await onDeleteCloudProject(file);
+                  } else if (isBrowserLocalProject) {
+                    try {
+                      await deleteStoredBrowserLocalProject(
+                        file.fileMetadata.fileIdentifier
+                      );
+                    } catch (error) {
+                      showAlert({
+                        title: t`Unable to delete the project`,
+                        message: t`The project could not be deleted from this browser.`,
+                      });
+                      return;
+                    }
+                    await removeRecentProjectFile(file);
                   } else {
                     await removeRecentProjectFile(file);
                   }

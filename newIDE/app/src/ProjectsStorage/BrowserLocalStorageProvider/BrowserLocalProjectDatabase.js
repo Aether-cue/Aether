@@ -102,3 +102,26 @@ export const putStoredBrowserLocalProject = async (
       );
   });
 };
+
+export const deleteStoredBrowserLocalProject = async (
+  id: string
+): Promise<void> => {
+  const database = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const transaction = database.transaction(
+      PROJECTS_OBJECT_STORE,
+      'readwrite'
+    );
+    transaction.objectStore(PROJECTS_OBJECT_STORE).delete(id);
+    transaction.oncomplete = () => resolve();
+    transaction.onerror = () =>
+      reject(
+        transaction.error || new Error('Could not delete the local project.')
+      );
+    transaction.onabort = () =>
+      reject(
+        transaction.error ||
+          new Error('Deleting the local project was aborted.')
+      );
+  });
+};

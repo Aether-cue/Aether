@@ -1133,7 +1133,9 @@ export default class PreferencesProvider extends React.Component<Props, State> {
     // $FlowFixMe[missing-local-annot]
     const isNotRemovedRecentFile = recentFileItem =>
       recentFileItem.fileMetadata.fileIdentifier !==
-      recentFile.fileMetadata.fileIdentifier;
+        recentFile.fileMetadata.fileIdentifier ||
+      (recentFile.storageProviderName === 'BrowserLocalStorage' &&
+        recentFileItem.storageProviderName !== 'BrowserLocalStorage');
     this._setRecentProjectFiles([
       ...this._getRecentProjectFiles().filter(isNotRemovedRecentFile),
     ]);
