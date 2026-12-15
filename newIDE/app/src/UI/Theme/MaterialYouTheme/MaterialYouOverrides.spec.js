@@ -4,6 +4,7 @@ import path from 'path';
 import postcss from 'postcss';
 import selectorParser from 'postcss-selector-parser';
 import theme from './theme.json';
+import blackTheme from '../MaterialYouBlackTheme/theme.json';
 
 const overridesPath = path.join(__dirname, 'MaterialYouOverrides.css');
 const additionalPath = path.join(__dirname, 'MaterialYouAdditional.css');
@@ -25,9 +26,19 @@ const getSelectors = rule => {
     selectorRoot.each(selector => {
       selectors.push({
         text: selector.toString(),
-        hasMaterialYouScope: selector.some(
-          node => node.type === 'class' && node.value === 'MaterialYouTheme'
-        ),
+        hasMaterialYouScope: (() => {
+          let hasScope = false;
+          selector.walk(node => {
+            if (
+              node.type === 'class' &&
+              (node.value === 'MaterialYouTheme' ||
+                node.value === 'MaterialYouBlackTheme')
+            ) {
+              hasScope = true;
+            }
+          });
+          return hasScope;
+        })(),
       });
     });
   }).processSync(rule.selector);
@@ -71,7 +82,7 @@ const contrast = (foreground, background) => {
 };
 
 describe('Material You web overrides', () => {
-  it('scopes every visual selector to the Material You root, including nested at-rules', () => {
+  it('scopes every visual selector to a Material You root, including nested at-rules', () => {
     const roots = [
       readOverrides(),
       postcss.parse(fs.readFileSync(additionalPath, 'utf8')),
@@ -84,6 +95,11 @@ describe('Material You web overrides', () => {
     expect(selectors.length).toBeGreaterThan(0);
     expect(
       selectors.every(({ hasMaterialYouScope }) => hasMaterialYouScope)
+    ).toBe(true);
+    expect(
+      selectors.every(({ text }) =>
+        text.includes(':is(.MaterialYouTheme, .MaterialYouBlackTheme)')
+      )
     ).toBe(true);
   });
 
@@ -141,19 +157,40 @@ describe('Material You web overrides', () => {
     });
   });
 
+  it('keeps status messages readable on Material You Black surfaces', () => {
+    const messages = ['warning', 'error', 'valid'].map(
+      name => blackTheme.theme.message[name].color.value
+    );
+    const surfaces = [
+      blackTheme.theme.surface.window['background-color'].value,
+      blackTheme.theme.surface.canvas['background-color'].value,
+      blackTheme.theme['text-field'].default['background-color'].value,
+    ];
+    messages.forEach(message => {
+      surfaces.forEach(surface => {
+        expect(contrast(message, surface)).toBeGreaterThanOrEqual(4.5);
+      });
+    });
+  });
+
   it('references defined theme tokens across both override sheets', () => {
     const css = [overridesPath, additionalPath]
       .map(file => fs.readFileSync(file, 'utf8'))
       .join('\n');
-    const variables = fs.readFileSync(
+    const variablesByTheme = [
       path.join(__dirname, 'MaterialYouThemeVariables.css'),
-      'utf8'
-    );
+      path.join(
+        __dirname,
+        '../MaterialYouBlackTheme/MaterialYouBlackThemeVariables.css'
+      ),
+    ].map(file => fs.readFileSync(file, 'utf8'));
     const references = [...css.matchAll(/var\(\s*(--[\w-]+)/g)].map(
       match => match[1]
     );
-    const definitions = variables + css;
     expect(references.length).toBeGreaterThan(0);
-    references.forEach(token => expect(definitions).toContain(`${token}:`));
+    variablesByTheme.forEach(variables => {
+      const definitions = variables + css;
+      references.forEach(token => expect(definitions).toContain(`${token}:`));
+    });
   });
 });

@@ -17,6 +17,7 @@ import {
   getAllThemes,
   getEffectiveCodeEditorThemeName,
   materialYouCodeEditorTheme,
+  materialYouBlackCodeEditorTheme,
 } from '../../CodeEditor/Theme';
 import Window from '../../Utils/Window';
 import optionalRequire from '../../Utils/OptionalRequire';
@@ -671,6 +672,15 @@ const PreferencesDialog = ({
   const getSectionContent = (
     sectionName: PreferencesSectionName
   ): SectionContent => {
+    const selectedMaterialYouCodeEditorTheme =
+      values.themeName === 'Material You Black'
+        ? materialYouBlackCodeEditorTheme
+        : materialYouCodeEditorTheme;
+    const isMaterialYouTheme =
+      Window.isInWebApp() &&
+      (values.themeName === 'Material You' ||
+        values.themeName === 'Material You Black');
+
     switch (sectionName) {
       case 'general':
         return {
@@ -744,18 +754,15 @@ const PreferencesDialog = ({
                       uiThemeName: values.themeName,
                       codeEditorThemeName: values.codeEditorThemeName,
                     })}
-                    disabled={
-                      Window.isInWebApp() && values.themeName === 'Material You'
-                    }
+                    disabled={isMaterialYouTheme}
                     onChange={(value: string) => setCodeEditorThemeName(value)}
                   >
-                    {Window.isInWebApp() &&
-                      values.themeName === 'Material You' && (
-                        <SelectOption
-                          value={materialYouCodeEditorTheme.themeName}
-                          label={materialYouCodeEditorTheme.name}
-                        />
-                      )}
+                    {isMaterialYouTheme && (
+                      <SelectOption
+                        value={selectedMaterialYouCodeEditorTheme.themeName}
+                        label={selectedMaterialYouCodeEditorTheme.name}
+                      />
+                    )}
                     {getAllThemes().map(codeEditorTheme => (
                       <SelectOption
                         value={codeEditorTheme.themeName}

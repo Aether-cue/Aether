@@ -10,6 +10,7 @@ import NordDark from './NordDark';
 import OneDark from './OneDark';
 import RosePine from './RosePine';
 import MaterialYou from './MaterialYou';
+import MaterialYouBlack from './MaterialYouBlack';
 
 type CodeEditorTheme = {|
   name: string,
@@ -56,13 +57,17 @@ export const getEffectiveCodeEditorThemeName = ({
   isWebApp: boolean,
   uiThemeName: string,
   codeEditorThemeName: string,
-|}): string =>
-  isWebApp && uiThemeName === 'Material You'
-    ? MaterialYou.themeName
-    : codeEditorThemeName;
+|}): string => {
+  if (isWebApp && uiThemeName === 'Material You') return MaterialYou.themeName;
+  if (isWebApp && uiThemeName === 'Material You Black')
+    return MaterialYouBlack.themeName;
+  return codeEditorThemeName;
+};
 
 export const getThemesForRegistration = (
   isWebApp: boolean
-): Array<CodeEditorTheme> => (isWebApp ? [...themes, MaterialYou] : themes);
+): Array<CodeEditorTheme> =>
+  isWebApp ? [...themes, MaterialYou, MaterialYouBlack] : themes;
 
 export const materialYouCodeEditorTheme = MaterialYou;
+export const materialYouBlackCodeEditorTheme = MaterialYouBlack;

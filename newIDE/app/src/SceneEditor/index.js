@@ -3322,6 +3322,14 @@ export default class SceneEditor extends React.Component<Props, State> {
     });
   };
 
+  resetInstanceRenderersForObject = (objectName: string) => {
+    if (this.editorDisplay) {
+      this.editorDisplay.instancesHandlers.resetInstanceRenderersFor(
+        objectName
+      );
+    }
+  };
+
   render(): any {
     const {
       project,

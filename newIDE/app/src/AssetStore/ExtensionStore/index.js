@@ -29,8 +29,9 @@ import ExtensionDetailPanel, {
 import { useResponsiveWindowSize } from '../../UI/Responsive/ResponsiveWindowMeasurer';
 import Text from '../../UI/Text';
 import { Divider } from '@material-ui/core';
-import Chip from '@material-ui/core/Chip';
 import Window from '../../Utils/Window';
+import Filter from '../../UI/CustomSvgIcons/Filter';
+import classes from './ExtensionStore.module.css';
 
 export const ExtensionDetailSidePanel = ({
   extensionShortHeader,
@@ -162,21 +163,19 @@ export const ExtensionStore = ({
                   />
                 </Column>
                 {Window.isInWebApp() && (
-                  <Chip
-                    clickable
+                  <button
+                    type="button"
+                    className={classes.unofficialFilterButton}
                     aria-pressed={showOnlyUnofficialExtensions}
-                    color={showOnlyUnofficialExtensions ? 'primary' : 'default'}
-                    label={<Trans>Unofficial extensions only</Trans>}
                     onClick={() =>
                       setShowOnlyUnofficialExtensions(
                         !showOnlyUnofficialExtensions
                       )
                     }
-                    size="small"
-                    variant={
-                      showOnlyUnofficialExtensions ? 'default' : 'outlined'
-                    }
-                  />
+                  >
+                    <Filter aria-hidden="true" />
+                    <Trans>Unofficial extensions only</Trans>
+                  </button>
                 )}
                 <ElementWithMenu
                   key="menu"

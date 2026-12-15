@@ -1,0 +1,48 @@
+.unofficialFilterButton {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--theme-dialog-separator-color);
+  border-radius: var(--material-you-control-radius, 8px);
+  background: transparent;
+  color: var(--theme-text-default-color);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease,
+    color 120ms ease;
+}
+
+.unofficialFilterButton:hover {
+  background-color: var(--theme-hover-background-color);
+}
+
+.unofficialFilterButton[aria-pressed='true'] {
+  border-color: var(--theme-icon-button-selected-background-color);
+  background-color: var(--theme-icon-button-selected-background-color);
+  color: var(--theme-icon-button-selected-color);
+}
+
+.unofficialFilterButton:focus-visible {
+  outline: 2px solid var(--theme-primary-color);
+  outline-offset: 2px;
+}
+
+.unofficialFilterButton svg {
+  flex: 0 0 auto;
+  font-size: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unofficialFilterButton {
+    transition: none;
+  }
+}

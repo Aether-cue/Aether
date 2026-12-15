@@ -2,6 +2,7 @@
 import DefaultDarkTheme from './DefaultDarkTheme';
 import DefaultLightTheme from './DefaultLightTheme';
 import MaterialYouTheme from './MaterialYouTheme';
+import MaterialYouBlackTheme from './MaterialYouBlackTheme';
 import BlueDarkTheme from './BlueDarkTheme';
 import NordTheme from './NordTheme';
 import SolarizedDarkTheme from './SolarizedDarkTheme';
@@ -15,6 +16,7 @@ const allThemes = {
   ['GDevelop default Dark']: DefaultDarkTheme,
   ['GDevelop default Light']: DefaultLightTheme,
   ['Material You']: MaterialYouTheme,
+  ['Material You Black']: MaterialYouBlackTheme,
   ['Blue Dark']: BlueDarkTheme,
   ['Nord']: NordTheme,
   ['Solarized Dark']: SolarizedDarkTheme,
@@ -25,7 +27,10 @@ const allThemes = {
 
 export const getThemesForPlatform = (isWebApp: boolean) => {
   const availableThemes = { ...allThemes };
-  if (!isWebApp) delete availableThemes['Material You'];
+  if (!isWebApp) {
+    delete availableThemes['Material You'];
+    delete availableThemes['Material You Black'];
+  }
   return availableThemes;
 };
 

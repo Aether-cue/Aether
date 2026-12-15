@@ -53,12 +53,23 @@ jobs:
         run: npm install --no-audit --no-fund
         working-directory: newIDE/app
 
+      - name: Import verified Piskel editor
+        run: >
+          node import-zipped-editor.js piskel 5.5.228 b161dc74582e428a6d210cd1b74f052ca4aab301d0d522e0be87bdb4962d0fb7
+          && node -e "require('folder-hash').hashElement('../public/external/piskel/piskel-editor',{algo:'sha256',encoding:'hex'}).then(({hash})=>{const expected='b161dc74582e428a6d210cd1b74f052ca4aab301d0d522e0be87bdb4962d0fb7';if(hash!==expected){console.error('Piskel editor hash mismatch:',hash);process.exit(1)}console.log('Piskel editor hash verified')})"
+        working-directory: newIDE/app/scripts
+
       - name: Test web navigation, catalogs and preview
         run: >
           npm test -- --watchAll=false --runInBand --runTestsByPath src/MainFrame/EditorContainers/HomePage/HomePageMenu.spec.js src/AssetStore/AssetStoreUtils.spec.js src/ExportAndShare/BrowserExporters/BrowserSWPreviewLauncher/BrowserSWPreviewIndexedDB.spec.js src/GameEngineFinder/BrowserS3GDJSFinder.spec.js src/Utils/GDevelopServices/Extension.spec.js src/UI/WebMobileScrolling.spec.js
           src/UI/Theme/ThemeRegistry.spec.js src/CodeEditor/Theme/MaterialYou.spec.js
           src/UI/Theme/MaterialYouTheme/MaterialYouOverrides.spec.js
           src/EventsSheet/EventsTree/Renderers/JsCodeEventMaterialYou.spec.js
+          src/MainFrame/EditorContainers/SceneEditorWebRefresh.spec.js
+        working-directory: newIDE/app
+
+      - name: Test Piskel web history and tablet accessibility
+        run: node scripts/test-piskel-web-accessibility-integration.js
         working-directory: newIDE/app
 
       - name: Test service worker navigation scope

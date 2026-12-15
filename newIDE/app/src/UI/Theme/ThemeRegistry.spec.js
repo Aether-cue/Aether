@@ -8,6 +8,10 @@ describe('theme registry', () => {
       name: 'Material You',
       id: 'MaterialYouTheme',
     });
+    expect(readThemeRegistry()).toContainEqual({
+      name: 'Material You Black',
+      id: 'MaterialYouBlackTheme',
+    });
   });
 
   it('registers Material You for the web app with its light palette and rounder corners', () => {
@@ -22,6 +26,24 @@ describe('theme registry', () => {
     expect(materialYouTheme.muiThemeOptions.palette.common.black).toBe(
       '#000000'
     );
+  });
+
+  it('registers Material You Black for web with a true-black dark palette', () => {
+    const materialYouBlackTheme = getThemesForPlatform(true)[
+      'Material You Black'
+    ];
+
+    expect(materialYouBlackTheme.gdevelopTheme.uiRootClassName).toBe(
+      'MaterialYouBlackTheme'
+    );
+    expect(materialYouBlackTheme.gdevelopTheme.palette.type).toBe('dark');
+    expect(materialYouBlackTheme.gdevelopTheme.palette.primary).toBe(
+      '#D0BCFF'
+    );
+    expect(
+      materialYouBlackTheme.gdevelopTheme.palette.canvasColor
+    ).toBe('#000000');
+    expect(materialYouBlackTheme.muiThemeOptions.shape.borderRadius).toBe(16);
   });
 
   it('does not expose Material You in the desktop app', () => {

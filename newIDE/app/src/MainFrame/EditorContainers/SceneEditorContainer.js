@@ -27,6 +27,8 @@ import {
   switchInGameEditorIfNoHotReloadIsNeeded,
 } from '../../EmbeddedGame/EmbeddedGameFrame';
 import PreferencesContext from '../../MainFrame/Preferences/PreferencesContext';
+import { getArch } from '../../Utils/Platform';
+import { resetEditedObjectRendererIfNeeded } from './SceneEditorWebRefresh';
 
 export class SceneEditorContainer extends React.Component<RenderEditorContainerProps> {
   editor: ?SceneEditor;
@@ -187,6 +189,13 @@ export class SceneEditorContainer extends React.Component<RenderEditorContainerP
         objectWithContext.object,
         hasResourceChanged
       );
+      resetEditedObjectRendererIfNeeded({
+        isWebApp: getArch().includes('web-app'),
+        hasResourceChanged,
+        objectName: objectWithContext.object.getName(),
+        resetInstanceRenderersForObject:
+          editor.resetInstanceRenderersForObject,
+      });
     }
   }
 

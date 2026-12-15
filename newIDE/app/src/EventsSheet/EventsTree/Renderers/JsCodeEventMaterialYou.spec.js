@@ -13,10 +13,10 @@ const materialYouOverrides = fs.readFileSync(
 describe('JsCodeEvent Material You surface override', () => {
   it('targets the event container and both wrapper lines', () => {
     expect(materialYouOverrides).toContain(
-      '.MaterialYouTheme .gd-events-sheet .js-code-event-container,'
+      ':is(.MaterialYouTheme, .MaterialYouBlackTheme) .gd-events-sheet .js-code-event-container,'
     );
     expect(materialYouOverrides).toContain(
-      '.MaterialYouTheme .gd-events-sheet .js-code-event-line'
+      ':is(.MaterialYouTheme, .MaterialYouBlackTheme) .gd-events-sheet .js-code-event-line'
     );
     expect(materialYouOverrides).toContain(
       'background-color: var(--theme-surface-canvas-background-color) !important;'

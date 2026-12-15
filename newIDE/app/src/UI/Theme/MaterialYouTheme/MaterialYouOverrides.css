@@ -1,6 +1,6 @@
 /* These values are inherited by editor controls only while the web-only
-   Material You theme is active. Other themes keep their original fallbacks. */
-.MaterialYouTheme {
+   Material You or Material You Black is active. Other themes keep their original fallbacks. */
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) {
   --material-you-control-radius: 8px;
   --material-you-tab-radius: 12px;
   --material-you-search-radius: 24px;
@@ -17,83 +17,83 @@
 
 /* Keep dense editor panels usable, but give their surface and header the
    rounded shape and tonal hierarchy of the surrounding theme. */
-.MaterialYouTheme .mosaic-gd-theme .mosaic-window-toolbar {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .mosaic-gd-theme .mosaic-window-toolbar {
   border-top-left-radius: 12px !important;
   border-top-right-radius: 12px !important;
   background-color: var(--theme-surface-toolbar-background-color) !important;
   border-bottom: 1px solid var(--theme-toolbar-separator-color);
 }
-.MaterialYouTheme .mosaic-gd-theme .mosaic-editor-instances-list .mosaic-window-body {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .mosaic-gd-theme .mosaic-editor-instances-list .mosaic-window-body {
   border-bottom-left-radius: 12px !important;
   border-bottom-right-radius: 12px !important;
 }
-.MaterialYouTheme .mosaic-gd-theme .mosaic-window-title {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .mosaic-gd-theme .mosaic-window-title {
   font-weight: 600 !important;
   letter-spacing: 0.01em;
 }
-.MaterialYouTheme .mosaic-gd-theme .mosaic-split-line {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .mosaic-gd-theme .mosaic-split-line {
   border-radius: 999px;
 }
-.MaterialYouTheme .mosaic-gd-theme .mosaic-window {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .mosaic-gd-theme .mosaic-window {
   background-color: var(--theme-surface-window-background-color);
 }
 
 /* Material surfaces used by the editor's reusable cards and papers. */
-.MaterialYouTheme .MuiPaper-root,
-.MaterialYouTheme .MuiCard-root {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiPaper-root,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiCard-root {
   background-color: var(--theme-surface-alternate-canvas-background-color);
   color: var(--theme-text-default-color);
   border: 1px solid var(--theme-dialog-separator-color);
   border-radius: var(--material-you-control-radius);
   background-image: none;
 }
-.MaterialYouTheme .MuiCard-root {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiCard-root {
   box-shadow: var(--material-you-card-shadow);
   transition: box-shadow 160ms ease, border-color 160ms ease,
     background-color 160ms ease;
 }
-.MaterialYouTheme .MuiCard-root:hover {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiCard-root:hover {
   border-color: var(--theme-primary-color);
   box-shadow: 0 3px 8px rgba(29, 27, 32, 0.16),
     0 8px 20px rgba(29, 27, 32, 0.1);
 }
-.MaterialYouTheme .MuiDivider-root {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiDivider-root {
   background-color: var(--theme-dialog-separator-color);
 }
 
 /* Menus, popovers, tooltips and dialogs may be rendered in portals. */
-.MaterialYouTheme .MuiMenu-paper,
-.MaterialYouTheme .MuiPopover-paper,
-.MaterialYouTheme .MuiAutocomplete-paper,
-.MaterialYouTheme .MuiTooltip-tooltip {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiMenu-paper,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiPopover-paper,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiAutocomplete-paper,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiTooltip-tooltip {
   background-color: var(--theme-surface-alternate-canvas-background-color);
   color: var(--theme-text-default-color);
   border: 1px solid var(--theme-dialog-separator-color);
   border-radius: 12px;
   box-shadow: var(--material-you-pane-shadow);
 }
-.MaterialYouTheme .MuiMenu-list,
-.MaterialYouTheme .MuiAutocomplete-listbox {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiMenu-list,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiAutocomplete-listbox {
   padding: 6px;
 }
-.MaterialYouTheme .MuiMenuItem-root,
-.MaterialYouTheme .MuiListItem-button {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiMenuItem-root,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiListItem-button {
   min-height: 36px;
   border-radius: 8px;
   margin: 2px 0;
 }
-.MaterialYouTheme .MuiMenuItem-root:hover,
-.MaterialYouTheme .MuiListItem-button:hover {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiMenuItem-root:hover,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiListItem-button:hover {
   background-color: var(--theme-list-item-hover-background-color);
 }
-.MaterialYouTheme .MuiMenuItem-root.Mui-selected,
-.MaterialYouTheme .MuiMenuItem-root.Mui-selected:hover,
-.MaterialYouTheme .MuiListItem-button.Mui-selected,
-.MaterialYouTheme .MuiListItem-button.Mui-selected:hover {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiMenuItem-root.Mui-selected,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiMenuItem-root.Mui-selected:hover,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiListItem-button.Mui-selected,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiListItem-button.Mui-selected:hover {
   background-color: var(--theme-tabs-selected-background-color);
   color: var(--theme-tabs-selected-text-color);
 }
-.MaterialYouTheme .MuiDialog-paper {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiDialog-paper {
   background-color: var(--theme-dialog-background-color);
   color: var(--theme-text-default-color);
   border: 1px solid var(--theme-dialog-separator-color);
@@ -101,32 +101,32 @@
   box-shadow: 0 12px 32px rgba(29, 27, 32, 0.22);
   background-image: none;
 }
-.MaterialYouTheme .MuiDialogTitle-root {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiDialogTitle-root {
   padding-bottom: 12px;
   font-weight: 600;
 }
-.MaterialYouTheme .MuiDialogActions-root {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiDialogActions-root {
   padding: 16px 24px 20px;
   gap: 8px;
 }
-.MaterialYouTheme .MuiTabs-root {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiTabs-root {
   background-color: var(--theme-tabs-background-color);
   border-bottom: 1px solid var(--theme-tabs-separator-color);
 }
-.MaterialYouTheme .MuiTab-root {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiTab-root {
   border-radius: var(--material-you-tab-radius) var(--material-you-tab-radius) 0 0;
   color: var(--theme-tabs-text-color);
   text-transform: none;
   font-weight: 600;
 }
-.MaterialYouTheme .MuiTab-root:hover {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiTab-root:hover {
   background-color: var(--theme-hover-background-color);
 }
-.MaterialYouTheme .MuiTab-root.Mui-selected {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiTab-root.Mui-selected {
   color: var(--theme-tabs-selected-text-color);
   background-color: var(--theme-tabs-selected-background-color);
 }
-.MaterialYouTheme .MuiTabs-indicator {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiTabs-indicator {
   height: 3px;
   border-radius: 3px 3px 0 0;
   background-color: var(--theme-tabs-indicator-color);
@@ -134,49 +134,49 @@
 
 /* Main-frame controls: inputs, selects and compact fields share one tonal
    container while retaining their existing sizing and validation behavior. */
-.MaterialYouTheme .main-frame input:not([disabled]):not([type='checkbox']):not([type='radio']),
-.MaterialYouTheme .main-frame textarea:not([disabled]),
-.MaterialYouTheme .main-frame select:not([disabled]),
-.MaterialYouTheme .main-frame .compactTextField,
-.MaterialYouTheme .main-frame .compactTextAreaField,
-.MaterialYouTheme .main-frame .compactSelectField,
-.MaterialYouTheme .main-frame .compactColorField,
-.MaterialYouTheme .main-frame .compactSearchBar {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame input:not([disabled]):not([type='checkbox']):not([type='radio']),
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame textarea:not([disabled]),
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame select:not([disabled]),
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame .compactTextField,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame .compactTextAreaField,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame .compactSelectField,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame .compactColorField,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame .compactSearchBar {
   border-radius: var(--material-you-control-radius);
   color: var(--theme-text-default-color);
 }
-.MaterialYouTheme .main-frame input:not([disabled]):focus-visible,
-.MaterialYouTheme .main-frame textarea:not([disabled]):focus-visible,
-.MaterialYouTheme .main-frame select:not([disabled]):focus-visible,
-.MaterialYouTheme .main-frame .compactTextField:focus-within,
-.MaterialYouTheme .main-frame .compactTextAreaField:focus-within,
-.MaterialYouTheme .main-frame .compactSelectField:focus-within,
-.MaterialYouTheme .main-frame .compactColorField:focus-within,
-.MaterialYouTheme .main-frame .compactSearchBar:focus-within {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame input:not([disabled]):focus-visible,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame textarea:not([disabled]):focus-visible,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame select:not([disabled]):focus-visible,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame .compactTextField:focus-within,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame .compactTextAreaField:focus-within,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame .compactSelectField:focus-within,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame .compactColorField:focus-within,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame .compactSearchBar:focus-within {
   outline: none;
   box-shadow: var(--material-you-focus-ring);
 }
-.MaterialYouTheme .main-frame input::placeholder,
-.MaterialYouTheme .main-frame textarea::placeholder,
-.MaterialYouTheme .main-frame .compactTextField input::placeholder,
-.MaterialYouTheme .main-frame .compactTextAreaField textarea::placeholder,
-.MaterialYouTheme .main-frame .compactSearchBar input::placeholder {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame input::placeholder,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame textarea::placeholder,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame .compactTextField input::placeholder,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame .compactTextAreaField textarea::placeholder,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame .compactSearchBar input::placeholder {
   color: var(--theme-text-field-placeholder-color);
   opacity: 1;
 }
-.MaterialYouTheme .main-frame .compactSearchBar {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame .compactSearchBar {
   border-radius: var(--material-you-search-radius);
 }
 
 /* Editor lists, property rows and tables get clear grouping without changing
    their layout or the canvas/game content. */
-.MaterialYouTheme .main-frame .MuiList-root {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame .MuiList-root {
   padding: 6px;
 }
-.MaterialYouTheme .main-frame .MuiListItem-root {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame .MuiListItem-root {
   border-radius: 8px;
 }
-.MaterialYouTheme .main-frame table {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame table {
   border-color: var(--table-border-color);
   color: var(--table-text-color);
   border-collapse: separate;
@@ -184,82 +184,82 @@
   overflow: hidden;
   border-radius: 8px;
 }
-.MaterialYouTheme .main-frame thead th {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame thead th {
   background-color: var(--table-header-background-color);
   color: var(--table-text-color-header);
   font-weight: 600;
 }
-.MaterialYouTheme .main-frame tbody tr:nth-child(odd) {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame tbody tr:nth-child(odd) {
   background-color: var(--table-row-odd-background-color);
 }
-.MaterialYouTheme .main-frame tbody tr:nth-child(even) {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame tbody tr:nth-child(even) {
   background-color: var(--table-row-even-background-color);
 }
-.MaterialYouTheme .main-frame tbody tr:hover {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame tbody tr:hover {
   background-color: var(--theme-list-item-hover-background-color);
 }
-.MaterialYouTheme .main-frame tbody tr[aria-selected='true'],
-.MaterialYouTheme .main-frame tbody tr.selected {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame tbody tr[aria-selected='true'],
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame tbody tr.selected {
   background-color: var(--table-row-selected-background-color);
   color: var(--table-row-selected-color);
 }
 
 /* Selection states for real tree/property lists; disabled rows are untouched. */
-.MaterialYouTheme .main-frame .treeView .rowContainer.selected,
-.MaterialYouTheme .main-frame .row.selected,
-.MaterialYouTheme .main-frame [aria-selected='true']:not(:disabled) {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame .treeView .rowContainer.selected,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame .row.selected,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame [aria-selected='true']:not(:disabled) {
   background-color: var(--theme-selection-background-color);
   color: var(--theme-selection-color);
   border-radius: 8px;
 }
-.MaterialYouTheme .main-frame .treeView .rowContainer:hover:not(.selected),
-.MaterialYouTheme .main-frame .row:hover:not(.selected):not(.disabled) {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame .treeView .rowContainer:hover:not(.selected),
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame .row:hover:not(.selected):not(.disabled) {
   background-color: var(--theme-list-item-hover-background-color);
 }
 
 /* Buttons keep their existing variant colors and interaction feedback. */
-.MaterialYouTheme .main-frame .MuiButton-root {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame .MuiButton-root {
   border-radius: 999px;
 }
-.MaterialYouTheme .main-frame .MuiButton-outlined {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .main-frame .MuiButton-outlined {
   border-color: var(--theme-primary-color);
 }
-.MaterialYouTheme .MuiButtonBase-root:focus-visible,
-.MaterialYouTheme a:focus-visible,
-.MaterialYouTheme [tabindex]:focus-visible {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .MuiButtonBase-root:focus-visible,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) a:focus-visible,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) [tabindex]:focus-visible {
   outline: 2px solid var(--theme-primary-color);
   outline-offset: 2px;
 }
 
 /* The event sheet is editor UI, not the content of the user's game. */
-.MaterialYouTheme .gd-events-sheet .events-tree {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .gd-events-sheet .events-tree {
   font-family: var(--gdevelop-modern-font-family) !important;
 }
-.MaterialYouTheme .gd-events-sheet .rst__rowContents {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .gd-events-sheet .rst__rowContents {
   border-color: var(--event-sheet-conditions-actions-container-border-color);
   border-radius: 8px;
   box-shadow: 0 1px 3px rgba(29, 27, 32, 0.12);
 }
-.MaterialYouTheme .gd-events-sheet .large-selectable,
-.MaterialYouTheme .gd-events-sheet .large-selectable.large-selected,
-.MaterialYouTheme .gd-events-sheet .actions-container {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .gd-events-sheet .large-selectable,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .gd-events-sheet .large-selectable.large-selected,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .gd-events-sheet .actions-container {
   border-radius: 0 8px 8px 0;
 }
-.MaterialYouTheme .gd-events-sheet .rst__lineChildren::after {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .gd-events-sheet .rst__lineChildren::after {
   background-color: var(--event-sheet-rst-line-background-color);
 }
-.MaterialYouTheme .gd-events-sheet .rst__rowSearchMatch {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .gd-events-sheet .rst__rowSearchMatch {
   outline-color: var(--theme-primary-color);
 }
-.MaterialYouTheme .gd-events-sheet .rst__rowSearchFocus {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .gd-events-sheet .rst__rowSearchFocus {
   outline-color: #7d5260;
 }
-.MaterialYouTheme .gd-events-sheet .rst__collapseButton,
-.MaterialYouTheme .gd-events-sheet .rst__expandButton {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .gd-events-sheet .rst__collapseButton,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .gd-events-sheet .rst__expandButton {
   box-shadow: 0 0 0 1px #79747e;
 }
-.MaterialYouTheme .gd-events-sheet .rst__collapseButton:focus-visible,
-.MaterialYouTheme .gd-events-sheet .rst__expandButton:focus-visible {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .gd-events-sheet .rst__collapseButton:focus-visible,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .gd-events-sheet .rst__expandButton:focus-visible {
   box-shadow: 0 0 0 2px var(--theme-primary-color);
 }
 
@@ -267,47 +267,47 @@
    inline dark fallback used to create the visible bands; these are not
    Monaco scrollbar edges. Keep the fallback untouched for every other
    theme and platform by scoping the override to the web Material You root. */
-.MaterialYouTheme .gd-events-sheet .js-code-event-container,
-.MaterialYouTheme .gd-events-sheet .js-code-event-line {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .gd-events-sheet .js-code-event-container,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .gd-events-sheet .js-code-event-line {
   background-color: var(--theme-surface-canvas-background-color) !important;
   color: var(--theme-text-default-color) !important;
 }
-.MaterialYouTheme .gd-events-sheet .js-code-event-line .js-code-event-comment,
-.MaterialYouTheme .gd-events-sheet .js-code-event-line .js-code-event-disabled,
-.MaterialYouTheme .gd-events-sheet .js-code-event-expand-icon {
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .gd-events-sheet .js-code-event-line .js-code-event-comment,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .gd-events-sheet .js-code-event-line .js-code-event-disabled,
+:is(.MaterialYouTheme, .MaterialYouBlackTheme) .gd-events-sheet .js-code-event-expand-icon {
   color: var(--theme-text-secondary-color) !important;
 }
 
 /* Match editor scrollbars to the neutral outline roles without changing the
    special nearly-invisible scrollbar behavior used by toolbars. */
 @supports (scrollbar-width: auto) {
-  .MaterialYouTheme *:not(.almost-invisible-scrollbar) {
+  :is(.MaterialYouTheme, .MaterialYouBlackTheme) *:not(.almost-invisible-scrollbar) {
     scrollbar-color: #938f99 #f3edf7;
   }
 }
 @supports selector(::-webkit-scrollbar) {
-  .MaterialYouTheme ::-webkit-scrollbar-track {
+  :is(.MaterialYouTheme, .MaterialYouBlackTheme) ::-webkit-scrollbar-track {
     background-color: #f3edf7;
   }
-  .MaterialYouTheme ::-webkit-scrollbar-thumb {
+  :is(.MaterialYouTheme, .MaterialYouBlackTheme) ::-webkit-scrollbar-thumb {
     background-color: #938f99;
     border-radius: 999px;
   }
-  .MaterialYouTheme ::-webkit-scrollbar-thumb:hover {
+  :is(.MaterialYouTheme, .MaterialYouBlackTheme) ::-webkit-scrollbar-thumb:hover {
     background-color: #625b71;
   }
-  .MaterialYouTheme .almost-invisible-scrollbar::-webkit-scrollbar-track,
-  .MaterialYouTheme .almost-invisible-scrollbar::-webkit-scrollbar-thumb {
+  :is(.MaterialYouTheme, .MaterialYouBlackTheme) .almost-invisible-scrollbar::-webkit-scrollbar-track,
+  :is(.MaterialYouTheme, .MaterialYouBlackTheme) .almost-invisible-scrollbar::-webkit-scrollbar-thumb {
     background-color: transparent;
   }
-  .MaterialYouTheme .almost-invisible-scrollbar::-webkit-scrollbar-thumb:hover {
+  :is(.MaterialYouTheme, .MaterialYouBlackTheme) .almost-invisible-scrollbar::-webkit-scrollbar-thumb:hover {
     background-color: #625b71;
   }
   @media (max-width: 599px), (max-height: 499px) {
-    .MaterialYouTheme .almost-invisible-scrollbar.web-mobile-scrollbar::-webkit-scrollbar-thumb {
+    :is(.MaterialYouTheme, .MaterialYouBlackTheme) .almost-invisible-scrollbar.web-mobile-scrollbar::-webkit-scrollbar-thumb {
       background-color: #938f99;
     }
-    .MaterialYouTheme .almost-invisible-scrollbar.web-mobile-scrollbar::-webkit-scrollbar-track {
+    :is(.MaterialYouTheme, .MaterialYouBlackTheme) .almost-invisible-scrollbar.web-mobile-scrollbar::-webkit-scrollbar-track {
       background-color: #f3edf7;
     }
   }
@@ -315,9 +315,9 @@
 
 /* Respect reduced-motion preferences while preserving interaction feedback. */
 @media (prefers-reduced-motion: reduce) {
-  .MaterialYouTheme *,
-  .MaterialYouTheme *::before,
-  .MaterialYouTheme *::after {
+  :is(.MaterialYouTheme, .MaterialYouBlackTheme) *,
+  :is(.MaterialYouTheme, .MaterialYouBlackTheme) *::before,
+  :is(.MaterialYouTheme, .MaterialYouBlackTheme) *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
