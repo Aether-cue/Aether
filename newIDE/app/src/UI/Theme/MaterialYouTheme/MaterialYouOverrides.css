@@ -5,6 +5,10 @@
   --material-you-tab-radius: 12px;
   --material-you-search-radius: 24px;
   --material-you-pane-shadow: 0 4px 16px rgba(29, 27, 32, 0.18);
+  --material-you-card-shadow: 0 1px 3px rgba(29, 27, 32, 0.14),
+    0 4px 12px rgba(29, 27, 32, 0.08);
+  --material-you-focus-ring: 0 0 0 2px var(--theme-primary-color),
+    0 0 0 4px rgba(103, 80, 164, 0.2);
   --material-you-code-block-radius: 12px;
   --material-you-tile-tooltip-background: #313033;
   --material-you-tile-tooltip-border: #313033;
@@ -16,6 +20,8 @@
 .MaterialYouTheme .mosaic-gd-theme .mosaic-window-toolbar {
   border-top-left-radius: 12px !important;
   border-top-right-radius: 12px !important;
+  background-color: var(--theme-surface-toolbar-background-color) !important;
+  border-bottom: 1px solid var(--theme-toolbar-separator-color);
 }
 .MaterialYouTheme .mosaic-gd-theme .mosaic-editor-instances-list .mosaic-window-body {
   border-bottom-left-radius: 12px !important;
@@ -28,29 +34,199 @@
 .MaterialYouTheme .mosaic-gd-theme .mosaic-split-line {
   border-radius: 999px;
 }
-
-/* Material menus and dialogs can be rendered in portals under body. */
-.MaterialYouTheme .MuiMenu-paper,
-.MaterialYouTheme .MuiPopover-paper {
-  background-color: var(--theme-surface-alternate-canvas-background-color);
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(29, 27, 32, 0.18);
+.MaterialYouTheme .mosaic-gd-theme .mosaic-window {
+  background-color: var(--theme-surface-window-background-color);
 }
-.MaterialYouTheme .MuiMenuItem-root {
+
+/* Material surfaces used by the editor's reusable cards and papers. */
+.MaterialYouTheme .MuiPaper-root,
+.MaterialYouTheme .MuiCard-root {
+  background-color: var(--theme-surface-alternate-canvas-background-color);
+  color: var(--theme-text-default-color);
+  border: 1px solid var(--theme-dialog-separator-color);
+  border-radius: var(--material-you-control-radius);
+  background-image: none;
+}
+.MaterialYouTheme .MuiCard-root {
+  box-shadow: var(--material-you-card-shadow);
+  transition: box-shadow 160ms ease, border-color 160ms ease,
+    background-color 160ms ease;
+}
+.MaterialYouTheme .MuiCard-root:hover {
+  border-color: var(--theme-primary-color);
+  box-shadow: 0 3px 8px rgba(29, 27, 32, 0.16),
+    0 8px 20px rgba(29, 27, 32, 0.1);
+}
+.MaterialYouTheme .MuiDivider-root {
+  background-color: var(--theme-dialog-separator-color);
+}
+
+/* Menus, popovers, tooltips and dialogs may be rendered in portals. */
+.MaterialYouTheme .MuiMenu-paper,
+.MaterialYouTheme .MuiPopover-paper,
+.MaterialYouTheme .MuiAutocomplete-paper,
+.MaterialYouTheme .MuiTooltip-tooltip {
+  background-color: var(--theme-surface-alternate-canvas-background-color);
+  color: var(--theme-text-default-color);
+  border: 1px solid var(--theme-dialog-separator-color);
+  border-radius: 12px;
+  box-shadow: var(--material-you-pane-shadow);
+}
+.MaterialYouTheme .MuiMenu-list,
+.MaterialYouTheme .MuiAutocomplete-listbox {
+  padding: 6px;
+}
+.MaterialYouTheme .MuiMenuItem-root,
+.MaterialYouTheme .MuiListItem-button {
   min-height: 36px;
+  border-radius: 8px;
+  margin: 2px 0;
+}
+.MaterialYouTheme .MuiMenuItem-root:hover,
+.MaterialYouTheme .MuiListItem-button:hover {
+  background-color: var(--theme-list-item-hover-background-color);
 }
 .MaterialYouTheme .MuiMenuItem-root.Mui-selected,
-.MaterialYouTheme .MuiMenuItem-root.Mui-selected:hover {
+.MaterialYouTheme .MuiMenuItem-root.Mui-selected:hover,
+.MaterialYouTheme .MuiListItem-button.Mui-selected,
+.MaterialYouTheme .MuiListItem-button.Mui-selected:hover {
   background-color: var(--theme-tabs-selected-background-color);
+  color: var(--theme-tabs-selected-text-color);
 }
 .MaterialYouTheme .MuiDialog-paper {
+  background-color: var(--theme-dialog-background-color);
+  color: var(--theme-text-default-color);
+  border: 1px solid var(--theme-dialog-separator-color);
   border-radius: 24px;
+  box-shadow: 0 12px 32px rgba(29, 27, 32, 0.22);
+  background-image: none;
+}
+.MaterialYouTheme .MuiDialogTitle-root {
+  padding-bottom: 12px;
+  font-weight: 600;
+}
+.MaterialYouTheme .MuiDialogActions-root {
+  padding: 16px 24px 20px;
+  gap: 8px;
+}
+.MaterialYouTheme .MuiTabs-root {
+  background-color: var(--theme-tabs-background-color);
+  border-bottom: 1px solid var(--theme-tabs-separator-color);
+}
+.MaterialYouTheme .MuiTab-root {
+  border-radius: var(--material-you-tab-radius) var(--material-you-tab-radius) 0 0;
+  color: var(--theme-tabs-text-color);
+  text-transform: none;
+  font-weight: 600;
+}
+.MaterialYouTheme .MuiTab-root:hover {
+  background-color: var(--theme-hover-background-color);
+}
+.MaterialYouTheme .MuiTab-root.Mui-selected {
+  color: var(--theme-tabs-selected-text-color);
+  background-color: var(--theme-tabs-selected-background-color);
 }
 .MaterialYouTheme .MuiTabs-indicator {
+  height: 3px;
   border-radius: 3px 3px 0 0;
+  background-color: var(--theme-tabs-indicator-color);
+}
+
+/* Main-frame controls: inputs, selects and compact fields share one tonal
+   container while retaining their existing sizing and validation behavior. */
+.MaterialYouTheme .main-frame input:not([disabled]):not([type='checkbox']):not([type='radio']),
+.MaterialYouTheme .main-frame textarea:not([disabled]),
+.MaterialYouTheme .main-frame select:not([disabled]),
+.MaterialYouTheme .main-frame .compactTextField,
+.MaterialYouTheme .main-frame .compactTextAreaField,
+.MaterialYouTheme .main-frame .compactSelectField,
+.MaterialYouTheme .main-frame .compactColorField,
+.MaterialYouTheme .main-frame .compactSearchBar {
+  border-radius: var(--material-you-control-radius);
+  color: var(--theme-text-default-color);
+}
+.MaterialYouTheme .main-frame input:not([disabled]):focus-visible,
+.MaterialYouTheme .main-frame textarea:not([disabled]):focus-visible,
+.MaterialYouTheme .main-frame select:not([disabled]):focus-visible,
+.MaterialYouTheme .main-frame .compactTextField:focus-within,
+.MaterialYouTheme .main-frame .compactTextAreaField:focus-within,
+.MaterialYouTheme .main-frame .compactSelectField:focus-within,
+.MaterialYouTheme .main-frame .compactColorField:focus-within,
+.MaterialYouTheme .main-frame .compactSearchBar:focus-within {
+  outline: none;
+  box-shadow: var(--material-you-focus-ring);
+}
+.MaterialYouTheme .main-frame input::placeholder,
+.MaterialYouTheme .main-frame textarea::placeholder,
+.MaterialYouTheme .main-frame .compactTextField input::placeholder,
+.MaterialYouTheme .main-frame .compactTextAreaField textarea::placeholder,
+.MaterialYouTheme .main-frame .compactSearchBar input::placeholder {
+  color: var(--theme-text-field-placeholder-color);
+  opacity: 1;
+}
+.MaterialYouTheme .main-frame .compactSearchBar {
+  border-radius: var(--material-you-search-radius);
+}
+
+/* Editor lists, property rows and tables get clear grouping without changing
+   their layout or the canvas/game content. */
+.MaterialYouTheme .main-frame .MuiList-root {
+  padding: 6px;
+}
+.MaterialYouTheme .main-frame .MuiListItem-root {
+  border-radius: 8px;
+}
+.MaterialYouTheme .main-frame table {
+  border-color: var(--table-border-color);
+  color: var(--table-text-color);
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.MaterialYouTheme .main-frame thead th {
+  background-color: var(--table-header-background-color);
+  color: var(--table-text-color-header);
+  font-weight: 600;
+}
+.MaterialYouTheme .main-frame tbody tr:nth-child(odd) {
+  background-color: var(--table-row-odd-background-color);
+}
+.MaterialYouTheme .main-frame tbody tr:nth-child(even) {
+  background-color: var(--table-row-even-background-color);
+}
+.MaterialYouTheme .main-frame tbody tr:hover {
+  background-color: var(--theme-list-item-hover-background-color);
+}
+.MaterialYouTheme .main-frame tbody tr[aria-selected='true'],
+.MaterialYouTheme .main-frame tbody tr.selected {
+  background-color: var(--table-row-selected-background-color);
+  color: var(--table-row-selected-color);
+}
+
+/* Selection states for real tree/property lists; disabled rows are untouched. */
+.MaterialYouTheme .main-frame .treeView .rowContainer.selected,
+.MaterialYouTheme .main-frame .row.selected,
+.MaterialYouTheme .main-frame [aria-selected='true']:not(:disabled) {
+  background-color: var(--theme-selection-background-color);
+  color: var(--theme-selection-color);
+  border-radius: 8px;
+}
+.MaterialYouTheme .main-frame .treeView .rowContainer:hover:not(.selected),
+.MaterialYouTheme .main-frame .row:hover:not(.selected):not(.disabled) {
+  background-color: var(--theme-list-item-hover-background-color);
+}
+
+/* Buttons keep their existing variant colors and interaction feedback. */
+.MaterialYouTheme .main-frame .MuiButton-root {
+  border-radius: 999px;
+}
+.MaterialYouTheme .main-frame .MuiButton-outlined {
+  border-color: var(--theme-primary-color);
 }
 .MaterialYouTheme .MuiButtonBase-root:focus-visible,
-.MaterialYouTheme a:focus-visible {
+.MaterialYouTheme a:focus-visible,
+.MaterialYouTheme [tabindex]:focus-visible {
   outline: 2px solid var(--theme-primary-color);
   outline-offset: 2px;
 }
@@ -102,8 +278,8 @@
   color: var(--theme-text-secondary-color) !important;
 }
 
-/* Match editor scrollbars to the neutral outline roles without changing
-   the special nearly-invisible scrollbar behavior used by toolbars. */
+/* Match editor scrollbars to the neutral outline roles without changing the
+   special nearly-invisible scrollbar behavior used by toolbars. */
 @supports (scrollbar-width: auto) {
   .MaterialYouTheme *:not(.almost-invisible-scrollbar) {
     scrollbar-color: #938f99 #f3edf7;
@@ -134,5 +310,17 @@
     .MaterialYouTheme .almost-invisible-scrollbar.web-mobile-scrollbar::-webkit-scrollbar-track {
       background-color: #f3edf7;
     }
+  }
+}
+
+/* Respect reduced-motion preferences while preserving interaction feedback. */
+@media (prefers-reduced-motion: reduce) {
+  .MaterialYouTheme *,
+  .MaterialYouTheme *::before,
+  .MaterialYouTheme *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

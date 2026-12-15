@@ -318,20 +318,20 @@
     "message": {
       "warning": {
         "color": {
-          "value": "#FB9600",
-          "comment": "Palette/Yellow/60"
+          "value": "#8C5000",
+          "comment": "Readable on Material You light surfaces"
         }
       },
       "error": {
         "color": {
-          "value": "#FF8569",
-          "comment": "Palette/Red/40"
+          "value": "#B3261E",
+          "comment": "Readable on Material You light surfaces"
         }
       },
       "valid": {
         "color": {
-          "value": "#45D9A1",
-          "comment": "Palette/Green/40"
+          "value": "#146C4B",
+          "comment": "Readable on Material You light surfaces"
         }
       },
       "answer": {
@@ -471,7 +471,7 @@
     "home": {
       "separator": {
         "color": {
-          "value": "#D9D9DE"
+          "value": "#CAC4D0"
         }
       }
     },
@@ -564,8 +564,8 @@
     "text-field": {
       "active": {
         "error": {
-          "value": "#FF8569",
-          "comment": "Palette/Red/40"
+          "value": "#B3261E",
+          "comment": "Material 3 error color"
         },
         "border-color": {
           "value": "#6750A4",
@@ -594,8 +594,8 @@
           "comment": "Palette/Grey/20"
         },
         "error": {
-          "value": "#FF5E3B",
-          "comment": "Palette/Red/50"
+          "value": "#B3261E",
+          "comment": "Material 3 error color"
         }
       },
       "hover": {
@@ -963,7 +963,7 @@
     },
     "header": {
       "background-color": {
-        "value": "#F5F5F7"
+        "value": "#E7E0EC"
       }
     },
     "row": {
