@@ -1,6 +1,7 @@
 // @flow
 import { t, Trans } from '@lingui/macro';
 import * as React from 'react';
+import optionalRequire from '../Utils/OptionalRequire';
 import SubscriptionChecker, {
   type SubscriptionCheckerInterface,
 } from '../Profile/Subscription/SubscriptionChecker';
@@ -25,6 +26,8 @@ import GetSubscriptionCard from '../Profile/Subscription/GetSubscriptionCard';
 import AuthenticatedUserContext from '../Profile/AuthenticatedUserContext';
 import { hasValidSubscriptionPlan } from '../Utils/GDevelopServices/Usage';
 import { ProjectScopedContainersAccessor } from '../InstructionOrExpression/EventsScope';
+
+const isDesktopApp = !!optionalRequire('electron');
 
 type Props = {|
   loadingScreen: gdLoadingScreen,
@@ -162,13 +165,13 @@ export const LoadingScreenEditor = ({
                   checked={watermark.isGDevelopWatermarkShown()}
                   onCheck={(e, checked) => {
                     if (
+                      isDesktopApp &&
                       !checked &&
                       !loadingScreen.isGDevelopLogoShownDuringLoadingScreen() &&
                       subscriptionChecker.current &&
                       !subscriptionChecker.current.checkUserHasSubscription()
                     ) {
-                      // If user wants to deactivate watermark although GDevelop splash
-                      // screen is hidden, we don't allow it if they have no subscription.
+                      // Keep the no-subscription restriction for desktop users only.
                       return;
                     }
                     watermark.showGDevelopWatermark(checked);
