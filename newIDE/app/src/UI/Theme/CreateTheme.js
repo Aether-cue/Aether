@@ -24,6 +24,7 @@ export function getMuiOverrides({
   textDefaultColor,
   tooltipBackgroundColor,
   tooltipTextColor,
+  cornerRadius = 8,
 }: {|
   tabTextColor: string,
   tabSelectedTextColor: string,
@@ -41,6 +42,7 @@ export function getMuiOverrides({
   textDefaultColor: string,
   tooltipBackgroundColor: string,
   tooltipTextColor: string,
+  cornerRadius?: number,
 |}): any {
   return {
     MuiTypography: {
@@ -212,12 +214,12 @@ export function getMuiOverrides({
     },
     MuiPaper: {
       rounded: {
-        borderRadius: 8,
+        borderRadius: cornerRadius,
       },
     },
     MuiButton: {
       root: {
-        borderRadius: 8,
+        borderRadius: cornerRadius,
         textTransform: 'none',
         fontWeight: 600,
         letterSpacing: '0.3px',
@@ -477,12 +479,15 @@ export function createGdevelopTheme({
   rootClassNameIdentifier,
   paletteType,
   gdevelopIconsCSSFilter,
+  cornerRadius,
 }: {
   styles: any,
   rootClassNameIdentifier: string,
   paletteType: string,
   gdevelopIconsCSSFilter: ?string,
+  cornerRadius?: number,
 }): any {
+  const themeCornerRadius = cornerRadius === undefined ? 8 : cornerRadius;
   return {
     gdevelopTheme: {
       palette: {
@@ -713,6 +718,9 @@ export function createGdevelopTheme({
       },
     },
     muiThemeOptions: {
+      ...(cornerRadius === undefined
+        ? {}
+        : { shape: { borderRadius: cornerRadius } }),
       typography: {
         fontFamily: styles['GdevelopModernFontFamily'],
       },
@@ -754,6 +762,7 @@ export function createGdevelopTheme({
         textDefaultColor: styles['ThemeTextDefaultColor'],
         tooltipBackgroundColor: styles['ThemeTooltipBackgroundColor'],
         tooltipTextColor: styles['ThemeTooltipTextColor'],
+        cornerRadius: themeCornerRadius,
       }),
     },
   };
