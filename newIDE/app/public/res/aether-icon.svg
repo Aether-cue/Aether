@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="blur"/>
+      <feFlood flood-color="#b8a9ff" flood-opacity="0.38" result="color"/>
+      <feComposite in="color" in2="blur" operator="in" result="glow"/>
+      <feMerge>
+        <feMergeNode in="glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="dropShadowA" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#3c2e7a" flood-opacity="0.45"/>
+    </filter>
+
+    <linearGradient id="cloudGrad" x1="20%" y1="10%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#f2effc"/>
+      <stop offset="70%" stop-color="#d8d0f5"/>
+      <stop offset="100%" stop-color="#b9aee8"/>
+    </linearGradient>
+
+    <radialGradient id="cloudLobeShade" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#e5dff9" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#b4a7e3" stop-opacity="0.9"/>
+    </radialGradient>
+
+    <linearGradient id="letterAGrad" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#f5f3fc"/>
+      <stop offset="100%" stop-color="#dcd5f7"/>
+    </linearGradient>
+
+    <linearGradient id="swooshIconGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b7be8"/>
+      <stop offset="45%" stop-color="#c4b9f7"/>
+      <stop offset="80%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dcd4ff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="swooshSecondaryGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a294ee" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#e9e4ff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#9e90ea" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="#000000"/>
+
+  <!-- Centered Mark (original center ~ 371, 364) -->
+  <g transform="translate(256, 256) scale(0.95) translate(-371, -364)">
+    <!-- Cloud -->
+    <g filter="url(#softGlow)">
+      <path d="M 225 492
+               C 182 492, 158 462, 158 424
+               C 158 392, 178 366, 206 359
+               C 208 310, 248 274, 294 276
+               C 305 232, 344 205, 388 212
+               C 424 218, 452 246, 458 282
+               C 496 284, 526 312, 528 348
+               C 562 356, 584 386, 584 422
+               C 584 464, 554 492, 512 492
+               Z"
+            fill="url(#cloudGrad)"/>
+      <circle cx="216" cy="424" r="56" fill="url(#cloudLobeShade)" opacity="0.45"/>
+      <circle cx="272" cy="342" r="60" fill="url(#cloudLobeShade)" opacity="0.35"/>
+      <circle cx="372" cy="276" r="66" fill="url(#cloudLobeShade)" opacity="0.3"/>
+      <circle cx="468" cy="338" r="56" fill="url(#cloudLobeShade)" opacity="0.3"/>
+      <circle cx="518" cy="418" r="62" fill="url(#cloudLobeShade)" opacity="0.35"/>
+    </g>
+
+    <!-- Letter A -->
+    <g filter="url(#dropShadowA)">
+      <path fill-rule="evenodd"
+            d="M 354 224
+               Q 366 212, 378 224
+               L 538 514
+               Q 541 520, 534 520
+               L 484 520
+               Q 478 520, 475 514
+               L 366 306
+               L 257 514
+               Q 254 520, 248 520
+               L 198 520
+               Q 191 520, 194 514
+               Z
+               M 366 312
+               L 314 428
+               L 418 428
+               Z"
+            fill="url(#letterAGrad)"/>
+      <polygon points="366,312 314,428 418,428" fill="#121024" opacity="0.88"/>
+    </g>
+
+    <!-- Secondary inner loop -->
+    <path d="M 275 470
+             C 332 414, 386 332, 434 310
+             C 464 297, 488 312, 496 344
+             C 484 324, 464 313, 438 323
+             C 394 340, 342 414, 286 474
+             Z"
+          fill="url(#swooshSecondaryGrad)"/>
+
+    <!-- Contained swoosh ribbon -->
+    <g filter="url(#softGlow)">
+      <path d="M 244 494
+               C 320 434, 415 352, 535 304
+               C 554 296, 568 291, 580 288
+               C 566 296, 554 304, 542 317
+               C 426 365, 336 440, 256 498
+               C 249 503, 240 498, 244 494
+               Z"
+            fill="url(#swooshIconGrad)"/>
+    </g>
+  </g>
+</svg>

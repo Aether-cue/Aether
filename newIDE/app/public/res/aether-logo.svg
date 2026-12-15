@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 756" width="1344" height="756">
+  <defs>
+    <!-- Soft outer glow for logo elements -->
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="blur"/>
+      <feFlood flood-color="#b8a9ff" flood-opacity="0.35" result="color"/>
+      <feComposite in="color" in2="blur" operator="in" result="glow"/>
+      <feMerge>
+        <feMergeNode in="glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="starGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10" result="blur"/>
+      <feFlood flood-color="#d4ccff" flood-opacity="0.55" result="color"/>
+      <feComposite in="color" in2="blur" operator="in" result="glow"/>
+      <feMerge>
+        <feMergeNode in="glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="dropShadowA" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#3c2e7a" flood-opacity="0.45"/>
+    </filter>
+
+    <!-- Cloud gradients -->
+    <linearGradient id="cloudGrad" x1="20%" y1="10%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#f2effc"/>
+      <stop offset="70%" stop-color="#d8d0f5"/>
+      <stop offset="100%" stop-color="#b9aee8"/>
+    </linearGradient>
+
+    <radialGradient id="cloudLobeShade" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#e5dff9" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#b4a7e3" stop-opacity="0.9"/>
+    </radialGradient>
+
+    <!-- Letter A gradient -->
+    <linearGradient id="letterAGrad" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#f5f3fc"/>
+      <stop offset="100%" stop-color="#dcd5f7"/>
+    </linearGradient>
+
+    <!-- Swoosh gradients -->
+    <linearGradient id="swooshGrad" x1="0%" y1="60%" x2="100%" y2="20%">
+      <stop offset="0%" stop-color="#8b7be8"/>
+      <stop offset="28%" stop-color="#b8acf5"/>
+      <stop offset="52%" stop-color="#ffffff"/>
+      <stop offset="78%" stop-color="#dcd4ff"/>
+      <stop offset="100%" stop-color="#8b7be8"/>
+    </linearGradient>
+
+    <linearGradient id="swooshSecondaryGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a294ee" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#e9e4ff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#9e90ea" stop-opacity="0.35"/>
+    </linearGradient>
+
+    <!-- Star gradient -->
+    <radialGradient id="starGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#ece8ff"/>
+      <stop offset="100%" stop-color="#b5a7f2"/>
+    </radialGradient>
+
+    <!-- Wordmark gradient -->
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e8e4f8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1344" height="756" fill="#000000"/>
+
+  <!-- Cloud Silhouette with Glow -->
+  <g filter="url(#softGlow)">
+    <path d="M 225 492
+             C 182 492, 158 462, 158 424
+             C 158 392, 178 366, 206 359
+             C 208 310, 248 274, 294 276
+             C 305 232, 344 205, 388 212
+             C 424 218, 452 246, 458 282
+             C 496 284, 526 312, 528 348
+             C 562 356, 584 386, 584 422
+             C 584 464, 554 492, 512 492
+             Z"
+          fill="url(#cloudGrad)"/>
+
+    <!-- Subtle internal cloud lobe shading for 3D depth -->
+    <circle cx="216" cy="424" r="56" fill="url(#cloudLobeShade)" opacity="0.45"/>
+    <circle cx="272" cy="342" r="60" fill="url(#cloudLobeShade)" opacity="0.35"/>
+    <circle cx="372" cy="276" r="66" fill="url(#cloudLobeShade)" opacity="0.3"/>
+    <circle cx="468" cy="338" r="56" fill="url(#cloudLobeShade)" opacity="0.3"/>
+    <circle cx="518" cy="418" r="62" fill="url(#cloudLobeShade)" opacity="0.35"/>
+  </g>
+
+  <!-- Stylized Letter "A" -->
+  <g filter="url(#dropShadowA)">
+    <path fill-rule="evenodd"
+          d="M 354 224
+             Q 366 212, 378 224
+             L 538 514
+             Q 541 520, 534 520
+             L 484 520
+             Q 478 520, 475 514
+             L 366 306
+             L 257 514
+             Q 254 520, 248 520
+             L 198 520
+             Q 191 520, 194 514
+             Z
+             M 366 312
+             L 314 428
+             L 418 428
+             Z"
+          fill="url(#letterAGrad)"/>
+    <!-- Inner triangle dark cutout backing -->
+    <polygon points="366,312 314,428 418,428" fill="#121024" opacity="0.88"/>
+  </g>
+
+  <!-- Secondary translucent swoosh loop arching over the right side of the A -->
+  <path d="M 275 470
+           C 332 414, 386 332, 434 310
+           C 464 297, 488 312, 496 344
+           C 484 324, 464 313, 438 323
+           C 394 340, 342 414, 286 474
+           Z"
+        fill="url(#swooshSecondaryGrad)"/>
+
+  <!-- Main Sweeping Swoosh Ribbon -->
+  <g filter="url(#softGlow)">
+    <path d="M 244 494
+             C 320 434, 415 352, 535 304
+             C 665 252, 815 242, 965 266
+             C 1018 275, 1064 287, 1096 299
+             C 1060 291, 1014 281, 962 275
+             C 815 256, 668 265, 542 317
+             C 426 365, 336 440, 256 498
+             C 249 503, 240 498, 244 494
+             Z"
+          fill="url(#swooshGrad)"/>
+  </g>
+
+  <!-- 4-Pointed Star / Sparkle (softer, fuller concave curves) -->
+  <g filter="url(#starGlow)">
+    <path d="M 1144 268
+             Q 1154 306, 1192 316
+             Q 1154 326, 1144 364
+             Q 1134 326, 1096 316
+             Q 1134 306, 1144 268
+             Z"
+          fill="url(#starGrad)"/>
+  </g>
+
+  <!-- Wordmark "ether" -->
+  <path d="M679.618 448.376Q665.56 448.376 654.769 441.842Q643.978 435.308 637.8399999999999 423.527Q631.702 411.746 631.702 396.104Q631.702 380.264 637.741 368.582Q643.78 356.9 654.769 350.366Q665.758 343.832 680.014 343.832Q694.6659999999999 343.832 704.8629999999999 350.366Q715.06 356.9 720.505 367.493Q725.95 378.086 725.95 390.758Q725.95 392.738 725.95 394.916Q725.95 397.094 725.752 399.866H644.176V386.996H709.7139999999999Q709.12 373.334 700.7049999999999 365.61199999999997Q692.29 357.89 679.618 357.89Q671.104 357.89 663.877 361.751Q656.65 365.61199999999997 652.294 373.037Q647.938 380.462 647.938 391.55V397.094Q647.938 409.37 652.393 417.68600000000004Q656.848 426.002 664.075 430.15999999999997Q671.302 434.318 679.618 434.318Q690.112 434.318 696.943 429.66499999999996Q703.774 425.012 706.744 417.092H723.178Q720.802 426.002 714.8620000000001 433.13Q708.922 440.258 700.111 444.317Q691.3 448.376 679.618 448.376Z M785.5279999999999 446.0Q776.6179999999999 446.0 770.084 443.228Q763.55 440.456 760.0849999999999 433.823Q756.6199999999999 427.19 756.6199999999999 415.904V360.26599999999996H739.1959999999999V346.20799999999997H756.6199999999999L758.7979999999999 322.052H773.252V346.20799999999997H802.16V360.26599999999996H773.252V415.904Q773.252 425.21 777.0139999999999 428.477Q780.776 431.744 790.28 431.744H800.972V446.0Z M821.9399999999999 446.0V303.44H838.5719999999999V363.038Q843.5219999999999 354.128 852.531 348.98Q861.54 343.832 872.232 343.832Q883.7159999999999 343.832 892.2299999999999 348.485Q900.7439999999999 353.138 905.298 362.642Q909.852 372.146 909.852 386.6V446.0H893.4179999999999V388.382Q893.4179999999999 373.334 887.0819999999999 365.711Q880.7459999999999 358.08799999999997 868.6679999999999 358.08799999999997Q860.1539999999999 358.08799999999997 853.3229999999999 362.246Q846.492 366.404 842.5319999999999 374.126Q838.5719999999999 381.848 838.5719999999999 393.134V446.0Z M977.548 448.376Q963.49 448.376 952.699 441.842Q941.9079999999999 435.308 935.77 423.527Q929.632 411.746 929.632 396.104Q929.632 380.264 935.6709999999999 368.582Q941.7099999999999 356.9 952.699 350.366Q963.688 343.832 977.944 343.832Q992.596 343.832 1002.793 350.366Q1012.99 356.9 1018.435 367.493Q1023.88 378.086 1023.88 390.758Q1023.88 392.738 1023.88 394.916Q1023.88 397.094 1023.682 399.866H942.106V386.996H1007.644Q1007.05 373.334 998.635 365.61199999999997Q990.2199999999999 357.89 977.548 357.89Q969.034 357.89 961.807 361.751Q954.5799999999999 365.61199999999997 950.2239999999999 373.037Q945.8679999999999 380.462 945.8679999999999 391.55V397.094Q945.8679999999999 409.37 950.3229999999999 417.68600000000004Q954.7779999999999 426.002 962.0049999999999 430.15999999999997Q969.232 434.318 977.548 434.318Q988.0419999999999 434.318 994.8729999999999 429.66499999999996Q1001.704 425.012 1004.674 417.092H1021.108Q1018.732 426.002 1012.7919999999999 433.13Q1006.852 440.258 998.0409999999999 444.317Q989.2299999999999 448.376 977.548 448.376Z M1044.254 446.0V346.20799999999997H1059.302L1060.49 365.216Q1063.856 358.484 1069.103 353.73199999999997Q1074.35 348.98 1081.775 346.406Q1089.2 343.832 1098.704 343.832V361.256H1092.566Q1086.23 361.256 1080.488 362.93899999999996Q1074.746 364.622 1070.2910000000002 368.384Q1065.836 372.146 1063.3609999999999 378.581Q1060.886 385.016 1060.886 394.52V446.0Z"
+        fill="url(#textGrad)"
+        filter="url(#softGlow)"/>
+</svg>

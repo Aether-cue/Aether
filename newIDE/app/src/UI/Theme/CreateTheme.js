@@ -1,5 +1,8 @@
 // @flow
 import { darken, lighten } from '@material-ui/core/styles';
+import optionalRequire from '../../Utils/OptionalRequire';
+
+const electron = optionalRequire('electron');
 
 const closeableTabSizeOverrides = {
   width: 200,
@@ -693,7 +696,7 @@ export function createGdevelopTheme({
       },
       uiRootClassName: rootClassNameIdentifier,
       logo: {
-        src: 'res/GD-logo-big.png',
+        src: electron ? 'res/GD-logo-big.png' : 'res/aether-logo.svg',
       },
       gdevelopIconsCSSFilter,
       chart: {

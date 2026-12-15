@@ -43,6 +43,12 @@ const styles = {
     aspectRatio: '16 / 5',
     objectFit: 'cover',
   },
+  aetherLogo: {
+    width: '100%',
+    aspectRatio: '16 / 9',
+    objectFit: 'contain',
+    backgroundColor: '#000',
+  },
 };
 
 // There must be missing tons of people.
@@ -316,7 +322,11 @@ const AboutDialog = ({ onClose, updateStatus }: Props) => {
       maxWidth="sm"
       fixedContent={
         <ColumnStackLayout noMargin>
-          <img src="res/GD-logo.png" alt="GDevelop logo" style={styles.logo} />
+          <img
+            src={electron ? 'res/GD-logo.png' : 'res/aether-logo.svg'}
+            alt={electron ? 'GDevelop logo' : 'Aether logo'}
+            style={electron ? styles.logo : styles.aetherLogo}
+          />
           <Tabs
             value={currentTab}
             onChange={setCurrentTab}

@@ -33,6 +33,9 @@ import LockOpen from '../UI/CustomSvgIcons/LockOpen';
 import EmptyBadge from '../UI/CustomSvgIcons/EmptyBadge';
 import Skeleton from '@material-ui/lab/Skeleton';
 import AuthenticatedUserContext from '../Profile/AuthenticatedUserContext';
+import optionalRequire from '../Utils/OptionalRequire';
+
+const electron = optionalRequire('electron');
 
 export const freeChipStyle = {
   height: 20,
@@ -358,10 +361,14 @@ const CoursePreviewBanner = ({
                   )}
                   <LineStackLayout noMargin alignItems="center">
                     <Avatar
-                      src="./res/gdevelop-logo-b-w.png"
+                      src={
+                        electron
+                          ? './res/gdevelop-logo-b-w.png'
+                          : './res/aether-icon.svg'
+                      }
                       style={styles.gdevelopAvatar}
                     />
-                    <Text noMargin>GDevelop</Text>
+                    <Text noMargin>{electron ? 'GDevelop' : 'Aether'}</Text>
                   </LineStackLayout>
                   {course ? (
                     <img

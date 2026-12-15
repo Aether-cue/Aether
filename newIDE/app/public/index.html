@@ -3,9 +3,22 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/favicon-16x16.png">
+    <link id="app-apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon.png">
+    <link id="app-favicon-32" rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/favicon-32x32.png">
+    <link id="app-favicon-16" rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/favicon-16x16.png">
+    <link id="app-favicon-ico" rel="icon" type="image/x-icon" href="%PUBLIC_URL%/favicon.ico">
+    <script>
+      (function() {
+        var isElectron = typeof window !== 'undefined' && typeof window.require === 'function';
+        document.documentElement.classList.add(isElectron ? 'electron-app' : 'web-app');
+        if (!isElectron) {
+          document.getElementById('app-apple-touch-icon').href = '%PUBLIC_URL%/aether-apple-touch-icon.png';
+          document.getElementById('app-favicon-32').href = '%PUBLIC_URL%/aether-favicon-32x32.png';
+          document.getElementById('app-favicon-16').href = '%PUBLIC_URL%/aether-favicon-16x16.png';
+          document.getElementById('app-favicon-ico').href = '%PUBLIC_URL%/aether-favicon.ico';
+        }
+      })();
+    </script>
     <title>GDevelop 5</title>
 
     <meta name="title" content="GDevelop game making app" />
@@ -16,7 +29,7 @@
       content="Build your own game super fast and without programming. Publish on mobile, desktop and on the web." />
     <meta property="og:url" content="https://gdevelop.io" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="%PUBLIC_URL%/GDevelop-editor-thumbnail.png" />
+    <meta property="og:image" content="%PUBLIC_URL%/aether-editor-thumbnail.png" />
     <meta property="og:image:width" content="1920" />
     <meta property="og:image:height" content="1080" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -36,6 +49,11 @@
         background-repeat: no-repeat;
         background-position: center center;
         overscroll-behavior: none;
+      }
+
+      html.web-app body {
+        background-image: url("%PUBLIC_URL%/res/aether-logo.svg");
+        background-size: min(90vw, 900px) auto;
       }
 
       @keyframes text-focus-in {
