@@ -224,15 +224,11 @@ const getRegistryDatabaseUrl = async (
   kind: 'extension' | 'behavior' | 'object'
 ): Promise<string> => {
   if (Window.isInWebApp()) {
-    // The Asset API only allows gdevelop.io as a browser origin. Load the same
-    // public registries from their CORS-enabled CDN for the web editor instead.
+    // Use the copies packaged with the web app to avoid a cross-origin request.
     const databases = {
-      extension:
-        'https://resources.gdevelop-app.com/extensions-database/extensions-database-v2.json',
-      behavior:
-        'https://resources.gdevelop-app.com/behaviors-database/behaviors-database-v2.json',
-      object:
-        'https://resources.gdevelop-app.com/objects-database/objects-database-v2.json',
+      extension: './extensions-mirror/extensions-database-v2.json',
+      behavior: './extensions-mirror/behaviors-database-v2.json',
+      object: './extensions-mirror/objects-database-v2.json',
     };
     return databases[kind];
   }

@@ -13,13 +13,16 @@ const registry = {
   extensionShortHeaders: [],
   views: { default: { firstExtensionIds: [] } },
 };
-const registryCdnUrl =
-  'https://resources.gdevelop-app.com/extensions-database/extensions-database-v2.json';
+const webRegistryUrls = {
+  extension: './extensions-mirror/extensions-database-v2.json',
+  behavior: './extensions-mirror/behaviors-database-v2.json',
+  object: './extensions-mirror/objects-database-v2.json',
+};
 
 describe('Extension service', () => {
   afterEach(() => jest.restoreAllMocks());
 
-  it('loads the registry from the CORS-enabled CDN in the web app', async () => {
+  it('loads the registry bundled with the web app', async () => {
     jest.spyOn(Window, 'isInWebApp').mockReturnValue(true);
     const assetApiGet = jest.spyOn(client, 'get');
     const cdnGet = jest
@@ -29,7 +32,7 @@ describe('Extension service', () => {
     const result = await getExtensionsRegistry();
 
     expect(assetApiGet).not.toHaveBeenCalled();
-    expect(cdnGet).toHaveBeenCalledWith(registryCdnUrl);
+    expect(cdnGet).toHaveBeenCalledWith(webRegistryUrls.extension);
     expect(result.headers).toEqual([]);
     expect(result.views.default.firstIds).toEqual([]);
   });
@@ -55,7 +58,7 @@ describe('Extension service', () => {
     ['behavior', getBehaviorsRegistry],
     ['object', getObjectsRegistry],
   ]) {
-    it(`loads the ${kind} registry from the CDN in the web app`, async () => {
+    it(`loads the ${kind} registry bundled with the web app`, async () => {
       jest.spyOn(Window, 'isInWebApp').mockReturnValue(true);
       const assetApiGet = jest.spyOn(client, 'get');
       const cdnGet = jest.spyOn(cdnClient, 'get').mockResolvedValue({
@@ -65,9 +68,7 @@ describe('Extension service', () => {
       const result = await getRegistry();
 
       expect(assetApiGet).not.toHaveBeenCalled();
-      expect(cdnGet).toHaveBeenCalledWith(
-        `https://resources.gdevelop-app.com/${kind}s-database/${kind}s-database-v2.json`
-      );
+      expect(cdnGet).toHaveBeenCalledWith(webRegistryUrls[kind]);
       expect(result.headers).toEqual([]);
     });
 

@@ -34,6 +34,21 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Check out official GDevelop extensions
+        uses: actions/checkout@v4
+        with:
+          repository: GDevelopApp/GDevelop-extensions
+          ref: main
+          path: GDevelop-extensions-upstream
+
+      - name: Generate official extension registry
+        run: npm ci --ignore-scripts --no-audit --no-fund && npm run build
+        working-directory: GDevelop-extensions-upstream
+
+      - name: Prepare same-origin web extension catalog
+        run: node scripts/prepare-web-extensions.js ../../GDevelop-extensions-upstream/dist ../../GDevelop-extensions-upstream
+        working-directory: newIDE/app
+
       - name: Install app dependencies
         run: npm install --no-audit --no-fund
         working-directory: newIDE/app
@@ -85,6 +100,7 @@ jobs:
           import re
           import sys
           import time
+          import json
           import urllib.request
           from urllib.parse import urljoin, urlsplit, urlunsplit
 
@@ -122,6 +138,30 @@ jobs:
               if not runtime.strip():
                   raise RuntimeError("The deployed GDJS runtime entry point is empty")
 
+              registry_files = {
+                  "extension": "extensions-database-v2.json",
+                  "behavior": "behaviors-database-v2.json",
+                  "object": "objects-database-v2.json",
+              }
+              registries = {}
+              for kind, filename in registry_files.items():
+                  registry_url = urljoin(page_url, f"extensions-mirror/{filename}")
+                  registry = json.loads(get_text(registry_url))
+                  if not registry.get("headers"):
+                      raise RuntimeError(f"The deployed {kind} catalog is empty")
+                  registries[kind] = registry
+
+              sample_extension = registries["extension"]["headers"][0]
+              for field in ("headerUrl", "url"):
+                  resource_url = urljoin(page_url, sample_extension[field])
+                  if urlsplit(resource_url).netloc != parsed.netloc:
+                      raise RuntimeError(f"Extension {field} is not hosted with the web app")
+                  json.loads(get_text(resource_url))
+
+              license_text = get_text(urljoin(page_url, "extensions-mirror/LICENSE"))
+              if "MIT License" not in license_text:
+                  raise RuntimeError("The extension catalog license is missing")
+
               script_refs = re.findall(r'<script[^>]+src=["\']([^"\']+)', html, re.I)
               style_refs = re.findall(r'<link[^>]+href=["\']([^"\']+\.css(?:\?[^"\']*)?)', html, re.I)
               if not script_refs or not style_refs:
@@ -136,12 +176,12 @@ jobs:
                   with urllib.request.urlopen(request, timeout=45) as response:
                       if response.status != 200 or not response.read(1):
                           raise RuntimeError(f"Missing or empty app asset: {asset_url}")
-              return html_url, len(script_refs), len(style_refs)
+              return html_url, len(script_refs), len(style_refs), len(registries["extension"]["headers"])
 
           for attempt in range(1, attempts + 1):
               try:
-                  html_url, script_count, style_count = check_live_site()
-                  print(f"Verified live GDevelop app at {html_url}; JavaScript bundles: {script_count}; stylesheets: {style_count}.")
+                  html_url, script_count, style_count, extension_count = check_live_site()
+                  print(f"Verified live GDevelop app at {html_url}; JavaScript bundles: {script_count}; stylesheets: {style_count}; locally hosted extensions: {extension_count}.")
                   sys.exit(0)
               except Exception as error:
                   if attempt == attempts:
