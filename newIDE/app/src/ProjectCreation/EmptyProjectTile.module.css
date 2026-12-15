@@ -23,4 +23,14 @@
     background-color: var(--theme-hover-background-color);
     transition: background-color 0.2s;
 }
-
+:global(.MaterialYouTheme) .emptyProject {
+  border-color: var(--theme-dialog-separator-color);
+  border-radius: 16px;
+  transition: background-color 160ms ease, border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+:global(.MaterialYouTheme) .emptyProject:hover,
+:global(.MaterialYouTheme) .emptyProject:focus-visible {
+  border-color: var(--theme-primary-color);
+  box-shadow: var(--material-you-card-shadow);
+}

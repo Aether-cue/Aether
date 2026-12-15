@@ -135,6 +135,20 @@
     0px 6px 30px 5px rgba(0, 0, 0, 0.12)
   );
 }
+:global(.MaterialYouTheme) .pane {
+  background-color: var(--theme-surface-window-background-color);
+}
+:global(.MaterialYouTheme) .pane.drawer {
+  border-radius: 0 18px 18px 0;
+  box-shadow: var(--material-you-pane-shadow);
+}
+:global(.MaterialYouTheme) .rightPane.drawer {
+  border-radius: 18px 0 0 18px;
+}
+:global(.MaterialYouTheme) .resizer {
+  background-color: var(--theme-dialog-separator-color);
+  border-radius: 999px;
+}
 
 .rightPane.drawer {
   position: absolute;

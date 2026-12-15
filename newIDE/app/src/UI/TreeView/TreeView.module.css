@@ -102,6 +102,17 @@
 .rowContainer:hover:not(.selected) {
   background-color: var(--theme-list-item-hover-background-color);
 }
+:global(.MaterialYouTheme) .rowContainer {
+  border-radius: 10px;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+:global(.MaterialYouTheme) .rowContainer.selected {
+  box-shadow: inset 3px 0 0 var(--theme-primary-color);
+}
+:global(.MaterialYouTheme) .rowContainer.withCanDropInsideIndicator,
+:global(.MaterialYouTheme) .rowContainer.withCannotDropInsideIndicator {
+  border-radius: 10px;
+}
 /* On touch screens, the row held by the finger, ready to be dragged. */
 .rowContainer.readyToDrag {
   position: relative;
@@ -154,6 +165,10 @@
 .itemName.rootFolder {
   font-weight: bold;
   font-size: 16px;
+}
+:global(.MaterialYouTheme) .itemName.rootFolder {
+  color: var(--theme-text-default-color);
+  letter-spacing: 0.01em;
 }
 
 .folderIcon {

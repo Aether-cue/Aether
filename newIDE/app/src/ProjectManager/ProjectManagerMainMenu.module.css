@@ -5,6 +5,18 @@
 .menuItem:hover:not(.disabled) {
   background-color: var(--theme-list-item-hover-background-color);
 }
+:global(.MaterialYouTheme) .menuItem {
+  border-radius: 12px;
+  padding: 6px 10px;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+:global(.MaterialYouTheme) .menuItem:focus-visible {
+  outline: 2px solid var(--theme-primary-color);
+  outline-offset: 1px;
+}
+:global(.MaterialYouTheme) .menuItem.disabled {
+  cursor: default;
+}
 
 .horizontalSeparator {
   border-bottom: 1px solid var(--theme-list-item-separator-color);

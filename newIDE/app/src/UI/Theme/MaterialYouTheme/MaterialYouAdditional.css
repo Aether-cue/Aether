@@ -1,0 +1,55 @@
+/* Additional Material 3 / Expressive polish for web editor UI surfaces.
+ * Every rule is scoped to the web-only Material You root. Canvas, game iframes,
+ * and the default/desktop themes are intentionally unaffected. */
+.MaterialYouTheme .main-frame .MuiToolbar-root {
+  background-color: var(--theme-surface-toolbar-background-color);
+  border-bottom: 1px solid var(--theme-toolbar-separator-color);
+}
+
+.MaterialYouTheme .main-frame .MuiDrawer-paper,
+.MaterialYouTheme .main-frame .safe-area-aware-right-container {
+  background-color: var(--theme-surface-window-background-color);
+  color: var(--theme-text-default-color);
+  background-image: none;
+}
+
+.MaterialYouTheme .main-frame .MuiAppBar-colorPrimary {
+  background-color: var(--theme-primary-color);
+  color: var(--theme-primary-text-contrast-color);
+}
+.MaterialYouTheme .main-frame .MuiAppBar-colorPrimary .MuiToolbar-root {
+  background-color: inherit;
+}
+
+/* Reusable notification/list surfaces rendered by the main frame. */
+.MaterialYouTheme .main-frame .MuiListItem-root {
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.MaterialYouTheme .main-frame .MuiListItem-root.Mui-selected,
+.MaterialYouTheme .main-frame .MuiListItem-root.Mui-selected:hover {
+  background-color: var(--theme-selection-background-color);
+  color: var(--theme-selection-color);
+}
+.MaterialYouTheme .main-frame .MuiListItem-root:hover:not(.Mui-disabled) {
+  background-color: var(--theme-list-item-hover-background-color);
+}
+.MaterialYouTheme .main-frame .MuiListItemIcon-root {
+  color: var(--theme-text-secondary-color);
+  min-width: 40px;
+}
+
+/* Compact mobile drawer top bars retain the app-bar variant while gaining M3 shape. */
+.MaterialYouTheme .main-frame .MuiAppBar-root + .MuiToolbar-root,
+.MaterialYouTheme .main-frame .safe-area-aware-top-margin .MuiToolbar-root {
+  border-radius: 0 0 16px 16px;
+}
+
+/* Portaled menus and notification popovers can sit outside .main-frame. */
+.MaterialYouTheme .MuiPopover-paper .MuiListItem-root,
+.MaterialYouTheme .MuiMenu-paper .MuiListItem-root {
+  color: var(--theme-text-default-color);
+}
+.MaterialYouTheme .MuiPopover-paper .MuiListItemIcon-root,
+.MaterialYouTheme .MuiMenu-paper .MuiListItemIcon-root {
+  color: var(--theme-text-secondary-color);
+}

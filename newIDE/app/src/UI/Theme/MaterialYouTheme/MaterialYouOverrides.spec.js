@@ -6,6 +6,7 @@ import selectorParser from 'postcss-selector-parser';
 import theme from './theme.json';
 
 const overridesPath = path.join(__dirname, 'MaterialYouOverrides.css');
+const additionalPath = path.join(__dirname, 'MaterialYouAdditional.css');
 
 const readOverrides = () =>
   postcss.parse(fs.readFileSync(overridesPath, 'utf8'), {
@@ -71,8 +72,14 @@ const contrast = (foreground, background) => {
 
 describe('Material You web overrides', () => {
   it('scopes every visual selector to the Material You root, including nested at-rules', () => {
-    const root = readOverrides();
-    const selectors = allSelectors(root);
+    const roots = [
+      readOverrides(),
+      postcss.parse(fs.readFileSync(additionalPath, 'utf8')),
+    ];
+    const selectors = roots.reduce(
+      (all, root) => all.concat(allSelectors(root)),
+      []
+    );
 
     expect(selectors.length).toBeGreaterThan(0);
     expect(
@@ -134,14 +141,19 @@ describe('Material You web overrides', () => {
     });
   });
 
-  it('references the generated table tokens, rather than undefined aliases', () => {
-    const css = fs.readFileSync(overridesPath, 'utf8');
+  it('references defined theme tokens across both override sheets', () => {
+    const css = [overridesPath, additionalPath]
+      .map(file => fs.readFileSync(file, 'utf8'))
+      .join('\n');
     const variables = fs.readFileSync(
       path.join(__dirname, 'MaterialYouThemeVariables.css'),
       'utf8'
     );
-    const tableReferences = css.match(/--(?:theme-)?table-[\w-]+/g) || [];
-    expect(tableReferences.length).toBeGreaterThan(0);
-    tableReferences.forEach(token => expect(variables).toContain(`${token}:`));
+    const references = [...css.matchAll(/var\(\s*(--[\w-]+)/g)].map(
+      match => match[1]
+    );
+    const definitions = variables + css;
+    expect(references.length).toBeGreaterThan(0);
+    references.forEach(token => expect(definitions).toContain(`${token}:`));
   });
 });

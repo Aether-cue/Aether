@@ -116,6 +116,23 @@
 .item:hover {
   background-color: var(--theme-hover-background-color);
 }
+:global(.MaterialYouTheme) .panel {
+  background-color: var(--theme-surface-window-background-color);
+}
+:global(.MaterialYouTheme) .item {
+  border-radius: 12px;
+}
+:global(.MaterialYouTheme) .itemSelected,
+:global(.MaterialYouTheme) .itemSelected:hover {
+  box-shadow: inset 3px 0 0 var(--theme-primary-color);
+}
+:global(.MaterialYouTheme) .itemButton:focus-visible,
+:global(.MaterialYouTheme) .itemMenuButton:focus-visible {
+  box-shadow: var(--material-you-focus-ring);
+}
+:global(.MaterialYouTheme) .itemMenuButton:hover {
+  border-radius: 999px;
+}
 
 .itemSelected,
 .itemSelected:hover {
