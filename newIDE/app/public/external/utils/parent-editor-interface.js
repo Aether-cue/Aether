@@ -22,15 +22,23 @@ export const closeWindow = () => {
   }
 };
 
+const getParentEditorWindow = () => {
+  if (window.parent && window.parent !== window) return window.parent;
+  return window.opener;
+};
+
 export const sendMessageToParentEditor = (id, payload) => {
   if (ipcRenderer) {
     if (payload) ipcRenderer.send(id, payload);
     else ipcRenderer.send(id);
-  } else if (window && window.opener) {
-    window.opener.postMessage({
-      id,
-      payload,
-    }, '*');
+  } else if (window && getParentEditorWindow()) {
+    getParentEditorWindow().postMessage(
+      {
+        id,
+        payload,
+      },
+      window.location.origin
+    );
   } else {
     console.error(`Unable to send message ${id} to the main editor.`);
   }
@@ -42,8 +50,13 @@ export const onMessageFromParentEditor = (id, callback) => {
       callback(payload);
     });
   } else {
+    const parentEditorWindow = getParentEditorWindow();
     window.addEventListener('message', event => {
-      if (event.data.id === id) {
+      if (
+        event.source === parentEditorWindow &&
+        event.data &&
+        event.data.id === id
+      ) {
         callback(event.data.payload);
       }
     });

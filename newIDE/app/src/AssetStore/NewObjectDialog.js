@@ -498,18 +498,21 @@ function NewObjectDialog({
   onExtensionInstalled,
 }: Props) {
   const { isMobile } = useResponsiveWindowSize();
+  const isWebApp = Window.isInWebApp();
   const {
     setNewObjectDialogDefaultTab,
     getNewObjectDialogDefaultTab,
   } = React.useContext(PreferencesContext);
-  const [currentTab, setCurrentTab] = React.useState(
-    getNewObjectDialogDefaultTab()
-  );
+  const [currentTab, setCurrentTab] = React.useState<
+    'asset-store' | 'new-object'
+  >(isWebApp ? 'new-object' : getNewObjectDialogDefaultTab());
 
-  React.useEffect(() => setNewObjectDialogDefaultTab(currentTab), [
-    setNewObjectDialogDefaultTab,
-    currentTab,
-  ]);
+  React.useEffect(
+    () => {
+      if (!isWebApp) setNewObjectDialogDefaultTab(currentTab);
+    },
+    [isWebApp, setNewObjectDialogDefaultTab, currentTab]
+  );
 
   const {
     assetShortHeadersSearchResults,
@@ -873,19 +876,29 @@ function NewObjectDialog({
             fixedContent={
               <Tabs
                 value={currentTab}
-                onChange={setCurrentTab}
-                options={[
-                  {
-                    label: <Trans>Asset Store</Trans>,
-                    value: 'asset-store',
-                    id: 'asset-store-tab',
-                  },
-                  {
-                    label: <Trans>New object from scratch</Trans>,
-                    value: 'new-object',
-                    id: 'new-object-from-scratch-tab',
-                  },
-                ]}
+                onChange={isWebApp ? () => {} : setCurrentTab}
+                options={
+                  isWebApp
+                    ? [
+                        {
+                          label: <Trans>New object from scratch</Trans>,
+                          value: 'new-object',
+                          id: 'new-object-from-scratch-tab',
+                        },
+                      ]
+                    : [
+                        {
+                          label: <Trans>Asset Store</Trans>,
+                          value: 'asset-store',
+                          id: 'asset-store-tab',
+                        },
+                        {
+                          label: <Trans>New object from scratch</Trans>,
+                          value: 'new-object',
+                          id: 'new-object-from-scratch-tab',
+                        },
+                      ]
+                }
                 // Enforce scroll on mobile, because the tabs have long names.
                 variant={isMobile ? 'scrollable' : undefined}
               />

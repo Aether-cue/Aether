@@ -12,7 +12,7 @@ import {
 } from './ResourceExternalEditor';
 import { sendExternalEditorOpened } from '../Utils/Analytics/EventSender';
 import { t } from '@lingui/macro';
-import { isBlobURL, isURL } from './ResourceUtils';
+import { isBlobURL, isURL, updateResourceJsonMetadata } from './ResourceUtils';
 import { type ResourceKind } from './ResourceSource';
 import {
   convertBlobToDataURL,
@@ -31,27 +31,39 @@ const externalEditorIndexHtml: { ['piskel' | 'yarn' | 'jfxr']: string } = {
   jfxr: 'external/jfxr/jfxr-index.html',
 };
 
+type BrowserExternalEditorHost = {|
+  targetWindow: any,
+  addLoadListener: (listener: any) => void,
+  addUnloadListener: (listener: any) => void,
+  postMessage: (message: any, targetOrigin: string) => void,
+  navigate: (url: string) => void,
+  close: () => void,
+  hideLoading?: () => void,
+  onLoadTimeout?: () => void,
+|};
+
 const openAndWaitForExternalEditorWindow = async ({
-  externalEditorWindow,
+  externalEditorHost,
   externalEditorName,
   externalEditorInput,
   signal,
 }: {|
-  externalEditorWindow: any,
+  externalEditorHost: BrowserExternalEditorHost,
   externalEditorName: 'piskel' | 'yarn' | 'jfxr',
   externalEditorInput: ExternalEditorInput,
   signal: AbortSignal,
 |}): Promise<?ExternalEditorOutput> => {
   if (signal.aborted) {
+    externalEditorHost.close();
     return Promise.reject(new UserCancellationError(''));
   }
   return new Promise((resolve, reject) => {
-    let externalEditorLoaded = false;
+    let externalEditorReady = false;
     let externalEditorClosed = false;
     let externalEditorOutput: ?ExternalEditorOutput = null;
 
     const onMessageEvent = (event: MessageEvent) => {
-      if (event.source !== externalEditorWindow) {
+      if (event.source !== externalEditorHost.targetWindow) {
         return;
       }
 
@@ -68,14 +80,15 @@ const openAndWaitForExternalEditorWindow = async ({
 
         // Some browsers like Safari might not trigger the "load" event, but now we can
         // be sure the editor is loaded: the proof being that we received this message.
-        // Mark the editor as loaded and re-attach a unload listener to be safe.
-        externalEditorLoaded = true;
-        externalEditorWindow.addEventListener('unload', () => {
+        // Mark the editor as ready and re-attach an unload listener to be safe.
+        externalEditorReady = true;
+        if (externalEditorHost.hideLoading) externalEditorHost.hideLoading();
+        externalEditorHost.addUnloadListener(() => {
           onExternalEditorWindowClosed();
         });
 
         // Now that the external editor is loaded and ready, we can ask it to open the resources.
-        externalEditorWindow.postMessage(
+        externalEditorHost.postMessage(
           {
             id: 'open-external-editor-input',
             payload: externalEditorInput,
@@ -91,7 +104,7 @@ const openAndWaitForExternalEditorWindow = async ({
         // $FlowFixMe[incompatible-type] - assuming the typing is good.
         externalEditorOutput = payload;
       } else if (event.data.id === 'close') {
-        externalEditorWindow.close();
+        externalEditorHost.close();
         onExternalEditorWindowClosed();
       }
     };
@@ -111,15 +124,14 @@ const openAndWaitForExternalEditorWindow = async ({
     signal.addEventListener('abort', () => {
       reject(new UserCancellationError(''));
       if (externalEditorClosed) return;
-      externalEditorWindow.close();
+      externalEditorHost.close();
       onExternalEditorWindowClosed();
     });
 
-    externalEditorWindow.addEventListener('load', () => {
+    externalEditorHost.addLoadListener(() => {
       console.info(`External editor "${externalEditorName}" loaded.`);
-      externalEditorLoaded = true;
 
-      externalEditorWindow.addEventListener('unload', () => {
+      externalEditorHost.addUnloadListener(() => {
         onExternalEditorWindowClosed();
       });
     });
@@ -130,19 +142,20 @@ const openAndWaitForExternalEditorWindow = async ({
     // (though not on Safari), then the editor will send a `external-editor-ready` event
     // (on all browsers), after which we will then be ready to have it open the resources.
     // (see `open-external-editor-input`).
-    externalEditorWindow.location = externalEditorIndexHtml[externalEditorName];
+    externalEditorHost.navigate(externalEditorIndexHtml[externalEditorName]);
 
     // If the editor is not ready after 10 seconds and not closed, force it to be closed.
     // Something wrong is going on and we don't want to block the user.
     setTimeout(() => {
-      if (externalEditorLoaded || externalEditorClosed) return;
+      if (externalEditorReady || externalEditorClosed) return;
       console.info(
         `External editor "${externalEditorName} not loaded after 10 seconds - closing its window."`
       );
 
       // The external editor is not loaded after 10 seconds, abort.
-      externalEditorWindow.close();
+      externalEditorHost.close();
       onExternalEditorWindowClosed();
+      if (externalEditorHost.onLoadTimeout) externalEditorHost.onLoadTimeout();
     }, 10000);
   });
 };
@@ -171,14 +184,10 @@ export const downloadAndPrepareExternalEditorBase64Resources = async ({
     const resource = resourcesManager.getResource(resourceName);
     const url = resource.getFile();
     if (isURL(url)) {
-      if (isBlobURL(url)) {
-        console.error('Unsupported blob URL for a resource - ignoring it.');
-      } else {
-        urlsToDownload.push({
-          url,
-          resourceName,
-        });
-      }
+      urlsToDownload.push({
+        url,
+        resourceName,
+      });
     } else {
       console.error('Unsupported local file for a resource - ignoring it.');
     }
@@ -240,14 +249,14 @@ export const downloadAndPrepareExternalEditorBase64Resources = async ({
  */
 const editWithBrowserExternalEditor = async ({
   externalEditorName,
-  externalEditorWindow,
+  externalEditorHost,
   defaultName,
   metadataKey,
   resourceKind,
   options,
 }: {|
   externalEditorName: 'piskel' | 'yarn' | 'jfxr',
-  externalEditorWindow: any,
+  externalEditorHost: BrowserExternalEditorHost,
   defaultName: string,
   metadataKey: string,
   resourceKind: ResourceKind,
@@ -259,6 +268,9 @@ const editWithBrowserExternalEditor = async ({
   const resources = await downloadAndPrepareExternalEditorBase64Resources({
     project,
     resourceNames,
+  }).catch(error => {
+    externalEditorHost.close();
+    throw error;
   });
 
   const externalEditorInput: ExternalEditorInput = {
@@ -275,9 +287,20 @@ const editWithBrowserExternalEditor = async ({
 
   sendExternalEditorOpened(externalEditorName);
   const externalEditorOutput: ?ExternalEditorOutput = await openAndWaitForExternalEditorWindow(
-    { externalEditorWindow, externalEditorName, externalEditorInput, signal }
+    { externalEditorHost, externalEditorName, externalEditorInput, signal }
   );
   if (!externalEditorOutput) return null; // Changes cancelled.
+
+  const resourcesManager = project.getResourcesManager();
+  const previousResourceFilesByName: Map<string, string> = new Map();
+  externalEditorOutput.resources.forEach(({ name }) => {
+    if (name && resourcesManager.hasResource(name)) {
+      previousResourceFilesByName.set(
+        name,
+        resourcesManager.getResource(name).getFile()
+      );
+    }
+  });
 
   // Save the edited files back to the GDevelop resources, as "blob urls" (blob:...)
   // which can then uploaded or saved locally.
@@ -301,23 +324,6 @@ const editWithBrowserExternalEditor = async ({
     );
   }
 
-  // Free the "blob urls" so that blobs don't stay in memory! They are only temporarily
-  // useful while waiting for an upload/local file save.
-  freeBlobsAndUpdateMetadata({
-    modifiedResources,
-    metadataKey,
-    metadata: options.extraOptions.singleFrame
-      ? externalEditorOutput.externalEditorData
-      : null,
-  });
-
-  const hasCreatedAnyResource = externalEditorOutput.resources.some(
-    resource => !resource.name
-  );
-  if (hasCreatedAnyResource) {
-    resourceManagementProps.onNewResourcesAdded();
-  }
-
   const modifiedResourceNames = modifiedResources.map(({ resource }) =>
     resource.getName()
   );
@@ -327,6 +333,53 @@ const editWithBrowserExternalEditor = async ({
     modifiedResourceNames,
     externalEditorOutput.externalEditorData
   );
+
+  const editorMetadata = options.extraOptions.singleFrame
+    ? externalEditorOutput.externalEditorData
+    : null;
+  const isBrowserLocalStorage =
+    options.getStorageProvider().internalName === 'BrowserLocalStorage';
+
+  if (isBrowserLocalStorage) {
+    // BrowserLocalStorage includes these Blob URLs in its next ZIP save.
+    if (editorMetadata) {
+      modifiedResources.forEach(({ resource }) => {
+        updateResourceJsonMetadata(resource, { [metadataKey]: editorMetadata });
+      });
+    }
+
+    // Revoke replaced URLs only after the project points to the new resources.
+    const currentResourceFileUrls: Set<string> = new Set(
+      resourcesManager
+        .getAllResourceNames()
+        .toJSArray()
+        .map(resourceName =>
+          resourcesManager.getResource(resourceName).getFile()
+        )
+    );
+    previousResourceFilesByName.forEach(previousFile => {
+      if (
+        isBlobURL(previousFile) &&
+        !currentResourceFileUrls.has(previousFile)
+      ) {
+        URL.revokeObjectURL(previousFile);
+      }
+    });
+  } else {
+    // Other providers upload the resources; those Blob URLs are temporary.
+    freeBlobsAndUpdateMetadata({
+      modifiedResources,
+      metadataKey,
+      metadata: editorMetadata,
+    });
+  }
+
+  const hasCreatedAnyResource = externalEditorOutput.resources.some(
+    resource => !resource.name
+  );
+  if (hasCreatedAnyResource) {
+    resourceManagementProps.onNewResourcesAdded();
+  }
 
   // Manually trigger a "resource externally changed" for the resources that were modified.
   console.log(
@@ -356,6 +409,7 @@ const editWithBrowserExternalEditor = async ({
 };
 
 const cloudProjectWarning = t`You need to save this project as a cloud project to install this asset. Please save your project and try again.`;
+const piskelStorageWarning = t`Piskel works with projects saved in this browser or in the cloud. Save this project to one of those locations, then try again.`;
 
 /**
  * Open a window showing a black "loading..." screen. It's important this is done
@@ -385,6 +439,82 @@ const immediatelyOpenLoadingWindowForExternalEditor = () => {
   return externalEditorWindow;
 };
 
+const createPopupExternalEditorHost = (
+  externalEditorWindow: any
+): BrowserExternalEditorHost => ({
+  targetWindow: externalEditorWindow,
+  addLoadListener: listener =>
+    externalEditorWindow.addEventListener('load', listener),
+  addUnloadListener: listener =>
+    externalEditorWindow.addEventListener('unload', listener),
+  postMessage: (message, targetOrigin) =>
+    externalEditorWindow.postMessage(message, targetOrigin),
+  navigate: url => {
+    externalEditorWindow.location = new URL(
+      url,
+      window.location.href
+    ).toString();
+  },
+  close: () => externalEditorWindow.close(),
+});
+
+const immediatelyOpenInlineEditorFrameForPiskel = (
+  loadingMessage: string,
+  loadErrorMessage: string
+): BrowserExternalEditorHost => {
+  const overlay = document.createElement('div');
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-label', 'Piskel pixel-art editor');
+  overlay.style.cssText =
+    'position:fixed;inset:0;z-index:2147483647;background:#171717;';
+
+  const iframe = document.createElement('iframe');
+  iframe.title = 'Piskel pixel-art editor';
+  iframe.style.cssText =
+    'position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#171717;';
+
+  const loadingScreen = document.createElement('div');
+  loadingScreen.setAttribute('role', 'status');
+  loadingScreen.style.cssText =
+    'position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;background:#171717;color:#fff;font:16px sans-serif;';
+  loadingScreen.textContent = loadingMessage;
+
+  overlay.appendChild(iframe);
+  overlay.appendChild(loadingScreen);
+  const body = document.body;
+  if (!body) throw new Error('Cannot embed Piskel without a document body.');
+  const previousBodyOverflow = body.style.overflow;
+  body.style.overflow = 'hidden';
+  body.appendChild(overlay);
+
+  let isClosed = false;
+  return {
+    targetWindow: iframe.contentWindow,
+    addLoadListener: listener => iframe.addEventListener('load', listener),
+    addUnloadListener: listener => {
+      const frameWindow = iframe.contentWindow;
+      if (frameWindow) frameWindow.addEventListener('unload', listener);
+    },
+    postMessage: (message, targetOrigin) => {
+      const frameWindow = iframe.contentWindow;
+      if (frameWindow) frameWindow.postMessage(message, targetOrigin);
+    },
+    navigate: url => {
+      iframe.src = new URL(url, window.location.href).toString();
+    },
+    close: () => {
+      if (isClosed) return;
+      isClosed = true;
+      overlay.remove();
+      body.style.overflow = previousBodyOverflow;
+    },
+    hideLoading: () => loadingScreen.remove(),
+    onLoadTimeout: () =>
+      showWarningBox(loadErrorMessage, { delayToNextTick: true }),
+  };
+};
+
 /**
  * This is the list of editors that can be used to edit resources
  * when running in a browser.
@@ -396,19 +526,27 @@ const editors: Array<ResourceExternalEditor> = [
     editDisplayName: t`Edit with Piskel`,
     kind: 'image',
     edit: async options => {
-      if (options.getStorageProvider().internalName !== 'Cloud') {
+      const storageProviderName = options.getStorageProvider().internalName;
+      if (
+        storageProviderName !== 'Cloud' &&
+        storageProviderName !== 'BrowserLocalStorage'
+      ) {
         const { i18n } = options;
-        showWarningBox(i18n._(cloudProjectWarning), {
+        showWarningBox(i18n._(piskelStorageWarning), {
           delayToNextTick: true,
         });
         return null;
       }
 
-      const externalEditorWindow = immediatelyOpenLoadingWindowForExternalEditor();
+      const { i18n } = options;
+      const externalEditorHost = immediatelyOpenInlineEditorFrameForPiskel(
+        i18n._(t`Opening Piskel...`),
+        i18n._(t`Piskel could not be opened. Please try again.`)
+      );
       // $FlowFixMe[incompatible-type]
       return await editWithBrowserExternalEditor({
         options,
-        externalEditorWindow,
+        externalEditorHost,
         externalEditorName: 'piskel',
         defaultName: 'New image',
         metadataKey: 'pskl',
@@ -430,10 +568,12 @@ const editors: Array<ResourceExternalEditor> = [
         return null;
       }
 
-      const externalEditorWindow = immediatelyOpenLoadingWindowForExternalEditor();
+      const externalEditorHost = createPopupExternalEditorHost(
+        immediatelyOpenLoadingWindowForExternalEditor()
+      );
       return await editWithBrowserExternalEditor({
         options,
-        externalEditorWindow,
+        externalEditorHost,
         externalEditorName: 'jfxr',
         defaultName: 'New sound effect',
         metadataKey: 'jfxr',
@@ -455,10 +595,12 @@ const editors: Array<ResourceExternalEditor> = [
         return null;
       }
 
-      const externalEditorWindow = immediatelyOpenLoadingWindowForExternalEditor();
+      const externalEditorHost = createPopupExternalEditorHost(
+        immediatelyOpenLoadingWindowForExternalEditor()
+      );
       return await editWithBrowserExternalEditor({
         options,
-        externalEditorWindow,
+        externalEditorHost,
         externalEditorName: 'yarn',
         defaultName: 'New dialogue tree',
         metadataKey: 'yarn',

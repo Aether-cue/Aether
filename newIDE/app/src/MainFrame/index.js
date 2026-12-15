@@ -1419,6 +1419,12 @@ const MainFrame = (props: Props): React.MixedElement => {
 
       if (updatedFileMetadata) {
         const storageProvider = getStorageProvider();
+        if (
+          Window.isInWebApp() &&
+          storageProvider.internalName === 'BrowserLocalStorage'
+        ) {
+          preferences.setHasProjectOpened(true);
+        }
         const storageProviderOperations = getStorageProviderOperations(
           storageProvider
         );
@@ -5257,6 +5263,13 @@ const MainFrame = (props: Props): React.MixedElement => {
           await gamesList.markGameAsSavedIfRelevant(fileMetadata.gameId);
         }
 
+        if (
+          Window.isInWebApp() &&
+          storageProviderInternalName === 'BrowserLocalStorage'
+        ) {
+          preferences.setHasProjectOpened(true);
+        }
+
         // Save was done on a new file/location, so save it in the
         // recent projects and in the state.
         const fileMetadataAndStorageProviderName = {
@@ -5515,6 +5528,13 @@ const MainFrame = (props: Props): React.MixedElement => {
           // marked as saved.
           if (fileMetadata.gameId) {
             await gamesList.markGameAsSavedIfRelevant(fileMetadata.gameId);
+          }
+
+          if (
+            Window.isInWebApp() &&
+            storageProviderInternalName === 'BrowserLocalStorage'
+          ) {
+            preferences.setHasProjectOpened(true);
           }
 
           setCloudProjectSaveChoiceOpen(false);
@@ -6120,6 +6140,11 @@ const MainFrame = (props: Props): React.MixedElement => {
             getRecentProjectFiles,
             hadProjectOpenedDuringLastSession,
           } = preferences;
+          const mostRecentProject = getRecentProjectFiles()[0];
+          const shouldRestoreBrowserLocalProject =
+            Window.isInWebApp() &&
+            !!mostRecentProject &&
+            mostRecentProject.storageProviderName === 'BrowserLocalStorage';
 
           if (initialFileMetadataToOpen) {
             // Open the initial file metadata (i.e: the file that was passed
@@ -6139,11 +6164,12 @@ const MainFrame = (props: Props): React.MixedElement => {
             // `RUN_AI_REQUEST`) must not run on the last opened one.
             !Window.isRunningCommandFromCli() &&
             getAutoOpenMostRecentProject() &&
-            hadProjectOpenedDuringLastSession() &&
-            getRecentProjectFiles()[0]
+            (hadProjectOpenedDuringLastSession() ||
+              shouldRestoreBrowserLocalProject) &&
+            mostRecentProject
           ) {
             // Re-open the last opened project, if any and if asked to.
-            const fileMetadataAndStorageProviderName = getRecentProjectFiles()[0];
+            const fileMetadataAndStorageProviderName = mostRecentProject;
             const storageProvider = findStorageProviderFor(
               i18n,
               props.storageProviders,
