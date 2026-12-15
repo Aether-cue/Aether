@@ -220,23 +220,35 @@ export const client: Axios = axios.create({
 // $FlowFixMe[cannot-resolve-name]
 export const cdnClient: Axios = axios.create();
 
-export const getExtensionsRegistry = async (): Promise<ExtensionsRegistry> => {
-  let databaseUrl;
+const getRegistryDatabaseUrl = async (
+  kind: 'extension' | 'behavior' | 'object'
+): Promise<string> => {
   if (Window.isInWebApp()) {
     // The Asset API only allows gdevelop.io as a browser origin. Load the same
-    // public registry from its CORS-enabled CDN for the web editor instead.
-    databaseUrl =
-      'https://resources.gdevelop-app.com/extensions-database/extensions-database-v2.json';
-  } else {
-    const response = await client.get(`/extension`, {
-      params: {
-        // Could be changed according to the editor environment, but keep
-        // reading from the "live" data for now.
-        environment: 'live',
-      },
-    });
-    databaseUrl = response.data.databaseUrl;
+    // public registries from their CORS-enabled CDN for the web editor instead.
+    const databases = {
+      extension:
+        'https://resources.gdevelop-app.com/extensions-database/extensions-database-v2.json',
+      behavior:
+        'https://resources.gdevelop-app.com/behaviors-database/behaviors-database-v2.json',
+      object:
+        'https://resources.gdevelop-app.com/objects-database/objects-database-v2.json',
+    };
+    return databases[kind];
   }
+
+  const response = await client.get(`/${kind}`, {
+    params: {
+      // Could be changed according to the editor environment, but keep
+      // reading from the "live" data for now.
+      environment: 'live',
+    },
+  });
+  return response.data.databaseUrl;
+};
+
+export const getExtensionsRegistry = async (): Promise<ExtensionsRegistry> => {
+  const databaseUrl = await getRegistryDatabaseUrl('extension');
 
   const extensionsRegistry: ExtensionsRegistry = await retryIfFailed(
     { times: 2 },
@@ -267,14 +279,7 @@ export const getExtensionsRegistry = async (): Promise<ExtensionsRegistry> => {
 };
 
 export const getBehaviorsRegistry = async (): Promise<BehaviorsRegistry> => {
-  const response = await client.get(`/behavior`, {
-    params: {
-      // Could be changed according to the editor environment, but keep
-      // reading from the "live" data for now.
-      environment: 'live',
-    },
-  });
-  const { databaseUrl } = response.data;
+  const databaseUrl = await getRegistryDatabaseUrl('behavior');
 
   const behaviorsRegistry: BehaviorsRegistry = await retryIfFailed(
     { times: 2 },
@@ -306,14 +311,7 @@ const adaptBehaviorHeader = (
 };
 
 export const getObjectsRegistry = async (): Promise<ObjectsRegistry> => {
-  const response = await client.get(`/object`, {
-    params: {
-      // Could be changed according to the editor environment, but keep
-      // reading from the "live" data for now.
-      environment: 'live',
-    },
-  });
-  const { databaseUrl } = response.data;
+  const databaseUrl = await getRegistryDatabaseUrl('object');
 
   const objectsRegistry: ObjectsRegistry = await retryIfFailed(
     { times: 2 },
