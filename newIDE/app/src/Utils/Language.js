@@ -1,6 +1,7 @@
 // @flow
 
 import LocalesMetadata from '../locales/LocalesMetadata';
+import Window from './Window';
 
 /**
  * Set language in the few main tags of importance
@@ -33,6 +34,18 @@ export const getBrowserLanguageOrLocale = (): string => {
   return navigator.language.replace('-', '_');
 };
 
+const webAppLanguageCodes = ['en', 'es_ES', 'ru_RU', 'zh_CN'];
+
+export const getAvailableLocales = (
+  isWebApp: boolean = Window.isInWebApp()
+) => {
+  if (!isWebApp) return LocalesMetadata;
+
+  return LocalesMetadata.filter(localeMetadata =>
+    webAppLanguageCodes.includes(localeMetadata.languageCode)
+  );
+};
+
 const getLanguageOnlyFromLanguageOrLocale = (
   languageOrLocale: string
 ): ?string => {
@@ -50,7 +63,8 @@ export const selectLanguageOrLocale = (
   defaultLanguage: string
 ): string => {
   const translationRatioThreshold = 0.7;
-  const languageMetadata = LocalesMetadata.filter(
+  const availableLocales = getAvailableLocales();
+  const languageMetadata = availableLocales.filter(
     localeMetadata => localeMetadata.languageCode === languageOrLocale
   );
   // If we have a good-enough translation for the exact language or locale, we use it.
@@ -70,9 +84,11 @@ export const selectLanguageOrLocale = (
   const language = getLanguageOnlyFromLanguageOrLocale(languageOrLocale);
   if (language) {
     // Find the language corresponding locales ordered by translation ratio.
-    const localeCandidates = LocalesMetadata.filter(localeMetadata =>
-      localeMetadata.languageCode.startsWith(language)
-    ).sort((a, b) => (a.translationRatio > b.translationRatio ? -1 : 1));
+    const localeCandidates = availableLocales
+      .filter(localeMetadata =>
+        localeMetadata.languageCode.startsWith(language)
+      )
+      .sort((a, b) => (a.translationRatio > b.translationRatio ? -1 : 1));
 
     if (
       localeCandidates.length >= 1 &&

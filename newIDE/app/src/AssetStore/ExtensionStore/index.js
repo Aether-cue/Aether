@@ -29,6 +29,8 @@ import ExtensionDetailPanel, {
 import { useResponsiveWindowSize } from '../../UI/Responsive/ResponsiveWindowMeasurer';
 import Text from '../../UI/Text';
 import { Divider } from '@material-ui/core';
+import Chip from '@material-ui/core/Chip';
+import Window from '../../Utils/Window';
 
 export const ExtensionDetailSidePanel = ({
   extensionShortHeader,
@@ -80,6 +82,10 @@ export const ExtensionStore = ({
     selectedExtensionShortHeader,
     setSelectedExtensionShortHeader,
   ] = React.useState<?ExtensionShortHeader>(null);
+  const [
+    showOnlyUnofficialExtensions,
+    setShowOnlyUnofficialExtensions,
+  ] = React.useState(false);
   const {
     searchResults,
     error,
@@ -102,8 +108,10 @@ export const ExtensionStore = ({
   const filteredSearchResults = searchResults
     ? searchResults.filter(
         ({ item: extensionShortHeader }) =>
-          !showOnlyWithBehaviors ||
-          extensionShortHeader.eventsBasedBehaviorsCount > 0
+          (!showOnlyWithBehaviors ||
+            extensionShortHeader.eventsBasedBehaviorsCount > 0) &&
+          (!showOnlyUnofficialExtensions ||
+            extensionShortHeader.tier === 'unofficial')
       )
     : null;
 
@@ -153,6 +161,23 @@ export const ExtensionStore = ({
                     autoFocus="desktop"
                   />
                 </Column>
+                {Window.isInWebApp() && (
+                  <Chip
+                    clickable
+                    aria-pressed={showOnlyUnofficialExtensions}
+                    color={showOnlyUnofficialExtensions ? 'primary' : 'default'}
+                    label={<Trans>Unofficial extensions only</Trans>}
+                    onClick={() =>
+                      setShowOnlyUnofficialExtensions(
+                        !showOnlyUnofficialExtensions
+                      )
+                    }
+                    size="small"
+                    variant={
+                      showOnlyUnofficialExtensions ? 'default' : 'outlined'
+                    }
+                  />
+                )}
                 <ElementWithMenu
                   key="menu"
                   element={

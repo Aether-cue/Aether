@@ -5,8 +5,8 @@ import React, { useContext } from 'react';
 import SelectOption from '../../UI/SelectOption';
 import { Column } from '../../UI/Grid';
 import Window from '../../Utils/Window';
+import { getAvailableLocales } from '../../Utils/Language';
 import PreferencesContext from './PreferencesContext';
-import LocalesMetadata from '../../locales/LocalesMetadata';
 import ExtensionLocalesMetadata from '../../locales/ExtensionLocalesMetadata';
 import Text from '../../UI/Text';
 import Link from '../../UI/Link';
@@ -25,8 +25,9 @@ const displayLocaleMetadata = localeMetadata => {
   return true;
 };
 
-const localesToDisplay = LocalesMetadata.filter(displayLocaleMetadata).map(
-  localeMetadata => {
+const localesToDisplay = getAvailableLocales()
+  .filter(displayLocaleMetadata)
+  .map(localeMetadata => {
     const extensionLocaleMetadata = ExtensionLocalesMetadata.find(
       extensionLocaleMetadata =>
         extensionLocaleMetadata.languageCode === localeMetadata.languageCode
@@ -44,8 +45,7 @@ const localesToDisplay = LocalesMetadata.filter(displayLocaleMetadata).map(
       ...localeMetadata,
       translationRatio,
     };
-  }
-);
+  });
 const goodProgressLocales = localesToDisplay.filter(
   localeMetadata => localeMetadata.translationRatio > 0.3
 );

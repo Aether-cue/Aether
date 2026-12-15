@@ -1,7 +1,8 @@
 // @flow
 
 import { getInitialPreferences } from '../MainFrame/Preferences/PreferencesProvider';
-
+import { getAvailableLocales } from './Language';
+import Window from './Window';
 jest.mock('../locales/LocalesMetadata', () => [
   {
     languageCode: 'pt_PT',
@@ -27,6 +28,18 @@ jest.mock('../locales/LocalesMetadata', () => [
     languageCode: 'fr_CA',
     translationRatio: 0.17,
   },
+  {
+    languageCode: 'ru_RU',
+    translationRatio: 0.99,
+  },
+  {
+    languageCode: 'zh_CN',
+    translationRatio: 0.99,
+  },
+  {
+    languageCode: 'zh_TW',
+    translationRatio: 0.99,
+  },
 ]);
 
 // $FlowFixMe[underconstrained-implicit-instantiation]
@@ -41,6 +54,40 @@ jest.mock('./Language', () => {
     ...originalModule,
     getBrowserLanguageOrLocale: () => mockGetBrowserLanguageOrLocale(),
   };
+});
+
+const isInWebAppSpy = jest.spyOn(Window, 'isInWebApp');
+
+beforeEach(() => {
+  isInWebAppSpy.mockReturnValue(false);
+});
+
+describe('available locales', () => {
+  test('limits the web app to English, Spanish, Russian, and Simplified Chinese', () => {
+    expect(
+      getAvailableLocales(true).map(
+        localeMetadata => localeMetadata.languageCode
+      )
+    ).toEqual(['en', 'es_ES', 'ru_RU', 'zh_CN']);
+  });
+
+  test('keeps all locales available in the desktop app', () => {
+    expect(
+      getAvailableLocales(false).map(
+        localeMetadata => localeMetadata.languageCode
+      )
+    ).toEqual([
+      'pt_PT',
+      'pt_BR',
+      'en',
+      'es_ES',
+      'fr_FR',
+      'fr_CA',
+      'ru_RU',
+      'zh_CN',
+      'zh_TW',
+    ]);
+  });
 });
 
 describe('PreferencesProvider', () => {
@@ -65,7 +112,7 @@ describe('PreferencesProvider', () => {
       });
 
       test('return default if there is no matching language or locale', () => {
-        mockGetBrowserLanguageOrLocale.mockReturnValue('zh');
+        mockGetBrowserLanguageOrLocale.mockReturnValue('it');
         const preferences = getInitialPreferences();
         expect(preferences.language).toBe('en');
       });
@@ -97,7 +144,31 @@ describe('PreferencesProvider', () => {
       });
 
       test('return default if there is no matching locale', () => {
-        mockGetBrowserLanguageOrLocale.mockReturnValue('zh_CN');
+        mockGetBrowserLanguageOrLocale.mockReturnValue('it_IT');
+        const preferences = getInitialPreferences();
+        expect(preferences.language).toBe('en');
+      });
+    });
+
+    describe('Web app language choices', () => {
+      beforeEach(() => {
+        isInWebAppSpy.mockReturnValue(true);
+      });
+
+      test('automatically selects Russian when the browser requests it', () => {
+        mockGetBrowserLanguageOrLocale.mockReturnValue('ru_RU');
+        const preferences = getInitialPreferences();
+        expect(preferences.language).toBe('ru_RU');
+      });
+
+      test('uses Simplified Chinese for either Chinese browser locale', () => {
+        mockGetBrowserLanguageOrLocale.mockReturnValue('zh_TW');
+        const preferences = getInitialPreferences();
+        expect(preferences.language).toBe('zh_CN');
+      });
+
+      test('falls back to English for a language not offered on the web app', () => {
+        mockGetBrowserLanguageOrLocale.mockReturnValue('pt_BR');
         const preferences = getInitialPreferences();
         expect(preferences.language).toBe('en');
       });
