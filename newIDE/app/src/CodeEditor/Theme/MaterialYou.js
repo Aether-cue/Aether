@@ -19,6 +19,16 @@ const themeData = {
   colors: {
     'editor.foreground': '#1D1B20',
     'editor.background': '#FFFBFE',
+    // This only removes Monaco's own viewport-edge shadow. The visible bands
+    // around JsCodeEvent are its inline header/footer, fixed independently by
+    // the web Material You event-sheet override.
+    'scrollbar.shadow': '#00000000',
+    'scrollbarSlider.background': '#938F9966',
+    'scrollbarSlider.hoverBackground': '#625B71AA',
+    'scrollbarSlider.activeBackground': '#6750A4AA',
+    'editorGutter.background': '#FFFBFE',
+    'editorOverviewRuler.background': '#F3EDF7',
+    'editorOverviewRuler.border': '#CAC4D0',
     'editor.selectionBackground': '#EADDFF',
     'editor.inactiveSelectionBackground': '#E8DEF8',
     'editor.selectionHighlightBackground': '#E8DEF8',
@@ -32,8 +42,10 @@ const themeData = {
     'editorWidget.background': '#F3EDF7',
     'editorWidget.foreground': '#1D1B20',
     'editorWidget.border': '#CAC4D0',
+    'editorWidget.resizeBorder': '#6750A4',
     'editorSuggestWidget.background': '#F3EDF7',
     'editorSuggestWidget.foreground': '#1D1B20',
+    'editorSuggestWidget.border': '#CAC4D0',
     'editorSuggestWidget.selectedBackground': '#EADDFF',
     'editorSuggestWidget.highlightForeground': '#6750A4',
   },

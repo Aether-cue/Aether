@@ -87,6 +87,21 @@
   box-shadow: 0 0 0 2px var(--theme-primary-color);
 }
 
+/* JsCodeEvent owns the function header and footer around Monaco. Their
+   inline dark fallback used to create the visible bands; these are not
+   Monaco scrollbar edges. Keep the fallback untouched for every other
+   theme and platform by scoping the override to the web Material You root. */
+.MaterialYouTheme .gd-events-sheet .js-code-event-container,
+.MaterialYouTheme .gd-events-sheet .js-code-event-line {
+  background-color: var(--theme-surface-canvas-background-color) !important;
+  color: var(--theme-text-default-color) !important;
+}
+.MaterialYouTheme .gd-events-sheet .js-code-event-line .js-code-event-comment,
+.MaterialYouTheme .gd-events-sheet .js-code-event-line .js-code-event-disabled,
+.MaterialYouTheme .gd-events-sheet .js-code-event-expand-icon {
+  color: var(--theme-text-secondary-color) !important;
+}
+
 /* Match editor scrollbars to the neutral outline roles without changing
    the special nearly-invisible scrollbar behavior used by toolbars. */
 @supports (scrollbar-width: auto) {

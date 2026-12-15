@@ -51,6 +51,10 @@ describe('Material You code editor theme', () => {
       colors: {
         'editor.foreground': '#1D1B20',
         'editor.background': '#FFFBFE',
+        'scrollbar.shadow': '#00000000',
+        'scrollbarSlider.background': '#938F9966',
+        'editorGutter.background': '#FFFBFE',
+        'editorOverviewRuler.background': '#F3EDF7',
         'editor.selectionBackground': '#EADDFF',
         'editorCursor.foreground': '#6750A4',
         'editorSuggestWidget.background': '#F3EDF7',

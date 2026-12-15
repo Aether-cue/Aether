@@ -57,6 +57,7 @@ jobs:
         run: >
           npm test -- --watchAll=false --runInBand --runTestsByPath src/MainFrame/EditorContainers/HomePage/HomePageMenu.spec.js src/AssetStore/AssetStoreUtils.spec.js src/ExportAndShare/BrowserExporters/BrowserSWPreviewLauncher/BrowserSWPreviewIndexedDB.spec.js src/GameEngineFinder/BrowserS3GDJSFinder.spec.js src/Utils/GDevelopServices/Extension.spec.js src/UI/WebMobileScrolling.spec.js
           src/UI/Theme/ThemeRegistry.spec.js src/CodeEditor/Theme/MaterialYou.spec.js
+          src/EventsSheet/EventsTree/Renderers/JsCodeEventMaterialYou.spec.js
         working-directory: newIDE/app
 
       - name: Test service worker navigation scope

@@ -210,11 +210,15 @@ export default class JsCodeEvent extends React.Component<
     const parameterObjects = jsCodeEvent.getParameterObjects();
 
     const textStyle = this.props.disabled ? styles.comment : undefined;
+    const disabledClassName = this.props.disabled
+      ? 'js-code-event-disabled'
+      : undefined;
 
     const objects = (
       <span
         className={classNames({
           [selectableArea]: true,
+          'js-code-event-disabled': this.props.disabled,
         })}
         onClick={this.editObject}
         onKeyPress={event => {
@@ -239,35 +243,42 @@ export default class JsCodeEvent extends React.Component<
     );
 
     const eventsFunctionContext = this.props.scope.eventsFunction ? (
-      <span style={textStyle}>, eventsFunctionContext</span>
+      <span className={disabledClassName} style={textStyle}>
+        , eventsFunctionContext
+      </span>
     ) : null;
 
     const functionStart = (
-      <p style={styles.wrappingText}>
-        <span style={textStyle}>
+      <p className="js-code-event-line" style={styles.wrappingText}>
+        <span className={disabledClassName} style={textStyle}>
           {this.props.disabled ? '/*' : ''}
           {'(function(runtimeScene'}
         </span>
         {objects}
         {eventsFunctionContext}
-        <span style={textStyle}>{') {'}</span>
+        <span className={disabledClassName} style={textStyle}>
+          {') {'}
+        </span>
       </p>
     );
     const functionEnd = (
-      <p style={styles.wrappingText}>
-        <span style={textStyle}>{'})(runtimeScene'}</span>
+      <p className="js-code-event-line" style={styles.wrappingText}>
+        <span className={disabledClassName} style={textStyle}>
+          {'})(runtimeScene'}
+        </span>
         {objects}
         {eventsFunctionContext}
-        <span style={textStyle}>
+        <span className={disabledClassName} style={textStyle}>
           {');'}
           {this.props.disabled ? '*/' : ''}
         </span>
-        <span style={styles.comment}>
+        <span className="js-code-event-comment" style={styles.comment}>
           {' // '}
           <a
             href={getHelpLink('/events/js-code')}
             target="_blank"
             rel="noopener noreferrer"
+            className="js-code-event-comment"
             style={styles.commentLink}
           >
             Read the documentation and help
@@ -277,7 +288,7 @@ export default class JsCodeEvent extends React.Component<
     );
 
     const expandIcon = (
-      <div style={styles.expandIcon}>
+      <div className="js-code-event-expand-icon" style={styles.expandIcon}>
         {jsCodeEvent.isEventsSheetExpanded() ? (
           <ChevronArrowTop fontSize="small" color="inherit" />
         ) : (
@@ -291,7 +302,7 @@ export default class JsCodeEvent extends React.Component<
         {({ measureRef, contentRect }) => (
           <div
             style={styles.container}
-            className={classNames({
+            className={classNames('js-code-event-container', {
               [largeSelectableArea]: true,
               [largeSelectedArea]: this.props.selected,
             })}
