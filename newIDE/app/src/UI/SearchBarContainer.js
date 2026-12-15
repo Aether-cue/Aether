@@ -74,7 +74,10 @@ const getStyles = ({
       backgroundColor: disabled
         ? theme.searchBar.backgroundColor.disabled
         : theme.searchBar.backgroundColor.default,
-      borderRadius: aspect === 'integrated-search-bar' ? 0 : 4,
+      borderRadius:
+        aspect === 'integrated-search-bar'
+          ? 0
+          : 'var(--material-you-search-radius, 4px)',
     },
     iconButtonClose: {
       style: {

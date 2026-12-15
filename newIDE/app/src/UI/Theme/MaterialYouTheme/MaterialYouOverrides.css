@@ -1,0 +1,123 @@
+/* These values are inherited by editor controls only while the web-only
+   Material You theme is active. Other themes keep their original fallbacks. */
+.MaterialYouTheme {
+  --material-you-control-radius: 8px;
+  --material-you-tab-radius: 12px;
+  --material-you-search-radius: 24px;
+  --material-you-pane-shadow: 0 4px 16px rgba(29, 27, 32, 0.18);
+  --material-you-code-block-radius: 12px;
+  --material-you-tile-tooltip-background: #313033;
+  --material-you-tile-tooltip-border: #313033;
+  --material-you-tile-tooltip-color: #f4eff4;
+}
+
+/* Keep dense editor panels usable, but give their surface and header the
+   rounded shape and tonal hierarchy of the surrounding theme. */
+.MaterialYouTheme .mosaic-gd-theme .mosaic-window-toolbar {
+  border-top-left-radius: 12px !important;
+  border-top-right-radius: 12px !important;
+}
+.MaterialYouTheme .mosaic-gd-theme .mosaic-editor-instances-list .mosaic-window-body {
+  border-bottom-left-radius: 12px !important;
+  border-bottom-right-radius: 12px !important;
+}
+.MaterialYouTheme .mosaic-gd-theme .mosaic-window-title {
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+}
+.MaterialYouTheme .mosaic-gd-theme .mosaic-split-line {
+  border-radius: 999px;
+}
+
+/* Material menus and dialogs can be rendered in portals under body. */
+.MaterialYouTheme .MuiMenu-paper,
+.MaterialYouTheme .MuiPopover-paper {
+  background-color: var(--theme-surface-alternate-canvas-background-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(29, 27, 32, 0.18);
+}
+.MaterialYouTheme .MuiMenuItem-root {
+  min-height: 36px;
+}
+.MaterialYouTheme .MuiMenuItem-root.Mui-selected,
+.MaterialYouTheme .MuiMenuItem-root.Mui-selected:hover {
+  background-color: var(--theme-tabs-selected-background-color);
+}
+.MaterialYouTheme .MuiDialog-paper {
+  border-radius: 24px;
+}
+.MaterialYouTheme .MuiTabs-indicator {
+  border-radius: 3px 3px 0 0;
+}
+.MaterialYouTheme .MuiButtonBase-root:focus-visible,
+.MaterialYouTheme a:focus-visible {
+  outline: 2px solid var(--theme-primary-color);
+  outline-offset: 2px;
+}
+
+/* The event sheet is editor UI, not the content of the user's game. */
+.MaterialYouTheme .gd-events-sheet .events-tree {
+  font-family: var(--gdevelop-modern-font-family) !important;
+}
+.MaterialYouTheme .gd-events-sheet .rst__rowContents {
+  border-color: var(--event-sheet-conditions-actions-container-border-color);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(29, 27, 32, 0.12);
+}
+.MaterialYouTheme .gd-events-sheet .large-selectable,
+.MaterialYouTheme .gd-events-sheet .large-selectable.large-selected,
+.MaterialYouTheme .gd-events-sheet .actions-container {
+  border-radius: 0 8px 8px 0;
+}
+.MaterialYouTheme .gd-events-sheet .rst__lineChildren::after {
+  background-color: var(--event-sheet-rst-line-background-color);
+}
+.MaterialYouTheme .gd-events-sheet .rst__rowSearchMatch {
+  outline-color: var(--theme-primary-color);
+}
+.MaterialYouTheme .gd-events-sheet .rst__rowSearchFocus {
+  outline-color: #7d5260;
+}
+.MaterialYouTheme .gd-events-sheet .rst__collapseButton,
+.MaterialYouTheme .gd-events-sheet .rst__expandButton {
+  box-shadow: 0 0 0 1px #79747e;
+}
+.MaterialYouTheme .gd-events-sheet .rst__collapseButton:focus-visible,
+.MaterialYouTheme .gd-events-sheet .rst__expandButton:focus-visible {
+  box-shadow: 0 0 0 2px var(--theme-primary-color);
+}
+
+/* Match editor scrollbars to the neutral outline roles without changing
+   the special nearly-invisible scrollbar behavior used by toolbars. */
+@supports (scrollbar-width: auto) {
+  .MaterialYouTheme *:not(.almost-invisible-scrollbar) {
+    scrollbar-color: #938f99 #f3edf7;
+  }
+}
+@supports selector(::-webkit-scrollbar) {
+  .MaterialYouTheme ::-webkit-scrollbar-track {
+    background-color: #f3edf7;
+  }
+  .MaterialYouTheme ::-webkit-scrollbar-thumb {
+    background-color: #938f99;
+    border-radius: 999px;
+  }
+  .MaterialYouTheme ::-webkit-scrollbar-thumb:hover {
+    background-color: #625b71;
+  }
+  .MaterialYouTheme .almost-invisible-scrollbar::-webkit-scrollbar-track,
+  .MaterialYouTheme .almost-invisible-scrollbar::-webkit-scrollbar-thumb {
+    background-color: transparent;
+  }
+  .MaterialYouTheme .almost-invisible-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: #625b71;
+  }
+  @media (max-width: 599px), (max-height: 499px) {
+    .MaterialYouTheme .almost-invisible-scrollbar.web-mobile-scrollbar::-webkit-scrollbar-thumb {
+      background-color: #938f99;
+    }
+    .MaterialYouTheme .almost-invisible-scrollbar.web-mobile-scrollbar::-webkit-scrollbar-track {
+      background-color: #f3edf7;
+    }
+  }
+}

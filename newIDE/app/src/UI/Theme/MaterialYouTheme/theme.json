@@ -429,13 +429,12 @@
     },
     "right-icon": {
       "color": {
-        "value": "#111"
+        "value": "#49454F"
       }
     },
     "palette": {
       "black": {
-        "pvalue": "rgb(110, 42, 42)",
-        "value": "#6e2a2a"
+        "value": "#000000"
       },
       "white": {
         "value": "#fff"

@@ -159,3 +159,22 @@ svg.endAdornmentIcon {
   -moz-appearance: textfield;
   appearance: textfield;
 }
+
+/* Material You keeps the existing compact geometry while allowing theme-specific shape and focus treatment. */
+:global(.MaterialYouTheme) .compactTextField {
+  border-radius: var(--material-you-control-radius, 4px);
+}
+
+:global(.MaterialYouTheme) .compactTextField::before {
+  border-radius: var(--material-you-control-radius, 4px);
+}
+
+:global(.MaterialYouTheme)
+  .container:not(.disabled):not(.errored):focus-within
+  .compactTextField {
+  box-shadow: 0 0 0 2px var(--theme-hover-background-color);
+}
+
+:global(.MaterialYouTheme) .endAdornmentButton {
+  border-radius: var(--material-you-control-radius, 4px);
+}

@@ -13,7 +13,11 @@ import Dialog from '../../UI/Dialog';
 import { Column, Line, marginsSize } from '../../UI/Grid';
 import { homepageDesktopMenuBarWidth } from '../EditorContainers/HomePage/HomePageMenuBar';
 import { themes } from '../../UI/Theme/ThemeRegistry';
-import { getAllThemes } from '../../CodeEditor/Theme';
+import {
+  getAllThemes,
+  getEffectiveCodeEditorThemeName,
+  materialYouCodeEditorTheme,
+} from '../../CodeEditor/Theme';
 import Window from '../../Utils/Window';
 import optionalRequire from '../../Utils/OptionalRequire';
 import PreferencesContext, {
@@ -735,9 +739,23 @@ const PreferencesDialog = ({
               renderControl: () => (
                 <div style={styles.fullWidthControl}>
                   <CompactSelectField
-                    value={values.codeEditorThemeName}
+                    value={getEffectiveCodeEditorThemeName({
+                      isWebApp: Window.isInWebApp(),
+                      uiThemeName: values.themeName,
+                      codeEditorThemeName: values.codeEditorThemeName,
+                    })}
+                    disabled={
+                      Window.isInWebApp() && values.themeName === 'Material You'
+                    }
                     onChange={(value: string) => setCodeEditorThemeName(value)}
                   >
+                    {Window.isInWebApp() &&
+                      values.themeName === 'Material You' && (
+                        <SelectOption
+                          value={materialYouCodeEditorTheme.themeName}
+                          label={materialYouCodeEditorTheme.name}
+                        />
+                      )}
                     {getAllThemes().map(codeEditorTheme => (
                       <SelectOption
                         value={codeEditorTheme.themeName}

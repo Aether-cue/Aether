@@ -90,3 +90,29 @@ svg.searchIcon {
   color: var(--theme-text-field-placeholder-color);
   transition: color 0.1s linear;
 }
+
+/* Material You keeps the existing compact geometry while allowing theme-specific shape and focus treatment. */
+:global(.MaterialYouTheme) .compactSearchBar {
+  border-radius: var(--material-you-control-radius, 4px);
+}
+
+:global(.MaterialYouTheme) .compactSearchBar::before {
+  border-radius: var(--material-you-control-radius, 4px);
+}
+
+:global(.MaterialYouTheme)
+  .container:not(.disabled):not(.errored):focus-within
+  .compactSearchBar {
+  box-shadow: 0 0 0 2px var(--theme-hover-background-color);
+}
+
+:global(.MaterialYouTheme) .searchIconContainer {
+  border-radius: var(--material-you-control-radius, 4px);
+}
+
+:global(.MaterialYouTheme) .container:not(.disabled):hover .searchIcon,
+:global(.MaterialYouTheme)
+  .container:not(.disabled):focus-within
+  .searchIcon {
+  color: var(--theme-text-default-color);
+}

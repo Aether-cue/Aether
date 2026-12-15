@@ -8,6 +8,8 @@ import Text from '../UI/Text';
 import PreferencesContext from '../MainFrame/Preferences/PreferencesContext';
 import PortalContainerContext from '../UI/PortalContainerContext';
 import PoppedOutMonacoEditor from './PoppedOutMonacoEditor';
+import Window from '../Utils/Window';
+import { getEffectiveCodeEditorThemeName } from './Theme';
 import {
   registerThemes,
   initializeCompletions,
@@ -66,6 +68,11 @@ export const CodeEditor = ({
 
   const { values: preferences } = React.useContext(PreferencesContext);
   const portalContainer = React.useContext(PortalContainerContext);
+  const codeEditorThemeName = getEffectiveCodeEditorThemeName({
+    isWebApp: Window.isInWebApp(),
+    uiThemeName: preferences.themeName,
+    codeEditorThemeName: preferences.codeEditorThemeName,
+  });
 
   const setupEditorThemes = React.useCallback((monaco: any) => {
     registerThemes(monaco);
@@ -185,7 +192,7 @@ export const CodeEditor = ({
         onChange={onChange}
         width={width || 600}
         height={height || 200}
-        theme={preferences.codeEditorThemeName}
+        theme={codeEditorThemeName}
         fontSize={preferences.eventsSheetZoomLevel}
         showJsTypeError={preferences.showJsTypeError}
         initialScrollTop={initialScrollTop}
@@ -230,7 +237,7 @@ export const CodeEditor = ({
         width={width || 600}
         height={height || 200}
         language="javascript"
-        theme={preferences.codeEditorThemeName}
+        theme={codeEditorThemeName}
         value={value}
         onChange={onChange}
         editorWillMount={setupEditorThemes}

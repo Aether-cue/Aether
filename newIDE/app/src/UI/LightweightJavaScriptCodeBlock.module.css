@@ -3,7 +3,7 @@
   background-color: var(--theme-surface-canvas-background-color);
   /* So the block stays visible on a surface of the same color. */
   border: 1px solid var(--theme-list-item-separator-color);
-  border-radius: 4px;
+  border-radius: var(--material-you-code-block-radius, 4px);
   overflow: hidden;
 }
 

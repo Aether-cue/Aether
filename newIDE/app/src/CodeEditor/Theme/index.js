@@ -9,6 +9,7 @@ import GitHub from './GitHub';
 import NordDark from './NordDark';
 import OneDark from './OneDark';
 import RosePine from './RosePine';
+import MaterialYou from './MaterialYou';
 
 type CodeEditorTheme = {|
   name: string,
@@ -44,3 +45,24 @@ const themes: Array<CodeEditorTheme> = [
 ];
 
 export const getAllThemes = (): Array<CodeEditorTheme> => themes;
+
+// The web-only UI theme is authoritative while selected. Keep the previous
+// code-editor preference untouched so changing back restores it immediately.
+export const getEffectiveCodeEditorThemeName = ({
+  isWebApp,
+  uiThemeName,
+  codeEditorThemeName,
+}: {|
+  isWebApp: boolean,
+  uiThemeName: string,
+  codeEditorThemeName: string,
+|}): string =>
+  isWebApp && uiThemeName === 'Material You'
+    ? MaterialYou.themeName
+    : codeEditorThemeName;
+
+export const getThemesForRegistration = (
+  isWebApp: boolean
+): Array<CodeEditorTheme> => (isWebApp ? [...themes, MaterialYou] : themes);
+
+export const materialYouCodeEditorTheme = MaterialYou;

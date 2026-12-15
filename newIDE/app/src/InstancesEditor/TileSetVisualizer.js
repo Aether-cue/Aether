@@ -41,10 +41,9 @@ const styles = {
   icon: { fontSize: 18 },
   tooltipContent: {
     position: 'absolute',
-    // Outside of theme.
-    background: 'white',
-    border: '1px solid black',
-    color: 'black',
+    background: 'var(--material-you-tile-tooltip-background, white)',
+    border: '1px solid var(--material-you-tile-tooltip-border, black)',
+    color: 'var(--material-you-tile-tooltip-color, black)',
     padding: '1px 3px',
   },
 };

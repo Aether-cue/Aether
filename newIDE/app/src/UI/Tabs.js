@@ -8,15 +8,15 @@ import GDevelopThemeContext from './Theme/GDevelopThemeContext';
 
 const styles = {
   tabs: {
-    borderTopLeftRadius: 5,
-    borderTopRightRadius: 5,
+    borderTopLeftRadius: 'var(--material-you-tab-radius, 5px)',
+    borderTopRightRadius: 'var(--material-you-tab-radius, 5px)',
   },
   tab: {
     flexGrow: 1, // Ensure the tab is taking space depending on its text length.
   },
   selectedTab: {
-    borderTopLeftRadius: 5,
-    borderTopRightRadius: 5,
+    borderTopLeftRadius: 'var(--material-you-tab-radius, 5px)',
+    borderTopRightRadius: 'var(--material-you-tab-radius, 5px)',
   },
   tabIndicator: {
     height: 3,

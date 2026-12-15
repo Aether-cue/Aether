@@ -1,6 +1,7 @@
 // @flow
 import { setupAutocompletions } from './LocalCodeEditorAutocompletions';
-import { getAllThemes } from './Theme';
+import { getThemesForRegistration } from './Theme';
+import Window from '../Utils/Window';
 
 // Track which Monaco instances have been initialized.
 // A WeakSet works naturally with separate Monaco instances
@@ -10,7 +11,7 @@ const initializedMonacoInstances: WeakSet<any> = new WeakSet();
 
 /** Register custom themes. Safe to call multiple times per instance. */
 export const registerThemes = (monaco: any) => {
-  getAllThemes().forEach(codeEditorTheme => {
+  getThemesForRegistration(Window.isInWebApp()).forEach(codeEditorTheme => {
     // Builtin themes don't have themeData, don't redefine them.
     if (codeEditorTheme.themeData) {
       try {

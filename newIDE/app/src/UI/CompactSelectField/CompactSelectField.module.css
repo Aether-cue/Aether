@@ -168,3 +168,22 @@ svg.optionIcon {
 .container.disabled .optionIcon {
   color: var(--theme-text-field-disabled-color);
 }
+
+/* Material You keeps the existing compact geometry while allowing theme-specific shape and focus treatment. */
+:global(.MaterialYouTheme) .compactSelectField {
+  border-radius: var(--material-you-control-radius, 4px);
+}
+
+:global(.MaterialYouTheme) .compactSelectField::before {
+  border-radius: var(--material-you-control-radius, 4px);
+}
+
+:global(.MaterialYouTheme)
+  .container:not(.disabled):not(.errored):focus-within
+  .compactSelectField {
+  box-shadow: 0 0 0 2px var(--theme-hover-background-color);
+}
+
+:global(.MaterialYouTheme) .arrowContainer {
+  border-radius: var(--material-you-control-radius, 4px);
+}

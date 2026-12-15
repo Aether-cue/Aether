@@ -94,3 +94,18 @@
   -webkit-appearance: none;
   margin: 0;
 }
+
+/* Material You keeps the existing compact geometry while allowing theme-specific shape and focus treatment. */
+:global(.MaterialYouTheme) .compactTextAreaField {
+  border-radius: var(--material-you-control-radius, 4px);
+}
+
+:global(.MaterialYouTheme) .compactTextAreaField::before {
+  border-radius: var(--material-you-control-radius, 4px);
+}
+
+:global(.MaterialYouTheme)
+  .container:not(.disabled):not(.errored):focus-within
+  .compactTextAreaField {
+  box-shadow: 0 0 0 2px var(--theme-hover-background-color);
+}

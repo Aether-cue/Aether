@@ -19,6 +19,9 @@ describe('theme registry', () => {
     expect(materialYouTheme.gdevelopTheme.palette.type).toBe('light');
     expect(materialYouTheme.gdevelopTheme.palette.primary).toBe('#6750A4');
     expect(materialYouTheme.muiThemeOptions.shape.borderRadius).toBe(16);
+    expect(materialYouTheme.muiThemeOptions.palette.common.black).toBe(
+      '#000000'
+    );
   });
 
   it('does not expose Material You in the desktop app', () => {
