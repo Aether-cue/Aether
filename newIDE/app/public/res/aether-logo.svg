@@ -75,9 +75,6 @@
     </linearGradient>
   </defs>
 
-  <!-- Background -->
-  <rect width="1344" height="756" fill="#000000"/>
-
   <!-- Cloud Silhouette with Glow -->
   <g filter="url(#softGlow)">
     <path d="M 225 492

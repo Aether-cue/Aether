@@ -47,7 +47,6 @@ const styles = {
     width: '100%',
     aspectRatio: '16 / 9',
     objectFit: 'contain',
-    backgroundColor: '#000',
   },
 };
 
