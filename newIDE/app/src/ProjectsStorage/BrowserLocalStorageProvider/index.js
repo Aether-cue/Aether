@@ -64,20 +64,25 @@ export const importBrowserLocalProjectArchive = async (
   if (
     !archiveContent.content ||
     typeof archiveContent.content !== 'object' ||
-    Array.isArray(archiveContent.content)
+    Array.isArray(archiveContent.content) ||
+    !archiveContent.content.properties ||
+    typeof archiveContent.content.properties !== 'object' ||
+    Array.isArray(archiveContent.content.properties)
   ) {
     throw new Error('The ZIP file does not contain a GDevelop project.');
   }
   const projectContent: any = archiveContent.content;
+  const projectProperties = projectContent.properties;
   const id = makeProjectId();
   const fallbackName = file.name.replace(/\.zip$/i, '') || 'Imported project';
   const name =
-    typeof projectContent.name === 'string' && projectContent.name.trim()
-      ? projectContent.name
+    typeof projectProperties.name === 'string' && projectProperties.name.trim()
+      ? projectProperties.name.trim()
       : fallbackName;
   const gameId =
-    typeof projectContent.projectUuid === 'string'
-      ? projectContent.projectUuid
+    typeof projectProperties.projectUuid === 'string' &&
+    projectProperties.projectUuid.trim()
+      ? projectProperties.projectUuid
       : id;
   const storedProject = createStoredBrowserLocalProject({
     id,
