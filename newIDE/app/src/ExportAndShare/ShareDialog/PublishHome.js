@@ -69,11 +69,30 @@ const styles = {
     width: 24,
     height: 24,
   },
+  buildaIconBackground: {
+    width: 28,
+    height: 28,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#111111',
+    borderRadius: 6,
+  },
+  buildaIcon: {
+    width: 22,
+    height: 22,
+  },
   highlightedTag: {
     padding: '2px 6px',
     borderRadius: 4,
   },
 };
+
+const BuildaGameIcon = () => (
+  <div style={styles.buildaIconBackground} aria-hidden="true">
+    <img src="res/builda-game.svg" alt="" style={styles.buildaIcon} />
+  </div>
+);
 
 const getSectionLabel = ({ section }: {| section: ExporterSection |}) => {
   switch (section) {
@@ -182,7 +201,7 @@ const SectionLine = ({
 }: {|
   icon: React.Node,
   label: React.Node,
-  onClick: () => void,
+  onClick?: () => void,
   description: React.Node,
   disabled?: boolean,
   small?: boolean,
@@ -197,15 +216,18 @@ const SectionLine = ({
       onClick={onClick}
       focusRipple
       elevation={2}
-      style={styles.buttonBase}
+      style={{
+        ...styles.buttonBase,
+        ...(!onClick ? { opacity: 1 } : {}),
+      }}
       classes={classes}
       tabIndex={0}
       onKeyPress={(event: SyntheticKeyboardEvent<HTMLLIElement>): void => {
-        if (shouldValidate(event)) {
+        if (onClick && shouldValidate(event)) {
           onClick();
         }
       }}
-      disabled={disabled}
+      disabled={disabled || !onClick}
       id={id}
     >
       <ResponsiveLineStackLayout
@@ -387,25 +409,40 @@ const PublishHome = ({
       )}
       {!chosenSection && (
         <ColumnStackLayout noMargin>
-          <SectionLine
-            label={<Trans>gd.games</Trans>}
-            icon={getSubSectionIcon('browser', 'online')}
-            description={<Trans>Generate a shareable link to your game.</Trans>}
-            onClick={() => {
-              setHasSkippedSubSectionSelection(true);
-              onChooseSection('browser');
-              onChooseSubSection('online');
-            }}
-            highlighted
-            disabled={!isOnline}
-            id="publish-gd-games"
-          />
+          {browserApp ? (
+            <SectionLine
+              label="Builda.game"
+              icon={<BuildaGameIcon />}
+              description={<ComingSoonLabel />}
+              id="publish-builda-game"
+            />
+          ) : (
+            <SectionLine
+              label={<Trans>gd.games</Trans>}
+              icon={getSubSectionIcon('browser', 'online')}
+              description={
+                <Trans>Generate a shareable link to your game.</Trans>
+              }
+              onClick={() => {
+                setHasSkippedSubSectionSelection(true);
+                onChooseSection('browser');
+                onChooseSubSection('online');
+              }}
+              highlighted
+              disabled={!isOnline}
+              id="publish-gd-games"
+            />
+          )}
           {!showOnlineWebExporterOnly && (
             <SectionLine
               label={getSectionLabel({ section: 'browser' })}
               icon={getSectionIcon({ section: 'browser' })}
               description={
-                <Trans>Gaming portals (Itch.io, Poki, CrazyGames...)</Trans>
+                browserApp ? (
+                  <Trans>HTML5</Trans>
+                ) : (
+                  <Trans>Gaming portals (Itch.io, Poki, CrazyGames...)</Trans>
+                )
               }
               onClick={() => onChooseSection('browser')}
               disabled={allExportersRequireOnline && !isOnline}
@@ -417,7 +454,11 @@ const PublishHome = ({
               label={getSectionLabel({ section: 'desktop' })}
               icon={getSectionIcon({ section: 'desktop' })}
               description={
-                <Trans>Windows, MacOS, Linux (Steam, MS Store...)</Trans>
+                browserApp ? (
+                  <ComingSoonLabel />
+                ) : (
+                  <Trans>Windows, MacOS, Linux (Steam, MS Store...)</Trans>
+                )
               }
               onClick={() => onChooseSection('desktop')}
               disabled={allExportersRequireOnline && !isOnline}
@@ -428,7 +469,13 @@ const PublishHome = ({
             <SectionLine
               label={getSectionLabel({ section: 'android' })}
               icon={getSectionIcon({ section: 'android' })}
-              description={<Trans>Google Play (or other stores)</Trans>}
+              description={
+                browserApp ? (
+                  <ComingSoonLabel />
+                ) : (
+                  <Trans>Google Play (or other stores)</Trans>
+                )
+              }
               onClick={() => onChooseSection('android')}
               disabled={allExportersRequireOnline && !isOnline}
               id="publish-mobile"
@@ -438,7 +485,13 @@ const PublishHome = ({
             <SectionLine
               label={getSectionLabel({ section: 'ios' })}
               icon={getSectionIcon({ section: 'ios' })}
-              description={<Trans>Apple App Store</Trans>}
+              description={
+                browserApp ? (
+                  <ComingSoonLabel />
+                ) : (
+                  <Trans>Apple App Store</Trans>
+                )
+              }
               onClick={() => onChooseSection('ios')}
               disabled={allExportersRequireOnline && !isOnline}
               id="publish-mobile-ios"
@@ -448,16 +501,30 @@ const PublishHome = ({
       )}
       {chosenSection === 'browser' && !chosenSubSection && (
         <ColumnStackLayout noMargin>
-          <SectionLine
-            label={<Trans>gd.games</Trans>}
-            icon={getSubSectionIcon('browser', 'online')}
-            description={<Trans>Generate a shareable link to your game.</Trans>}
-            onClick={() => onChooseSubSection('online')}
-            highlighted
-            disabled={!isOnline}
-            id="publish-gd-games"
-          />
-          {!showOnlineWebExporterOnly && (
+          {browserApp && (
+            <SectionLine
+              label={<Trans>HTML5</Trans>}
+              icon={getSubSectionIcon('browser', 'offline')}
+              description={<Trans>Export an HTML5 game.</Trans>}
+              onClick={() => onChooseSubSection('offline')}
+              disabled={allExportersRequireOnline && !isOnline}
+              id="publish-browser-html5"
+            />
+          )}
+          {!browserApp && (
+            <SectionLine
+              label={<Trans>gd.games</Trans>}
+              icon={getSubSectionIcon('browser', 'online')}
+              description={
+                <Trans>Generate a shareable link to your game.</Trans>
+              }
+              onClick={() => onChooseSubSection('online')}
+              highlighted
+              disabled={!isOnline}
+              id="publish-gd-games"
+            />
+          )}
+          {!browserApp && !showOnlineWebExporterOnly && (
             <SectionLine
               label={<Trans>HTML5 (external websites)</Trans>}
               icon={getSubSectionIcon('browser', 'offline')}
@@ -467,7 +534,7 @@ const PublishHome = ({
               id="publish-external-websites"
             />
           )}
-          {!showOnlineWebExporterOnly && (
+          {!browserApp && !showOnlineWebExporterOnly && (
             <SectionLine
               label={<Trans>Facebook Games</Trans>}
               icon={getSubSectionIcon('browser', 'facebook')}
