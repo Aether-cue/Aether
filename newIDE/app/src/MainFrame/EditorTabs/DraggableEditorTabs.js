@@ -13,6 +13,8 @@ import {
 import { useResponsiveWindowSize } from '../../UI/Responsive/ResponsiveWindowMeasurer';
 import useOnResize from '../../Utils/UseOnResize';
 import useForceUpdate from '../../Utils/UseForceUpdate';
+import Window from '../../Utils/Window';
+import { getMinimumTabMaxWidth } from './GetMinimumTabMaxWidth';
 
 const DragSourceAndDropTarget = makeDragSourceAndDropTarget<EditorTab>(
   'draggable-closable-tab',
@@ -109,7 +111,10 @@ export function DraggableEditorTabs({
           // Maximum width of a tab is the width so that all tabs can fit it,
           // unless on a small screen, where we want to avoid compressing tabs too much
           // (and encourage scrolling instead).
-          const minimumMaxWidth = windowSize === 'small' ? 100 : 80;
+          const minimumMaxWidth = getMinimumTabMaxWidth(
+            windowSize === 'small',
+            Window.isInWebApp()
+          );
           const maxWidth = Math.max(
             minimumMaxWidth,
             // The home tab is special because it's just an icon.

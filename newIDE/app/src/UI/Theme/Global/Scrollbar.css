@@ -63,6 +63,24 @@
   background-color: #8d8d8d;
 }
 
+/* The web editor can have more controls than fit on a phone. Keep the
+   scrollbar visible so the horizontal swipe is discoverable. Desktop keeps
+   the existing almost-invisible scrollbar. */
+@media (max-width: 599px), (max-height: 499px) {
+  .almost-invisible-scrollbar.web-mobile-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #a8a8a8 rgba(0, 0, 0, 0.15);
+  }
+
+  .almost-invisible-scrollbar.web-mobile-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #a8a8a8;
+  }
+
+  .almost-invisible-scrollbar.web-mobile-scrollbar::-webkit-scrollbar-track {
+    background-color: rgba(0, 0, 0, 0.15);
+  }
+}
+
 /* Manually handled scrollbar for canvas */
 body {
   --canvas-scrollbar-border-radius: 4px;

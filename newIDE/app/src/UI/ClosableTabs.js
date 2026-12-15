@@ -10,6 +10,7 @@ import GDevelopThemeContext from './Theme/GDevelopThemeContext';
 import { dataObjectToProps, type HTMLDataset } from '../Utils/HTMLDataset';
 import Cross from './CustomSvgIcons/Cross';
 import useForceUpdate from '../Utils/UseForceUpdate';
+import Window from '../Utils/Window';
 
 const WINDOW_NON_DRAGGABLE_PART_CLASS_NAME = 'title-bar-non-draggable-part';
 
@@ -90,14 +91,16 @@ export const ClosableTabs = ({
 }: ClosableTabsProps): React.MixedElement => {
   const forceUpdate = useForceUpdate();
   const containerRef = React.useRef<?HTMLDivElement>(null);
+  const isWebApp = Window.isInWebApp();
   const tabItemContainerStyle = {
     maxWidth: '100%', // Tabs should take all width
     flex: 1,
     display: hideLabels ? 'none' : 'flex',
     flexWrap: 'nowrap', // Single line of tab...
-    overflowX: 'overlay', // ...scroll horizontally if needed
+    overflowX: isWebApp ? 'auto' : 'overlay', // ...scroll horizontally if needed
     overflowY: 'hidden', // ...never scroll vertically (useful on Safari)
     marginTop: 7, // Chosen to align with the size of controls in the titlebar.
+    ...(isWebApp ? { minWidth: 0, WebkitOverflowScrolling: 'touch' } : {}),
   };
 
   const onScroll = React.useCallback((event: WheelEvent) => {
@@ -122,7 +125,11 @@ export const ClosableTabs = ({
   return (
     <div
       ref={containerRef}
-      className="almost-invisible-scrollbar"
+      className={
+        isWebApp
+          ? 'almost-invisible-scrollbar web-mobile-scrollbar'
+          : 'almost-invisible-scrollbar'
+      }
       style={tabItemContainerStyle}
       onWheel={onScroll}
     >

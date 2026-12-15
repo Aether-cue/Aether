@@ -1,6 +1,7 @@
 // @flow
 import * as React from 'react';
 import GDevelopThemeContext from './Theme/GDevelopThemeContext';
+import Window from '../Utils/Window';
 
 type ToolbarProps = {|
   children: React.Node,
@@ -32,11 +33,23 @@ export const Toolbar: React.ComponentType<ToolbarProps> = React.memo<ToolbarProp
     hidden,
   }: ToolbarProps) => {
     const gdevelopTheme = React.useContext(GDevelopThemeContext);
+    const isWebApp = Window.isInWebApp();
     return (
       <div
-        className="almost-invisible-scrollbar"
+        className={
+          isWebApp
+            ? 'almost-invisible-scrollbar web-mobile-scrollbar'
+            : 'almost-invisible-scrollbar'
+        }
         style={{
           ...styles.toolbar,
+          ...(isWebApp
+            ? {
+                minWidth: 0,
+                overflowX: 'auto',
+                WebkitOverflowScrolling: 'touch',
+              }
+            : {}),
           backgroundColor: gdevelopTheme.toolbar.backgroundColor,
           height,
           borderBottom: borderBottomColor

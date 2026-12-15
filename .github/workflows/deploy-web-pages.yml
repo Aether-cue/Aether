@@ -53,8 +53,8 @@ jobs:
         run: npm install --no-audit --no-fund
         working-directory: newIDE/app
 
-      - name: Test home navigation tabs
-        run: npm test -- --watchAll=false --runInBand --runTestsByPath src/MainFrame/EditorContainers/HomePage/HomePageMenu.spec.js src/AssetStore/AssetStoreUtils.spec.js src/ExportAndShare/BrowserExporters/BrowserSWPreviewLauncher/BrowserSWPreviewIndexedDB.spec.js src/GameEngineFinder/BrowserS3GDJSFinder.spec.js src/Utils/GDevelopServices/Extension.spec.js
+      - name: Test web navigation, catalogs and preview
+        run: npm test -- --watchAll=false --runInBand --runTestsByPath src/MainFrame/EditorContainers/HomePage/HomePageMenu.spec.js src/AssetStore/AssetStoreUtils.spec.js src/ExportAndShare/BrowserExporters/BrowserSWPreviewLauncher/BrowserSWPreviewIndexedDB.spec.js src/GameEngineFinder/BrowserS3GDJSFinder.spec.js src/Utils/GDevelopServices/Extension.spec.js src/UI/WebMobileScrolling.spec.js
         working-directory: newIDE/app
 
       - name: Test service worker navigation scope
