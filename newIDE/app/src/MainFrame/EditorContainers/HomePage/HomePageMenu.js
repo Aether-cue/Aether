@@ -23,8 +23,8 @@ import {
 import AuthenticatedUserContext from '../../../Profile/AuthenticatedUserContext';
 import { isNativeMobileApp } from '../../../Utils/Platform';
 import Window from '../../../Utils/Window';
-const AETHER_COMPILER_DOWNLOAD_URL =
-  'https://github.com/Aether-cue/Aether/releases/latest/download/Aether-Compiler-Setup.exe';
+const AETHER_DOWNLOADS_PAGE_URL =
+  'https://aether-cue.github.io/Aether/download.html';
 
 export const styles = {
   // Ensure it's always interactive, even when another iframe disable pointer events.
@@ -183,7 +183,7 @@ export const HomePageMenu = ({
             id: 'download-aether-compiler',
             onClick: () => {
               setIsHomePageMenuDrawerOpen(false);
-              Window.openExternalURL(AETHER_COMPILER_DOWNLOAD_URL);
+              Window.openExternalURL(AETHER_DOWNLOADS_PAGE_URL);
             },
             getIcon: ({ color, fontSize }) => (
               <Download fontSize={fontSize} color={color} />

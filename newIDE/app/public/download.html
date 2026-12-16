@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f1ff" />
+    <meta
+      name="description"
+      content="Descarga Aether Compiler para Windows o instala Aether como aplicación web."
+    />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="aether-favicon-32x32.png" sizes="32x32" />
+    <title>Descargas de Aether</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #241f2d;
+        --muted: #5f5969;
+        --surface: #fff;
+        --surface-soft: #f6f1ff;
+        --primary: #6750a4;
+        --primary-dark: #4f378a;
+        --outline: #ddd5ea;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 28px 18px;
+        background:
+          radial-gradient(circle at 12% 12%, #e9ddff 0, transparent 36rem),
+          linear-gradient(145deg, #fbfaff, #f2eff8);
+        color: var(--ink);
+        font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      main { width: min(100%, 880px); margin: 0 auto; }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        margin: 0 auto 48px;
+      }
+      .brand { display: inline-flex; align-items: center; color: inherit; text-decoration: none; }
+      .brand img { width: 154px; height: 52px; object-fit: contain; }
+      .back-link { color: var(--primary-dark); font-weight: 650; text-decoration: none; }
+      .back-link:hover, .back-link:focus-visible { text-decoration: underline; }
+      .intro { margin-bottom: 28px; }
+      .eyebrow {
+        margin: 0 0 8px;
+        color: var(--primary-dark);
+        font-size: .82rem;
+        font-weight: 750;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+      }
+      h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.1; letter-spacing: -.035em; }
+      .lead { max-width: 670px; margin: 14px 0 0; color: var(--muted); font-size: 1.08rem; }
+      .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .card {
+        display: flex;
+        min-height: 318px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 26px;
+        border: 1px solid var(--outline);
+        border-radius: 28px;
+        background: var(--surface);
+        background: color-mix(in srgb, var(--surface) 92%, transparent);
+        box-shadow: 0 12px 34px rgb(55 39 82 / 7%);
+      }
+      .card h2 { margin: 14px 0 6px; font-size: 1.35rem; line-height: 1.25; }
+      .card p { margin: 0 0 20px; color: var(--muted); }
+      .icon {
+        display: grid;
+        width: 50px;
+        height: 50px;
+        place-items: center;
+        border-radius: 17px;
+        background: var(--surface-soft);
+        color: var(--primary-dark);
+        font-size: 1.45rem;
+      }
+      .meta { display: block; margin-top: -10px; margin-bottom: 22px; color: var(--muted); font-size: .9rem; }
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        padding: 11px 18px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--primary);
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background .15s ease, transform .15s ease;
+      }
+      .button:hover { background: var(--primary-dark); transform: translateY(-1px); }
+      .button:focus-visible, a:focus-visible { outline: 3px solid #aa91ec; outline-offset: 3px; }
+      .button.secondary { border: 1px solid var(--outline); background: #fff; color: var(--primary-dark); }
+      .button.secondary:hover { background: var(--surface-soft); }
+      .download-button { margin-top: auto; }
+      .install-actions { display: grid; width: 100%; gap: 10px; margin-top: auto; }
+      .install-note { min-height: 3em; margin: 12px 0 0 !important; font-size: .9rem; }
+      footer { margin-top: 28px; color: var(--muted); font-size: .92rem; }
+      @media (max-width: 640px) {
+        body { padding: 18px 14px 28px; }
+        .topbar { margin-bottom: 34px; }
+        .brand img { width: 124px; height: 44px; }
+        .cards { grid-template-columns: 1fr; }
+        .card { min-height: 0; padding: 22px; }
+        .card .button { width: 100%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="topbar">
+        <a class="brand" href="index.html" aria-label="Aether, volver al editor">
+          <img src="res/aether-logo.svg" alt="Aether" />
+        </a>
+        <a class="back-link" href="index.html">Volver a Aether</a>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Aether · Descargas</p>
+        <h1 id="page-title">Elige cómo quieres usar Aether</h1>
+        <p class="lead">Instala el compilador para Windows o añade el editor web a tus aplicaciones.</p>
+      </section>
+
+      <section class="cards" aria-label="Opciones de Aether">
+        <article class="card">
+          <span class="icon" aria-hidden="true">↓</span>
+          <h2>Aether Compiler para Windows</h2>
+          <p>Exporta proyectos a HTML5 desde una aplicación independiente. La integración con Builda es opcional.</p>
+          <span class="meta">Windows x64 · Versión 0.1.0</span>
+          <a class="button download-button" href="https://github.com/Aether-cue/Aether/releases/latest/download/Aether-Compiler-Setup.exe">Descargar instalador</a>
+        </article>
+
+        <article class="card">
+          <span class="icon" aria-hidden="true">▣</span>
+          <h2>Aether como app web</h2>
+          <p>Instala Aether desde el navegador para abrirlo como aplicación y tenerlo a mano en tu dispositivo.</p>
+          <div class="install-actions">
+            <button class="button" id="install-web-app" type="button">Instalar Aether como app web</button>
+            <a class="button secondary" href="index.html">Abrir Aether Web</a>
+          </div>
+          <p class="install-note" id="install-status" role="status" aria-live="polite">Si no aparece la instalación, usa “Instalar aplicación” en el menú del navegador. En iPhone o iPad: Compartir → Añadir a pantalla de inicio.</p>
+        </article>
+      </section>
+
+      <footer>El editor web de Aether también se puede usar directamente desde el navegador, sin instalar el compilador.</footer>
+    </main>
+    <script>
+      (function() {
+        var installButton = document.getElementById('install-web-app');
+        var installStatus = document.getElementById('install-status');
+        var deferredPrompt = null;
+
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('service-worker.js').catch(function() {});
+        }
+
+        window.addEventListener('beforeinstallprompt', function(event) {
+          event.preventDefault();
+          deferredPrompt = event;
+          installStatus.textContent = 'Tu navegador puede instalar Aether directamente desde aquí.';
+        });
+
+        installButton.addEventListener('click', async function() {
+          if (!deferredPrompt) {
+            installStatus.textContent = 'Este navegador no mostró el diálogo directo. Abre Aether Web y usa “Instalar aplicación” en el menú; en iPhone o iPad, elige Compartir → Añadir a pantalla de inicio.';
+            return;
+          }
+
+          deferredPrompt.prompt();
+          var choice = await deferredPrompt.userChoice;
+          installStatus.textContent = choice.outcome === 'accepted'
+            ? 'Aether se está instalando en tu dispositivo.'
+            : 'Puedes instalar Aether después desde el menú del navegador.';
+          deferredPrompt = null;
+        });
+
+        window.addEventListener('appinstalled', function() {
+          installStatus.textContent = 'Aether quedó instalada como app web.';
+          installButton.disabled = true;
+        });
+      })();
+    </script>
+  </body>
+</html>
