@@ -5,6 +5,7 @@ import { browserOnlineCordovaIosExportPipeline } from './BrowserOnlineCordovaIos
 import { browserOnlineElectronExportPipeline } from './BrowserOnlineElectronExport';
 import { browserOnlineWebExportPipeline } from './BrowserOnlineWebExport';
 import { browserHTML5ExportPipeline } from './BrowserHTML5Export';
+import { browserBuildaHTML5ExportPipeline } from './BuildaHTML5Export';
 import { browserCordovaExportPipeline } from './BrowserCordovaExport';
 import { browserElectronExportPipeline } from './BrowserElectronExport';
 import { browserFacebookInstantGamesExportPipeline } from './BrowserFacebookInstantGamesExport';
@@ -56,6 +57,14 @@ export const browserManualExporters: Array<Exporter> = [
   {
     ...html5Exporter,
     exportPipeline: browserHTML5ExportPipeline,
+  },
+  // $FlowFixMe[incompatible-type]
+  {
+    ...html5Exporter,
+    key: 'buildaexport',
+    tabName: 'Builda.game',
+    name: 'Builda.game',
+    exportPipeline: browserBuildaHTML5ExportPipeline,
   },
   // $FlowFixMe[incompatible-type]
   {

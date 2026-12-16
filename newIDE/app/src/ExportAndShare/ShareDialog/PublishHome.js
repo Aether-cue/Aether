@@ -413,7 +413,13 @@ const PublishHome = ({
             <SectionLine
               label="Builda.game"
               icon={<BuildaGameIcon />}
-              description={<ComingSoonLabel />}
+              description={
+                <Trans>Prepare an HTML5 game package for Builda.</Trans>
+              }
+              onClick={() => {
+                onChooseSection('browser');
+                onChooseSubSection('builda');
+              }}
               id="publish-builda-game"
             />
           ) : (
