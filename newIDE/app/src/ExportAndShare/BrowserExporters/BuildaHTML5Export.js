@@ -7,8 +7,6 @@ import RaisedButton from '../../UI/RaisedButton';
 import Text from '../../UI/Text';
 import Checkbox from '../../UI/Checkbox';
 import TextField from '../../UI/TextField';
-import FlatButton from '../../UI/FlatButton';
-import Window from '../../Utils/Window';
 import {
   BlobDownloadUrlHolder,
   openBlobDownloadUrl,
@@ -21,7 +19,7 @@ import {
   type HeaderProps,
 } from '../ExportPipeline.flow';
 import { adaptBuildaExportFiles } from './BuildaHTML5ExportUtils';
-import { createBuildaPublisherKit } from './BuildaPublishKit';
+import { createBuildaAgentPackage } from './BuildaAgentPackage';
 
 type ExportState = {|
   gameTitle: string,
@@ -87,7 +85,7 @@ const BuildaExportHeader = ({
           }))
         }
         floatingLabelText={<Trans>Game name for Builda</Trans>}
-        helperMarkdownText="This title is used for the Builda draft. The publishing kit will let you sign in with the Builda CLI."
+        helperMarkdownText="This title is included in the agent guide for the Builda draft."
         required
         fullWidth
         maxLength={100}
@@ -186,26 +184,28 @@ const BuildaDoneFooter = ({
   compressionOutput: Blob,
   exportState: ExportState,
 |}): React.Node => {
-  const [publishKitBlob, setPublishKitBlob] = React.useState<?Blob>(null);
-  const [publishKitError, setPublishKitError] = React.useState<?string>(null);
+  const [agentPackageBlob, setAgentPackageBlob] = React.useState<?Blob>(null);
+  const [agentPackageError, setAgentPackageError] = React.useState<?string>(
+    null
+  );
 
   React.useEffect(
     () => {
       let cancelled = false;
-      setPublishKitBlob(null);
-      setPublishKitError(null);
-      createBuildaPublisherKit(
+      setAgentPackageBlob(null);
+      setAgentPackageError(null);
+      createBuildaAgentPackage(
         compressionOutput,
         exportState.gameTitle,
         exportState.cloudVariableNames
       )
         .then(blob => {
-          if (!cancelled) setPublishKitBlob(blob);
+          if (!cancelled) setAgentPackageBlob(blob);
         })
         .catch(error => {
-          console.error('Could not create the Builda publishing kit:', error);
+          console.error('Could not create the Builda agent package:', error);
           if (!cancelled) {
-            setPublishKitError(
+            setAgentPackageError(
               error && error.message ? error.message : String(error)
             );
           }
@@ -220,66 +220,54 @@ const BuildaDoneFooter = ({
   return (
     <Column noMargin alignItems="center">
       <Text size="block-title" align="center">
-        <Trans>Your Builda package is ready.</Trans>
+        <Trans>Your Builda agent package is ready.</Trans>
       </Text>
       <Text align="center">
         <Trans>
-          Download the HTML5 game ZIP or the separate publishing kit. The kit
-          includes a Windows `.bat` and an agent guide; only its inner
-          `builda-game.zip` is sent to Builda.
+          Download one ZIP containing the HTML5 game ZIP and an agent guide with
+          the game name, selected global variables, and Builda sign-in and draft
+          publishing instructions.
         </Trans>
       </Text>
       <Spacer />
       <Line justifyContent="center">
-        <BlobDownloadUrlHolder blob={compressionOutput}>
-          {blobDownloadUrl => (
-            <RaisedButton
-              primary
-              onClick={() =>
-                openBlobDownloadUrl(blobDownloadUrl, 'builda-game.zip')
-              }
-              label={<Trans>Download Builda game ZIP</Trans>}
-            />
-          )}
-        </BlobDownloadUrlHolder>
-        {publishKitBlob ? (
-          <BlobDownloadUrlHolder blob={publishKitBlob}>
-            {blobDownloadUrl => (
+        {agentPackageBlob ? (
+          <BlobDownloadUrlHolder blob={agentPackageBlob}>
+            {downloadUrl => (
               <RaisedButton
+                primary
                 onClick={() =>
-                  openBlobDownloadUrl(blobDownloadUrl, 'builda-publish-kit.zip')
+                  openBlobDownloadUrl(downloadUrl, 'builda-agent-package.zip')
                 }
-                label={<Trans>Download CLI publishing kit</Trans>}
+                label={<Trans>Download package for AI agent (ZIP + MD)</Trans>}
               />
             )}
           </BlobDownloadUrlHolder>
         ) : (
           <RaisedButton
+            primary
             disabled
             onClick={() => undefined}
             label={
-              publishKitError ? (
-                <Trans>Publishing kit could not be prepared</Trans>
+              agentPackageError ? (
+                <Trans>Agent package could not be prepared</Trans>
               ) : (
-                <Trans>Preparing publishing kit...</Trans>
+                <Trans>Preparing the agent package...</Trans>
               )
             }
           />
         )}
       </Line>
-      {publishKitError && (
-        <AlertMessage kind="error">{publishKitError}</AlertMessage>
+      {agentPackageError && (
+        <AlertMessage kind="error">{agentPackageError}</AlertMessage>
       )}
       <Text align="center" size="body2" color="secondary">
         <Trans>
-          The `.bat` runs the Builda CLI check, sign-in, and draft sync. It does
-          not submit a public release.
+          Give this ZIP to an AI agent. The agent follows the included guide to
+          sign in to Builda and create or update a draft; it does not publish
+          the game publicly.
         </Trans>
       </Text>
-      <FlatButton
-        label={<Trans>Open Builda upload page</Trans>}
-        onClick={() => Window.openExternalURL('https://builda.game/upload')}
-      />
       <AlertMessage kind="info">
         <Trans>
           Builda saves only the selected global variables per player, with a 32

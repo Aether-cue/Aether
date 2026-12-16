@@ -5,7 +5,7 @@ import {
   adaptBuildaHtml,
   createBuildaPersistenceScript,
 } from './BuildaHTML5ExportUtils';
-import { getBuildaPublisherKitTextFiles } from './BuildaPublishKit';
+import { getBuildaAgentPackageFiles } from './BuildaAgentPackage';
 
 const runtimeHtml = `<!doctype html>
 <html>
@@ -240,30 +240,42 @@ describe('Builda global-variable persistence adapter', () => {
   });
 });
 
-describe('Builda CLI publishing kit', () => {
-  test('keeps the `.bat` and agent guide outside the H5 ZIP and requires CLI auth', () => {
-    const files = getBuildaPublisherKitTextFiles('Aether Demo', ['score']);
-    const batchFile = files.find(file => file.filePath.endsWith('.bat'));
-    const guideFile = files.find(file => file.filePath.endsWith('.md'));
-
-    expect(files.map(file => file.filePath)).toEqual([
-      '/builda-publish-kit/publish-builda.bat',
-      '/builda-publish-kit/BUILD_WITH_AGENT.md',
-      '/builda-publish-kit/builda-game-name.txt',
-    ]);
-    expect(batchFile.text).toContain('builda.cmd" auth');
-    expect(batchFile.text).toContain('builda.cmd" publish "%GAME_ZIP%"');
-    expect(batchFile.text).toContain('$manifest.title = $title');
-    expect(batchFile.text).not.toContain('builda.cmd" submit');
-    expect(guideFile.text).toContain('Aether Demo');
-    expect(guideFile.text).toContain('`score`');
-    expect(guideFile.text).toContain('coincidencia exacta');
-    expect(guideFile.text).toContain('restaura esa variable del juego');
-    expect(guideFile.text).toContain(
-      'Procedimiento que debe repetir un agente de IA'
+describe('Builda agent package', () => {
+  test('bundles the HTML5 game ZIP and agent guide without scripts or CLI kit files', () => {
+    const gameZip = { content: 'HTML5 package' };
+    const { blobFiles, textFiles } = getBuildaAgentPackageFiles(
+      gameZip,
+      'Aether Demo',
+      ['score']
     );
-    expect(guideFile.text).toContain('builda auth');
-    expect(guideFile.text).toContain('no lo publica para jugadores');
-    expect(files[2].text).toBe('Aether Demo\r\n');
+    const guide = textFiles[0].text;
+
+    expect(blobFiles.map(file => file.filePath)).toEqual([
+      '/builda-agent-package/builda-game.zip',
+    ]);
+    expect(blobFiles[0].blob).toBe(gameZip);
+    expect(textFiles.map(file => file.filePath)).toEqual([
+      '/builda-agent-package/BUILD_WITH_AGENT.md',
+    ]);
+    expect(guide).toContain('Aether Demo');
+    expect(guide).toContain('`score`');
+    expect(guide).toContain('coincidencia exacta');
+    expect(guide).toContain('builda auth');
+    expect(guide).toContain('builda check');
+    expect(guide).toContain('builda publish builda-game.zip');
+    expect(guide).toContain('No ejecutes `builda submit`');
+    expect(guide).not.toContain('.bat');
+    expect(guide).not.toContain('builda-game-name.txt');
+  });
+
+  test('tells the agent not to save any cloud variables when none were selected', () => {
+    const { textFiles } = getBuildaAgentPackageFiles(
+      { content: 'HTML5 package' },
+      'Aether Demo',
+      []
+    );
+
+    expect(textFiles[0].text).toContain('Ninguna.');
+    expect(textFiles[0].text).toContain('no guardar variables globales');
   });
 });

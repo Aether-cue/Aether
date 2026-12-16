@@ -24,7 +24,12 @@ import { useGameAndBuildsManager } from '../../Utils/UseGameAndBuildsManager';
 
 export type ShareTab = 'invite' | 'publish';
 export type ExporterSection = 'browser' | 'desktop' | 'android' | 'ios';
-export type ExporterSubSection = 'online' | 'offline' | 'builda' | 'facebook';
+export type ExporterSubSection =
+  | 'online'
+  | 'offline'
+  | 'builda'
+  | 'facebook'
+  | 'agent';
 export type ExporterKey =
   | 'onlinewebexport'
   | 'onlineelectronexport'
@@ -44,21 +49,28 @@ const exporterSectionMapping: {
     offline: 'webexport',
     builda: 'buildaexport',
     facebook: 'facebookinstantgamesexport',
+    agent: null,
   },
   desktop: {
     online: 'onlineelectronexport',
     offline: 'electronexport',
     facebook: null,
+    builda: null,
+    agent: null,
   },
   android: {
     online: 'onlinecordovaexport',
     offline: 'cordovaexport',
     facebook: null,
+    builda: null,
+    agent: null,
   },
   ios: {
     online: 'onlinecordovaiosexport',
     offline: 'cordovaexport',
     facebook: null,
+    builda: null,
+    agent: null,
   },
 };
 

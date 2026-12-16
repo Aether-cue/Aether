@@ -38,7 +38,7 @@ import { useResponsiveWindowSize } from '../../UI/Responsive/ResponsiveWindowMea
 import { type GameAndBuildsManager } from '../../Utils/UseGameAndBuildsManager';
 import { I18n } from '@lingui/react';
 import { type FileMetadata } from '../../ProjectsStorage';
-import ComingSoonLabel from './ComingSoonLabel';
+import AgentExport from '../AgentExport';
 
 const styles = {
   buttonBase: {
@@ -92,6 +92,18 @@ const BuildaGameIcon = () => (
   <div style={styles.buildaIconBackground} aria-hidden="true">
     <img src="res/builda-game.svg" alt="" style={styles.buildaIcon} />
   </div>
+);
+
+const ExportForAgentLabel = () => (
+  <I18n>
+    {({ i18n }) =>
+      i18n.locale.toLowerCase().startsWith('es') ? (
+        'Exportar para agente'
+      ) : (
+        <Trans>Export for agent</Trans>
+      )
+    }
+  </I18n>
 );
 
 const getSectionLabel = ({ section }: {| section: ExporterSection |}) => {
@@ -153,6 +165,8 @@ const getSubSectionIcon = (
           return <CloudDownload style={styles.icon} />;
         case 'offline':
           return <Wrench style={styles.iconSmall} />;
+        case 'agent':
+          return <CloudDownload style={styles.icon} />;
         default:
           return null;
       }
@@ -162,6 +176,8 @@ const getSubSectionIcon = (
           return <CloudDownload style={styles.icon} />;
         case 'offline':
           return <Wrench style={styles.iconSmall} />;
+        case 'agent':
+          return <CloudDownload style={styles.icon} />;
         default:
           return null;
       }
@@ -388,6 +404,8 @@ const PublishHome = ({
               <Text size="block-title">
                 {selectedExporter ? (
                   selectedExporter.name
+                ) : chosenSubSection === 'agent' ? (
+                  <ExportForAgentLabel />
                 ) : chosenSection ? (
                   getSectionLabel({
                     section: chosenSection,
@@ -459,13 +477,7 @@ const PublishHome = ({
             <SectionLine
               label={getSectionLabel({ section: 'desktop' })}
               icon={getSectionIcon({ section: 'desktop' })}
-              description={
-                browserApp ? (
-                  <ComingSoonLabel />
-                ) : (
-                  <Trans>Windows, MacOS, Linux (Steam, MS Store...)</Trans>
-                )
-              }
+              description={<Trans>Windows, MacOS, Linux</Trans>}
               onClick={() => onChooseSection('desktop')}
               disabled={allExportersRequireOnline && !isOnline}
               id="publish-desktop"
@@ -475,13 +487,7 @@ const PublishHome = ({
             <SectionLine
               label={getSectionLabel({ section: 'android' })}
               icon={getSectionIcon({ section: 'android' })}
-              description={
-                browserApp ? (
-                  <ComingSoonLabel />
-                ) : (
-                  <Trans>Google Play (or other stores)</Trans>
-                )
-              }
+              description={<Trans>Android app packages (APK or AAB)</Trans>}
               onClick={() => onChooseSection('android')}
               disabled={allExportersRequireOnline && !isOnline}
               id="publish-mobile"
@@ -491,13 +497,7 @@ const PublishHome = ({
             <SectionLine
               label={getSectionLabel({ section: 'ios' })}
               icon={getSectionIcon({ section: 'ios' })}
-              description={
-                browserApp ? (
-                  <ComingSoonLabel />
-                ) : (
-                  <Trans>Apple App Store</Trans>
-                )
-              }
+              description={<Trans>iOS development or App Store packages</Trans>}
               onClick={() => onChooseSection('ios')}
               disabled={allExportersRequireOnline && !isOnline}
               id="publish-mobile-ios"
@@ -555,19 +555,13 @@ const PublishHome = ({
       {chosenSection === 'desktop' && !chosenSubSection && (
         <ColumnStackLayout noMargin>
           <SectionLine
-            label={<Trans>One-click packaging</Trans>}
-            icon={getSubSectionIcon('desktop', 'online')}
-            description={
-              browserApp ? (
-                <ComingSoonLabel />
-              ) : (
-                <Trans>Windows, MacOS and Linux</Trans>
-              )
-            }
-            onClick={() => onChooseSubSection('online')}
+            label={<ExportForAgentLabel />}
+            icon={getSubSectionIcon('desktop', 'agent')}
+            description={<Trans>Windows, MacOS and Linux</Trans>}
+            onClick={() => onChooseSubSection('agent')}
             highlighted
-            disabled={browserApp || !isOnline}
-            id="publish-desktop-cloud"
+            disabled={!isOnline || isSavingProject}
+            id="publish-desktop-agent"
           />
           <SectionLine
             label={<Trans>Manual build</Trans>}
@@ -583,15 +577,13 @@ const PublishHome = ({
       {chosenSection === 'android' && !chosenSubSection && (
         <ColumnStackLayout noMargin>
           <SectionLine
-            label={<Trans>One-click packaging</Trans>}
-            icon={getSubSectionIcon('android', 'online')}
-            description={
-              browserApp ? <ComingSoonLabel /> : <Trans>Automated</Trans>
-            }
-            onClick={() => onChooseSubSection('online')}
+            label={<ExportForAgentLabel />}
+            icon={getSubSectionIcon('android', 'agent')}
+            description={<Trans>APK or Android App Bundle</Trans>}
+            onClick={() => onChooseSubSection('agent')}
             highlighted
-            disabled={browserApp || !isOnline}
-            id="publish-mobile-cloud"
+            disabled={!isOnline || isSavingProject}
+            id="publish-mobile-agent"
           />
           <SectionLine
             label={<Trans>Manual build</Trans>}
@@ -607,15 +599,13 @@ const PublishHome = ({
       {chosenSection === 'ios' && !chosenSubSection && (
         <ColumnStackLayout noMargin>
           <SectionLine
-            label={<Trans>One-click packaging</Trans>}
-            icon={getSubSectionIcon('ios', 'online')}
-            description={
-              browserApp ? <ComingSoonLabel /> : <Trans>Automated</Trans>
-            }
-            onClick={() => onChooseSubSection('online')}
+            label={<ExportForAgentLabel />}
+            icon={getSubSectionIcon('ios', 'agent')}
+            description={<Trans>Development or App Store IPA</Trans>}
+            onClick={() => onChooseSubSection('agent')}
             highlighted
-            disabled={browserApp || !isOnline}
-            id="publish-ios-cloud"
+            disabled={!isOnline || isSavingProject}
+            id="publish-ios-agent"
           />
           <SectionLine
             label={<Trans>Manual build</Trans>}
@@ -646,6 +636,17 @@ const PublishHome = ({
           )}
         </I18n>
       )}
+      {chosenSection &&
+        chosenSection !== 'browser' &&
+        chosenSubSection === 'agent' && (
+          <AgentExport
+            project={project}
+            platform={chosenSection}
+            onSaveProject={onSaveProject}
+            isSavingProject={isSavingProject}
+            isOnline={isOnline}
+          />
+        )}
     </ColumnStackLayout>
   );
 };
