@@ -696,7 +696,7 @@ export function createGdevelopTheme({
       },
       uiRootClassName: rootClassNameIdentifier,
       logo: {
-        src: electron ? 'res/GD-logo-big.png' : 'res/aether-logo.svg',
+        src: electron ? 'res/GD-logo-big.png' : 'res/aether-icon.svg',
       },
       gdevelopIconsCSSFilter,
       chart: {

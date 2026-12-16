@@ -153,30 +153,47 @@ const HomePageMenuBar = ({
               );
             })}
             {buttons
-              .filter(({ id }) => id === 'download-aether-compiler')
-              .map(({ label, getIcon, onClick, id }) => (
-                <div style={styles.buttonContainer} key={id}>
-                  <IconButton
-                    color="inherit"
-                    disableRipple
-                    disableFocusRipple
-                    disableHover
-                    style={styles.mobileButton}
-                    onClick={onClick}
-                    selected={false}
-                    id={id}
+              .filter(({ id }) => id === 'install-aether-pwa')
+              .map(({ label, mobileLabel, getIcon, onClick, id }) => {
+                const isActive =
+                  activeTab === 'downloads' && id === 'install-aether-pwa';
+                return (
+                  <div
+                    style={{
+                      ...styles.buttonContainer,
+                      borderTop: `3px solid ${
+                        isActive
+                          ? gdevelopTheme.iconButton.selectedBackgroundColor
+                          : 'transparent'
+                      }`,
+                      ...(!isActive
+                        ? { color: gdevelopTheme.text.color.secondary }
+                        : {}),
+                    }}
+                    key={id}
                   >
-                    <Column noMargin>
-                      <span style={styles.icon}>
-                        {getIcon({ color: 'inherit', fontSize: 'inherit' })}
-                      </span>
-                      <Text size="body-small" color="inherit" noMargin>
-                        {label}
-                      </Text>
-                    </Column>
-                  </IconButton>
-                </div>
-              ))}
+                    <IconButton
+                      color="inherit"
+                      disableRipple
+                      disableFocusRipple
+                      disableHover
+                      style={styles.mobileButton}
+                      onClick={onClick}
+                      selected={isActive}
+                      id={id}
+                    >
+                      <Column noMargin>
+                        <span style={styles.icon}>
+                          {getIcon({ color: 'inherit', fontSize: 'inherit' })}
+                        </span>
+                        <Text size="body-small" color="inherit" noMargin>
+                          {mobileLabel || label}
+                        </Text>
+                      </Column>
+                    </IconButton>
+                  </div>
+                );
+              })}
           </ToolbarGroup>
         </Toolbar>
       </Paper>
@@ -219,7 +236,9 @@ const HomePageMenuBar = ({
               label={label}
               onClick={onClick}
               getIcon={getIcon}
-              isActive={false}
+              isActive={
+                activeTab === 'downloads' && id === 'install-aether-pwa'
+              }
               hideLabel={isMobileOrSmallScreen}
               id={id}
             />

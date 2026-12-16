@@ -19,6 +19,8 @@ import LearnSection from './LearnSection';
 import { type LearnCategory } from './LearnSection/Utils';
 import PlaySection from './PlaySection';
 import CreateSection from './CreateSection';
+import DownloadsSection from './DownloadsSection';
+import { getRequestedTab } from './HomePageRoute';
 import StoreSection from './StoreSection';
 import { TutorialContext } from '../../../Tutorial/TutorialContext';
 import { ExampleStoreContext } from '../../../AssetStore/ExampleStore/ExampleStoreContext';
@@ -33,7 +35,7 @@ import TeamProvider from '../../../Profile/Team/TeamProvider';
 import { useResponsiveWindowSize } from '../../../UI/Responsive/ResponsiveWindowMeasurer';
 import { type PrivateGameTemplateListingData } from '../../../Utils/GDevelopServices/Shop';
 import { PrivateGameTemplateStoreContext } from '../../../AssetStore/PrivateGameTemplates/PrivateGameTemplateStoreContext';
-import RouterContext, { type RouteArguments } from '../../RouterContext';
+import RouterContext from '../../RouterContext';
 import { type GameDetailsTab } from '../../../GameDashboard';
 import { canUseClassroomFeature } from '../../../Utils/GDevelopServices/Usage';
 import EducationMarketingSection from './EducationMarketingSection';
@@ -60,31 +62,6 @@ import ClaimableProductsDialogContainer from '../../../AssetStore/ClaimableProdu
 import Window from '../../../Utils/Window';
 
 const noop = () => {};
-
-const getRequestedTab = (routeArguments: RouteArguments): HomeTab | null => {
-  if (
-    routeArguments['initial-dialog'] === 'asset-store' || // Compatibility with old links
-    routeArguments['initial-dialog'] === 'store' // New way of opening the store
-  ) {
-    return Window.isInWebApp() ? 'create' : 'shop';
-  } else if (
-    [
-      'games-dashboard',
-      'build', // Compatibility with old links
-      'create',
-    ].includes(routeArguments['initial-dialog'])
-  ) {
-    return 'create';
-  } else if (routeArguments['initial-dialog'] === 'education') {
-    return Window.isInWebApp() ? 'create' : 'team-view';
-  } else if (routeArguments['initial-dialog'] === 'play') {
-    return Window.isInWebApp() ? 'create' : 'play';
-  } else if (routeArguments['initial-dialog'] === 'learn') {
-    return Window.isInWebApp() ? 'create' : 'learn';
-  }
-
-  return null;
-};
 
 const styles = {
   container: {
@@ -338,6 +315,52 @@ export const HomePage: React.ComponentType<Props> = React.memo<Props>(
       );
 
       const { isMobile } = useResponsiveWindowSize();
+      const [
+        deferredInstallPrompt,
+        setDeferredInstallPrompt,
+      ] = React.useState<any>(null);
+      const [isPwaInstalled, setIsPwaInstalled] = React.useState<boolean>(
+        false
+      );
+      const [pwaInstallStatus, setPwaInstallStatus] = React.useState<?string>(
+        null
+      );
+      React.useEffect(() => {
+        const handleBeforeInstallPrompt = (event: any) => {
+          event.preventDefault();
+          setDeferredInstallPrompt(event);
+        };
+        const handleAppInstalled = () => {
+          setDeferredInstallPrompt(null);
+          setIsPwaInstalled(true);
+          setPwaInstallStatus('Aether quedó instalada como app web.');
+        };
+
+        window.addEventListener(
+          'beforeinstallprompt',
+          handleBeforeInstallPrompt
+        );
+        window.addEventListener('appinstalled', handleAppInstalled);
+        const browserWindow: any = window;
+        if (browserWindow.__aetherInstallPrompt) {
+          setDeferredInstallPrompt(browserWindow.__aetherInstallPrompt);
+        }
+        if (
+          browserWindow.__aetherAppInstalled ||
+          (window.matchMedia &&
+            window.matchMedia('(display-mode: standalone)').matches) ||
+          browserWindow.navigator.standalone
+        ) {
+          handleAppInstalled();
+        }
+        return () => {
+          window.removeEventListener(
+            'beforeinstallprompt',
+            handleBeforeInstallPrompt
+          );
+          window.removeEventListener('appinstalled', handleAppInstalled);
+        };
+      }, []);
       const {
         values: { showCreateSectionByDefault },
       } = React.useContext(PreferencesContext);
@@ -656,6 +679,19 @@ export const HomePage: React.ComponentType<Props> = React.memo<Props>(
                       onChooseProject={onChooseProject}
                       onSaveProject={onSave}
                       canSaveProject={canSave}
+                    />
+                  )}
+                  {activeTab === 'downloads' && (
+                    <DownloadsSection
+                      deferredInstallPrompt={deferredInstallPrompt}
+                      isPwaInstalled={isPwaInstalled}
+                      installStatus={pwaInstallStatus}
+                      onInstallPromptConsumed={() => {
+                        const browserWindow: any = window;
+                        browserWindow.__aetherInstallPrompt = null;
+                        setDeferredInstallPrompt(null);
+                      }}
+                      onInstallStatusChange={setPwaInstallStatus}
                     />
                   )}
                   {activeTab === 'learn' && (

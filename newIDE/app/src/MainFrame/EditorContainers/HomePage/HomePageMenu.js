@@ -23,8 +23,6 @@ import {
 import AuthenticatedUserContext from '../../../Profile/AuthenticatedUserContext';
 import { isNativeMobileApp } from '../../../Utils/Platform';
 import Window from '../../../Utils/Window';
-const AETHER_DOWNLOADS_PAGE_URL =
-  'https://aether-cue.github.io/Aether/download.html';
 
 export const styles = {
   // Ensure it's always interactive, even when another iframe disable pointer events.
@@ -46,7 +44,13 @@ export const styles = {
   },
 };
 
-export type HomeTab = 'create' | 'learn' | 'play' | 'shop' | 'team-view';
+export type HomeTab =
+  | 'create'
+  | 'learn'
+  | 'play'
+  | 'shop'
+  | 'team-view'
+  | 'downloads';
 
 export type GetIconFunction = ({
   color: string,
@@ -55,6 +59,7 @@ export type GetIconFunction = ({
 
 export type HomePageMenuButton = {|
   label: React.Node,
+  mobileLabel?: React.Node,
   getIcon: GetIconFunction,
   id: string,
   onClick: () => void,
@@ -183,13 +188,14 @@ export const HomePageMenu = ({
           {
             label: (
               <>
-                <Trans>Download</Trans> Aether Compiler
+                <Trans>Install</Trans> Aether
               </>
             ),
-            id: 'download-aether-compiler',
+            mobileLabel: <Trans>Install</Trans>,
+            id: 'install-aether-pwa',
             onClick: () => {
               setIsHomePageMenuDrawerOpen(false);
-              Window.openExternalURL(AETHER_DOWNLOADS_PAGE_URL);
+              setActiveTab('downloads');
             },
             getIcon: ({ color, fontSize }) => (
               <Download fontSize={fontSize} color={color} />
@@ -267,7 +273,9 @@ export const HomePageMenu = ({
                     label={label}
                     onClick={onClick}
                     getIcon={getIcon}
-                    isActive={false}
+                    isActive={
+                      activeTab === 'downloads' && id === 'install-aether-pwa'
+                    }
                   />
                 ))}
               </Column>

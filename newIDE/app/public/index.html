@@ -23,6 +23,16 @@
           document.getElementById('app-favicon-ico').href = '%PUBLIC_URL%/aether-favicon.ico';
         }
       })();
+      // The editor can take longer to load than the browser's installability check.
+      // Keep the event until the internal Downloads view needs it.
+      window.addEventListener('beforeinstallprompt', function(event) {
+        event.preventDefault();
+        window.__aetherInstallPrompt = event;
+      });
+      window.addEventListener('appinstalled', function() {
+        window.__aetherInstallPrompt = null;
+        window.__aetherAppInstalled = true;
+      });
     </script>
     <title>Aether</title>
 
@@ -35,10 +45,10 @@
       content="Create games with Aether, a web-based game editor for desktop, mobile and the web." />
     <meta property="og:url" content="https://aether-cue.github.io/Aether/" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="%PUBLIC_URL%/aether-editor-thumbnail.png" />
-    <meta property="og:image:width" content="1920" />
-    <meta property="og:image:height" content="1080" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content="%PUBLIC_URL%/aether-android-chrome-512x512.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary" />
 
     <style>
       html, body {
@@ -58,8 +68,8 @@
       }
 
       html.web-app body {
-        background-image: url("%PUBLIC_URL%/res/aether-logo.svg");
-        background-size: min(90vw, 900px) auto;
+        background-image: url("%PUBLIC_URL%/res/aether-icon.svg");
+        background-size: min(72vw, 420px) auto;
       }
 
       @keyframes text-focus-in {
@@ -118,8 +128,7 @@
         </p>
 
         <p>
-          To use Aether, you must <b>enable JavaScript</b> in your browser. You can
-          also <a href="https://github.com/Aether-cue/Aether/releases/latest/download/Aether-Compiler-Setup.exe">download the Aether Compiler for Windows</a>.
+          To use Aether, you must <b>enable JavaScript</b> in your browser.
         </p>
       </div>
     </noscript>

@@ -43,10 +43,11 @@ const styles = {
     aspectRatio: '16 / 5',
     objectFit: 'cover',
   },
-  aetherLogo: {
-    width: '100%',
-    aspectRatio: '16 / 9',
+  aetherIcon: {
+    width: 96,
+    height: 96,
     objectFit: 'contain',
+    alignSelf: 'center',
   },
 };
 
@@ -322,9 +323,9 @@ const AboutDialog = ({ onClose, updateStatus }: Props) => {
       fixedContent={
         <ColumnStackLayout noMargin>
           <img
-            src={electron ? 'res/GD-logo.png' : 'res/aether-logo.svg'}
+            src={electron ? 'res/GD-logo.png' : 'res/aether-icon.svg'}
             alt={electron ? 'GDevelop logo' : 'Aether logo'}
-            style={electron ? styles.logo : styles.aetherLogo}
+            style={electron ? styles.logo : styles.aetherIcon}
           />
           <Tabs
             value={currentTab}

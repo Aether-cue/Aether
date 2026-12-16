@@ -20,7 +20,7 @@ const descendants = (node: any): any[] => {
 };
 
 describe('HomePageMenu', () => {
-  describe('Aether downloads navigation', () => {
+  describe('Aether PWA install navigation', () => {
     afterEach(() => jest.restoreAllMocks());
 
     it.each([
@@ -28,13 +28,11 @@ describe('HomePageMenu', () => {
       ['medium screen', false, true],
       ['mobile', true, false],
     ])(
-      'shows the web download action on %s',
+      'shows the web PWA install navigation on %s',
       (size, isMobile, isMediumScreen) => {
         mockFn(isNativeMobileApp).mockReturnValue(false);
         jest.spyOn(Window, 'isInWebApp').mockReturnValue(true);
-        const openExternalURL = jest
-          .spyOn(Window, 'openExternalURL')
-          .mockImplementation(() => {});
+        const setActiveTab = jest.fn();
         jest.spyOn(Responsive, 'useResponsiveWindowSize').mockReturnValue({
           isMobile,
           isMediumScreen,
@@ -43,7 +41,7 @@ describe('HomePageMenu', () => {
         parentRenderer.render(
           <HomePageMenu
             activeTab="create"
-            setActiveTab={() => {}}
+            setActiveTab={setActiveTab}
             onOpenPreferences={() => {}}
             onOpenAbout={() => {}}
           />
@@ -57,18 +55,55 @@ describe('HomePageMenu', () => {
         const barRenderer = new ShallowRenderer();
         barRenderer.render(menuBar);
         const action = descendants(barRenderer.getRenderOutput()).find(
-          element => element.props.id === 'download-aether-compiler'
+          element => element.props.id === 'install-aether-pwa'
         );
         expect(action).toBeTruthy();
         if (!isMobile) expect(action.props.hideLabel).toBe(isMediumScreen);
         action.props.onClick();
-        expect(openExternalURL).toHaveBeenCalledWith(
-          'https://aether-cue.github.io/Aether/download.html'
-        );
+        expect(setActiveTab).toHaveBeenCalledWith('downloads');
       }
     );
 
-    it('does not show the web download action in the native app', () => {
+    it.each([
+      ['desktop', false, false],
+      ['medium screen', false, true],
+      ['mobile', true, false],
+    ])(
+      'marks downloads as selected on %s',
+      (size, isMobile, isMediumScreen) => {
+        mockFn(isNativeMobileApp).mockReturnValue(false);
+        jest.spyOn(Window, 'isInWebApp').mockReturnValue(true);
+        jest.spyOn(Responsive, 'useResponsiveWindowSize').mockReturnValue({
+          isMobile,
+          isMediumScreen,
+        });
+        const parentRenderer = new ShallowRenderer();
+        parentRenderer.render(
+          <HomePageMenu
+            activeTab="downloads"
+            setActiveTab={() => {}}
+            onOpenPreferences={() => {}}
+            onOpenAbout={() => {}}
+          />
+        );
+        const menuBar = descendants(parentRenderer.getRenderOutput()).find(
+          element => element.type === HomePageMenuBar
+        );
+        const barRenderer = new ShallowRenderer();
+        barRenderer.render(menuBar);
+        const action = descendants(barRenderer.getRenderOutput()).find(
+          element => element.props.id === 'install-aether-pwa'
+        );
+        expect(action).toBeTruthy();
+        if (isMobile) {
+          expect(action.props.selected).toBe(true);
+        } else {
+          expect(action.props.isActive).toBe(true);
+        }
+      }
+    );
+
+    it('does not show the web PWA install action in the native app', () => {
       jest.spyOn(Window, 'isInWebApp').mockReturnValue(false);
       const renderer = new ShallowRenderer();
       renderer.render(
@@ -83,7 +118,7 @@ describe('HomePageMenu', () => {
         element => element.type === HomePageMenuBar
       );
       expect(menuBar.props.buttons.map(button => button.id)).not.toContain(
-        'download-aether-compiler'
+        'install-aether-pwa'
       );
     });
   });
