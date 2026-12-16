@@ -12,6 +12,7 @@ import ControllerIcon from '../../../UI/CustomSvgIcons/Controller';
 import BookLeafIcon from '../../../UI/CustomSvgIcons/BookLeaf';
 import StoreIcon from '../../../UI/CustomSvgIcons/Store';
 import Preferences from '../../../UI/CustomSvgIcons/Preferences';
+import Download from '../../../UI/CustomSvgIcons/Download';
 import GDevelopGLogo from '../../../UI/CustomSvgIcons/GDevelopGLogo';
 import GDevelopThemeContext from '../../../UI/Theme/GDevelopThemeContext';
 import HomePageMenuBar from './HomePageMenuBar';
@@ -22,6 +23,8 @@ import {
 import AuthenticatedUserContext from '../../../Profile/AuthenticatedUserContext';
 import { isNativeMobileApp } from '../../../Utils/Platform';
 import Window from '../../../Utils/Window';
+const AETHER_COMPILER_DOWNLOAD_URL =
+  'https://github.com/Aether-cue/Aether/releases/latest/download/Aether-Compiler-Setup.exe';
 
 export const styles = {
   // Ensure it's always interactive, even when another iframe disable pointer events.
@@ -173,6 +176,21 @@ export const HomePageMenu = ({
         <Preferences fontSize={fontSize} color={color} />
       ),
     },
+    ...(Window.isInWebApp()
+      ? [
+          {
+            label: <Trans>Download Aether Compiler for Windows</Trans>,
+            id: 'download-aether-compiler',
+            onClick: () => {
+              setIsHomePageMenuDrawerOpen(false);
+              Window.openExternalURL(AETHER_COMPILER_DOWNLOAD_URL);
+            },
+            getIcon: ({ color, fontSize }) => (
+              <Download fontSize={fontSize} color={color} />
+            ),
+          },
+        ]
+      : []),
     {
       label: <Trans>About GDevelop</Trans>,
       id: 'about-gdevelop',

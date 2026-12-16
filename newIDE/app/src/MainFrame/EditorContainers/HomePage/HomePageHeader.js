@@ -21,8 +21,6 @@ import HistoryIcon from '../../../UI/CustomSvgIcons/History';
 import AuthenticatedUserContext from '../../../Profile/AuthenticatedUserContext';
 import { type FileMetadata } from '../../../ProjectsStorage';
 const electron = optionalRequire('electron');
-const AETHER_COMPILER_DOWNLOAD_URL =
-  'https://github.com/Aether-cue/Aether/releases/latest/download/Aether-Compiler-Setup.exe';
 
 type Props = {|
   hasProject: boolean,
@@ -79,27 +77,6 @@ export const HomePageHeader = ({
           </Column>
           <Column>
             <LineStackLayout noMargin alignItems="center">
-              {Window.isInWebApp() &&
-                (isMobile ? (
-                  <IconButton
-                    size="small"
-                    onClick={() =>
-                      Window.openExternalURL(AETHER_COMPILER_DOWNLOAD_URL)
-                    }
-                    tooltip={t`Download Aether Compiler for Windows`}
-                    color="default"
-                  >
-                    <Desktop />
-                  </IconButton>
-                ) : (
-                  <FlatButton
-                    label={<Trans>Download Aether Compiler for Windows</Trans>}
-                    onClick={() =>
-                      Window.openExternalURL(AETHER_COMPILER_DOWNLOAD_URL)
-                    }
-                    leftIcon={<Desktop />}
-                  />
-                ))}
               {!Window.isInWebApp() &&
                 !electron &&
                 !isNativeMobileApp() &&
