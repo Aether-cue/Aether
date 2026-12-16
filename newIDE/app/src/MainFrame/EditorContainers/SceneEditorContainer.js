@@ -28,7 +28,12 @@ import {
 } from '../../EmbeddedGame/EmbeddedGameFrame';
 import PreferencesContext from '../../MainFrame/Preferences/PreferencesContext';
 import { getArch } from '../../Utils/Platform';
-import { resetEditedObjectRendererIfNeeded } from './SceneEditorWebRefresh';
+import {
+  resetEditedObjectRendererIfNeeded,
+  resetEditedObjectRendererAfterRefresh,
+} from './SceneEditorWebRefresh';
+import PixiResourcesLoader from '../../ObjectsRendering/PixiResourcesLoader';
+import { getImageResourceNamesForEditedObject } from '../../SceneEditor/CustomObjectResourceReload';
 
 export class SceneEditorContainer extends React.Component<RenderEditorContainerProps> {
   editor: ?SceneEditor;
@@ -185,17 +190,39 @@ export class SceneEditorContainer extends React.Component<RenderEditorContainerP
     const { editor } = this;
     if (editor) {
       // Update instances of the object as it was modified in an editor.
-      editor.forceUpdateRenderedInstancesOfObject(
+      const rendererRefresh = editor.forceUpdateRenderedInstancesOfObject(
         objectWithContext.object,
         hasResourceChanged
       );
-      resetEditedObjectRendererIfNeeded({
-        isWebApp: getArch().includes('web-app'),
-        hasResourceChanged,
-        objectName: objectWithContext.object.getName(),
-        resetInstanceRenderersForObject:
-          editor.resetInstanceRenderersForObject,
-      });
+      const isWebApp = getArch().includes('web-app');
+      const resetEditedRenderer = () =>
+        resetEditedObjectRendererIfNeeded({
+          isWebApp,
+          hasResourceChanged,
+          objectName: objectWithContext.object.getName(),
+          resourceNames:
+            isWebApp && this.props.project
+              ? getImageResourceNamesForEditedObject(
+                  this.props.project,
+                  objectWithContext.object
+                )
+              : [],
+          evictInvalidPIXITexture: PixiResourcesLoader.evictInvalidPIXITexture,
+          resetInstanceRenderersForObject:
+            editor.resetInstanceRenderersForObject,
+        });
+      // Blob-backed Piskel resources can finish loading after the object edit
+      // notification. On web, wait for _reloadResources to finish pausing and
+      // rebuilding renderers before the final object-only reset. Desktop keeps
+      // its original synchronous path.
+      if (isWebApp && hasResourceChanged === false && rendererRefresh) {
+        resetEditedObjectRendererAfterRefresh({
+          rendererRefresh,
+          resetEditedRenderer,
+        });
+      } else {
+        resetEditedRenderer();
+      }
     }
   }
 

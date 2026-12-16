@@ -66,6 +66,7 @@ jobs:
           src/UI/Theme/MaterialYouTheme/MaterialYouOverrides.spec.js
           src/EventsSheet/EventsTree/Renderers/JsCodeEventMaterialYou.spec.js
           src/MainFrame/EditorContainers/SceneEditorWebRefresh.spec.js
+          src/ObjectsRendering/PixiResourceUrl.spec.js
         working-directory: newIDE/app
 
       - name: Test Piskel web history and tablet accessibility

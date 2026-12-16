@@ -11,6 +11,8 @@ import { loadFontFace } from '../Utils/FontFaceLoader';
 import { checkIfCredentialsRequired } from '../Utils/CrossOrigin';
 import { dracoDecoderPath } from '../Utils/DracoDecoder';
 import { type ResourceKind } from '../ResourcesList/ResourceSource';
+import { getArch } from '../Utils/Platform';
+import { getPixiAssetToLoad } from './PixiResourceUrl';
 const gd: libGDevelop = global.gd;
 
 type SpineTextureAtlasOrLoadingError = {|
@@ -781,7 +783,11 @@ export default class PixiResourcesLoader {
             preferCreateImageBitmap: false,
             crossOrigin: determineCrossOrigin(url),
           });
-          const loadedTexture = await PIXI.Assets.load(url);
+          // Blob URLs (used by Piskel/browser local storage) have no file
+          // extension, so Assets cannot select the image parser by itself.
+          const loadedTexture = await PIXI.Assets.load(
+            getPixiAssetToLoad(url, getArch().includes('web-app'))
+          );
           if (!loadedTexture) {
             throw new Error(
               `Texture loading for "${url}" returned null/undefined.`
@@ -860,6 +866,17 @@ export default class PixiResourcesLoader {
         }
       }),
     ]);
+  }
+
+  /**
+   * Forget a failed image lookup so a web editor renderer can retry it.
+   * Valid and still-loading textures are intentionally left untouched.
+   */
+  static evictInvalidPIXITexture(resourceName: string): void {
+    const entry = loadedOrLoadingPixiTextures.get(resourceName);
+    if (entry && entry.pixiTexture === invalidTexture) {
+      loadedOrLoadingPixiTextures.delete(resourceName);
+    }
   }
 
   /**

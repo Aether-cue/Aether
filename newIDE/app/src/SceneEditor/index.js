@@ -3317,7 +3317,7 @@ export default class SceneEditor extends React.Component<Props, State> {
       object
     );
 
-    this._reloadResources(objectResourceNames, 'object edited', {
+    return this._reloadResources(objectResourceNames, 'object edited', {
       reloadFromDisk: hasResourceChanged,
     });
   };
