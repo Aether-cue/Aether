@@ -1,12 +1,93 @@
 // @flow
-import { getTabsToDisplay } from './HomePageMenu';
+import * as React from 'react';
+import ShallowRenderer from 'react-test-renderer/shallow';
+import { getTabsToDisplay, HomePageMenu } from './HomePageMenu';
+import HomePageMenuBar from './HomePageMenuBar';
+import Window from '../../../Utils/Window';
+import * as Responsive from '../../../UI/Responsive/ResponsiveWindowMeasurer';
 import { isNativeMobileApp } from '../../../Utils/Platform';
 import { limitsForStudentUser } from '../../../fixtures/GDevelopServicesTestData';
 
 jest.mock('../../../Utils/Platform');
 const mockFn = (fn: Function): JestMockFn<any, any> => fn;
 
+const descendants = (node: any): any[] => {
+  if (!React.isValidElement(node)) return [];
+  return [
+    node,
+    ...React.Children.toArray(node.props.children).flatMap(descendants),
+  ];
+};
+
 describe('HomePageMenu', () => {
+  describe('Aether downloads navigation', () => {
+    afterEach(() => jest.restoreAllMocks());
+
+    it.each([
+      ['desktop', false, false],
+      ['medium screen', false, true],
+      ['mobile', true, false],
+    ])(
+      'shows the web download action on %s',
+      (size, isMobile, isMediumScreen) => {
+        mockFn(isNativeMobileApp).mockReturnValue(false);
+        jest.spyOn(Window, 'isInWebApp').mockReturnValue(true);
+        const openExternalURL = jest
+          .spyOn(Window, 'openExternalURL')
+          .mockImplementation(() => {});
+        jest.spyOn(Responsive, 'useResponsiveWindowSize').mockReturnValue({
+          isMobile,
+          isMediumScreen,
+        });
+        const parentRenderer = new ShallowRenderer();
+        parentRenderer.render(
+          <HomePageMenu
+            activeTab="create"
+            setActiveTab={() => {}}
+            onOpenPreferences={() => {}}
+            onOpenAbout={() => {}}
+          />
+        );
+        const parentTree = descendants(parentRenderer.getRenderOutput());
+        const menuBar = parentTree.find(
+          element => element.type === HomePageMenuBar
+        );
+        expect(menuBar).toBeTruthy();
+
+        const barRenderer = new ShallowRenderer();
+        barRenderer.render(menuBar);
+        const action = descendants(barRenderer.getRenderOutput()).find(
+          element => element.props.id === 'download-aether-compiler'
+        );
+        expect(action).toBeTruthy();
+        if (!isMobile) expect(action.props.hideLabel).toBe(isMediumScreen);
+        action.props.onClick();
+        expect(openExternalURL).toHaveBeenCalledWith(
+          'https://aether-cue.github.io/Aether/download.html'
+        );
+      }
+    );
+
+    it('does not show the web download action in the native app', () => {
+      jest.spyOn(Window, 'isInWebApp').mockReturnValue(false);
+      const renderer = new ShallowRenderer();
+      renderer.render(
+        <HomePageMenu
+          activeTab="create"
+          setActiveTab={() => {}}
+          onOpenPreferences={() => {}}
+          onOpenAbout={() => {}}
+        />
+      );
+      const menuBar = descendants(renderer.getRenderOutput()).find(
+        element => element.type === HomePageMenuBar
+      );
+      expect(menuBar.props.buttons.map(button => button.id)).not.toContain(
+        'download-aether-compiler'
+      );
+    });
+  });
+
   describe('getTabsToDisplay', () => {
     beforeEach(() => {
       mockFn(isNativeMobileApp).mockReset();

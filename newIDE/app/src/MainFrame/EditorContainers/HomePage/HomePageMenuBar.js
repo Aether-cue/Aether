@@ -1,6 +1,5 @@
 // @flow
 import * as React from 'react';
-import { Trans } from '@lingui/macro';
 import { Column, marginsSize } from '../../../UI/Grid';
 import { useResponsiveWindowSize } from '../../../UI/Responsive/ResponsiveWindowMeasurer';
 import IconButton from '../../../UI/IconButton';
@@ -8,13 +7,11 @@ import DoubleChevronArrowRight from '../../../UI/CustomSvgIcons/DoubleChevronArr
 import VerticalTabButton, {
   verticalTabButtonSize,
 } from '../../../UI/VerticalTabButton';
-import Preferences from '../../../UI/CustomSvgIcons/Preferences';
-import GDevelopGLogo from '../../../UI/CustomSvgIcons/GDevelopGLogo';
 import GDevelopThemeContext from '../../../UI/Theme/GDevelopThemeContext';
 import Paper from '../../../UI/Paper';
 import {
   type HomeTab,
-  type GetIconFunction,
+  type HomePageMenuButton,
   getTabsToDisplay,
 } from './HomePageMenu';
 import { Toolbar, ToolbarGroup } from '../../../UI/Toolbar';
@@ -82,47 +79,21 @@ export const styles = {
 type Props = {|
   setActiveTab: HomeTab => void,
   activeTab: HomeTab,
-  onOpenPreferences: () => void,
-  onOpenAbout: () => void,
   onOpenHomePageMenuDrawer: () => void,
+  buttons: HomePageMenuButton[],
 |};
 
 const HomePageMenuBar = ({
   setActiveTab,
   activeTab,
-  onOpenPreferences,
-  onOpenAbout,
   onOpenHomePageMenuDrawer,
+  buttons,
 }: Props): React.Node => {
   const { isMobile, isMediumScreen } = useResponsiveWindowSize();
   const isMobileOrSmallScreen = isMobile || isMediumScreen;
   const gdevelopTheme = React.useContext(GDevelopThemeContext);
   const { limits } = React.useContext(AuthenticatedUserContext);
   const tabsToDisplay = getTabsToDisplay({ limits });
-  const largeScreenOnlyButtons: {
-    label: React.Node,
-    getIcon: GetIconFunction,
-    id: string,
-    onClick: () => void,
-  }[] = [
-    {
-      label: <Trans>Preferences</Trans>,
-      id: 'settings',
-      onClick: onOpenPreferences,
-      getIcon: ({ color, fontSize }) => (
-        <Preferences fontSize={fontSize} color={color} />
-      ),
-    },
-    {
-      label: <Trans>About GDevelop</Trans>,
-      id: 'about-gdevelop',
-      onClick: onOpenAbout,
-      getIcon: ({ color, fontSize }) => (
-        <GDevelopGLogo fontSize={fontSize} color={color} />
-      ),
-    },
-  ];
-
   if (isMobile) {
     return (
       <Paper
@@ -181,6 +152,31 @@ const HomePageMenuBar = ({
                 </div>
               );
             })}
+            {buttons
+              .filter(({ id }) => id === 'download-aether-compiler')
+              .map(({ label, getIcon, onClick, id }) => (
+                <div style={styles.buttonContainer} key={id}>
+                  <IconButton
+                    color="inherit"
+                    disableRipple
+                    disableFocusRipple
+                    disableHover
+                    style={styles.mobileButton}
+                    onClick={onClick}
+                    selected={false}
+                    id={id}
+                  >
+                    <Column noMargin>
+                      <span style={styles.icon}>
+                        {getIcon({ color: 'inherit', fontSize: 'inherit' })}
+                      </span>
+                      <Text size="body-small" color="inherit" noMargin>
+                        {label}
+                      </Text>
+                    </Column>
+                  </IconButton>
+                </div>
+              ))}
           </ToolbarGroup>
         </Toolbar>
       </Paper>
@@ -217,7 +213,7 @@ const HomePageMenuBar = ({
 
       <div style={styles.bottomButtonsContainer}>
         <Column>
-          {largeScreenOnlyButtons.map(({ label, getIcon, onClick, id }) => (
+          {buttons.map(({ label, getIcon, onClick, id }) => (
             <VerticalTabButton
               key={id}
               label={label}

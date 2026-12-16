@@ -53,6 +53,13 @@ export type GetIconFunction = ({
   fontSize: 'inherit' | 'small',
 }) => React.Node;
 
+export type HomePageMenuButton = {|
+  label: React.Node,
+  getIcon: GetIconFunction,
+  id: string,
+  onClick: () => void,
+|};
+
 export type HomePageMenuTab = {|
   label: React.Node,
   tab: HomeTab,
@@ -162,12 +169,7 @@ export const HomePageMenu = ({
 
   const tabsToDisplay = getTabsToDisplay({ limits });
 
-  const buttons: {
-    label: React.Node,
-    getIcon: ({ color: string, fontSize: 'inherit' | 'small' }) => React.Node,
-    id: string,
-    onClick: () => void,
-  }[] = [
+  const buttons: HomePageMenuButton[] = [
     {
       label: <Trans>Preferences</Trans>,
       id: 'settings',
@@ -179,7 +181,11 @@ export const HomePageMenu = ({
     ...(Window.isInWebApp()
       ? [
           {
-            label: <Trans>Download Aether Compiler for Windows</Trans>,
+            label: (
+              <>
+                <Trans>Download</Trans> Aether Compiler
+              </>
+            ),
             id: 'download-aether-compiler',
             onClick: () => {
               setIsHomePageMenuDrawerOpen(false);
@@ -205,9 +211,8 @@ export const HomePageMenu = ({
     <div style={styles.container}>
       <HomePageMenuBar
         activeTab={activeTab}
-        onOpenAbout={onOpenAbout}
+        buttons={buttons}
         onOpenHomePageMenuDrawer={() => setIsHomePageMenuDrawerOpen(true)}
-        onOpenPreferences={onOpenPreferences}
         setActiveTab={setActiveTab}
       />
       <Drawer
