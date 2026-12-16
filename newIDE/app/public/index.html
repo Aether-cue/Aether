@@ -11,6 +11,11 @@
       (function() {
         var isElectron = typeof window !== 'undefined' && typeof window.require === 'function';
         document.documentElement.classList.add(isElectron ? 'electron-app' : 'web-app');
+        if (isElectron) {
+          window.addEventListener('DOMContentLoaded', function() {
+            document.title = 'GDevelop 5';
+          });
+        }
         if (!isElectron) {
           document.getElementById('app-apple-touch-icon').href = '%PUBLIC_URL%/aether-apple-touch-icon.png';
           document.getElementById('app-favicon-32').href = '%PUBLIC_URL%/aether-favicon-32x32.png';
@@ -19,15 +24,16 @@
         }
       })();
     </script>
-    <title>GDevelop 5</title>
+    <title>Aether</title>
 
-    <meta name="title" content="GDevelop game making app" />
-    <meta property="og:title" content="GDevelop game making app" />
+    <meta name="application-name" content="Aether" />
+    <meta name="title" content="Aether game making app" />
+    <meta property="og:title" content="Aether game making app" />
     <meta name="description"
-      content="Build your own game super fast and without programming. Publish on mobile, desktop and on the web." />
+      content="Create games with Aether, a web-based game editor for desktop, mobile and the web." />
     <meta property="og:description"
-      content="Build your own game super fast and without programming. Publish on mobile, desktop and on the web." />
-    <meta property="og:url" content="https://gdevelop.io" />
+      content="Create games with Aether, a web-based game editor for desktop, mobile and the web." />
+    <meta property="og:url" content="https://aether-cue.github.io/Aether/" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="%PUBLIC_URL%/aether-editor-thumbnail.png" />
     <meta property="og:image:width" content="1920" />
@@ -108,14 +114,12 @@
     <noscript>
       <div style="font-family: sans-serif; padding: 15px;">
         <p>
-          GDevelop 5 is an open-source, cross-platform game engine designed for
-          everyone - it's extensible, fast and easy to learn.
+          Aether is a web-based game editor for creating and publishing games.
         </p>
 
         <p>
-          To use GDevelop 5, you must <b>activate JavaScript</b> in your browser or
-          download the desktop version for Windows, macOS or Linux on
-          <a href="https://gdevelop.io">https://gdevelop.io</a>.
+          To use Aether, you must <b>enable JavaScript</b> in your browser. You can
+          also <a href="https://github.com/Aether-cue/Aether/releases/latest/download/Aether-Compiler-Setup.exe">download the Aether Compiler for Windows</a>.
         </p>
       </div>
     </noscript>
