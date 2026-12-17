@@ -3,20 +3,15 @@ import { t, Trans } from '@lingui/macro';
 import { type I18n as I18nType } from '@lingui/core';
 import * as React from 'react';
 import { ToolbarGroup } from '../../UI/Toolbar';
-import ToolbarSeparator from '../../UI/ToolbarSeparator';
 import IconButton from '../../UI/IconButton';
 import ElementWithMenu from '../../UI/Menu/ElementWithMenu';
 import ToolbarCommands from '../ToolbarCommands';
 import { type MenuItemTemplate } from '../../UI/Menu/Menu.flow';
-import UndoIcon from '../../UI/CustomSvgIcons/Undo';
-import RedoIcon from '../../UI/CustomSvgIcons/Redo';
-import TrashIcon from '../../UI/CustomSvgIcons/Trash';
-import GridIcon from '../../UI/CustomSvgIcons/Grid';
 import ZoomInIcon from '../../UI/CustomSvgIcons/ZoomIn';
-import EditSceneIcon from '../../UI/CustomSvgIcons/EditScene';
 import CompactToggleButtons from '../../UI/CompactToggleButtons';
 import Grid2d from '../../UI/CustomSvgIcons/Grid2d';
 import Grid3d from '../../UI/CustomSvgIcons/Grid3d';
+import ThreeDotsMenu from '../../UI/CustomSvgIcons/ThreeDotsMenu';
 
 type Props = {|
   editorMode: '2d-editor' | '3d-editor',
@@ -39,8 +34,8 @@ type Props = {|
   openSetupGrid: () => void,
   getContextMenuZoomItems: I18nType => Array<MenuItemTemplate>,
   setZoomFactor: number => void,
+  zoomToFitScene: () => void,
   onOpenSettings: () => void,
-  settingsIcon: React.Node,
   onOpenSceneVariables: () => void,
 |};
 
@@ -90,24 +85,6 @@ const Toolbar: React.ComponentType<Props> = React.memo<Props>(function(props) {
           },
         ]}
       />
-      <IconButton
-        size="small"
-        color="default"
-        onClick={props.undo}
-        disabled={!props.canUndo}
-        tooltip={t`Undo the last changes`}
-      >
-        <UndoIcon />
-      </IconButton>
-      <IconButton
-        size="small"
-        color="default"
-        onClick={props.redo}
-        disabled={!props.canRedo}
-        tooltip={t`Redo the last changes`}
-      >
-        <RedoIcon />
-      </IconButton>
       <ElementWithMenu
         element={
           <IconButton
@@ -131,28 +108,34 @@ const Toolbar: React.ComponentType<Props> = React.memo<Props>(function(props) {
           { label: '400%', click: () => props.setZoomFactor(4.0) },
         ]}
       />
-      <IconButton
-        size="small"
-        color="default"
-        onClick={props.deleteSelection}
-        disabled={!props.selectedInstancesCount}
-        tooltip={t`Delete the selected instances from the scene`}
-      >
-        <TrashIcon />
-      </IconButton>
-      <ToolbarSeparator />
       <ToolbarGroup lastChild>
         <ElementWithMenu
           element={
-            <IconButton
-              size="small"
-              color="default"
-              tooltip={t`Toggle/edit grid`}
-            >
-              <GridIcon />
+            <IconButton size="small" color="default" tooltip={t`More`}>
+              <ThreeDotsMenu />
             </IconButton>
           }
           buildMenuTemplate={(i18n: I18nType) => [
+            {
+              label: i18n._(t`Undo the last changes`),
+              enabled: props.canUndo,
+              click: props.undo,
+            },
+            {
+              label: i18n._(t`Redo the last changes`),
+              enabled: props.canRedo,
+              click: props.redo,
+            },
+            {
+              label: i18n._(t`Delete the selected instances from the scene`),
+              enabled: props.selectedInstancesCount > 0,
+              click: () => props.deleteSelection(),
+            },
+            {
+              label: i18n._(t`Fit scene to canvas`),
+              click: props.zoomToFitScene,
+            },
+            { type: 'separator' },
             {
               type: 'checkbox',
               label: i18n._(t`Show Mask`),
@@ -170,17 +153,17 @@ const Toolbar: React.ComponentType<Props> = React.memo<Props>(function(props) {
               label: i18n._(t`Setup grid`),
               click: () => props.openSetupGrid(),
             },
+            { type: 'separator' },
+            {
+              label: i18n._(t`Open settings`),
+              click: () => props.onOpenSettings(),
+            },
+            {
+              label: i18n._(t`Open scene variables`),
+              click: () => props.onOpenSceneVariables(),
+            },
           ]}
         />
-        <ToolbarSeparator />
-        <IconButton
-          size="small"
-          color="default"
-          onClick={props.onOpenSettings}
-          tooltip={t`Open settings`}
-        >
-          {props.settingsIcon || <EditSceneIcon />}
-        </IconButton>
       </ToolbarGroup>
     </>
   );

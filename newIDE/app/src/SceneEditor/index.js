@@ -923,12 +923,12 @@ export default class SceneEditor extends React.Component<Props, State> {
           openSetupGrid={this.openSetupGrid}
           setZoomFactor={this.setZoomFactor}
           getContextMenuZoomItems={this.getContextMenuZoomItems}
+          zoomToFitScene={this.zoomToFitScene}
           canUndo={canUndo(this.state.history)}
           canRedo={canRedo(this.state.history)}
           undo={this.undo}
           redo={this.redo}
           onOpenSettings={this.openSceneProperties}
-          settingsIcon={editSceneIconReactNode}
           onOpenSceneVariables={this.openSceneVariables}
         />
       );
@@ -2571,6 +2571,14 @@ export default class SceneEditor extends React.Component<Props, State> {
     if (this._isGameEditorEmbedded()) {
       changeViewPosition('zoomToFitContent');
     }
+  };
+
+  zoomToFitScene = () => {
+    const { editorDisplay } = this;
+    if (!editorDisplay) {
+      return;
+    }
+    editorDisplay.viewControls.zoomToFitScene();
   };
 
   zoomToFitSelection = () => {

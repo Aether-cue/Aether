@@ -6,6 +6,7 @@ import KeyboardShortcuts, { MID_MOUSE_BUTTON } from '../UI/KeyboardShortcuts';
 import isUserTyping from '../KeyboardShortcuts/IsUserTyping';
 import InstancesRenderer from './InstancesRenderer';
 import ViewPosition from './ViewPosition';
+import { getSceneFit } from './SceneFit';
 import SelectedInstances from './SelectedInstances';
 import HighlightedInstance from './HighlightedInstance';
 import HiddenInstancesDecorations from './HiddenInstancesDecorations';
@@ -36,6 +37,7 @@ import InstancesSelection from './InstancesSelection';
 import LongTouchHandler from './LongTouchHandler';
 import {
   getRecommendedInitialZoomFactor,
+  isZoomAtRecommendedInitialLevel,
   type InstancesEditorSettings,
 } from './InstancesEditorSettings';
 import Rectangle from '../Utils/Rectangle';
@@ -889,10 +891,13 @@ export default class InstancesEditor extends Component<Props, State> {
   shouldDisplayClickableHandles = (): any => !this.props.tileMapTileSelection;
 
   getZoomFactor = (): any => {
-    return this.props.instancesEditorSettings.zoomFactor;
+    return this.viewPosition
+      ? this.viewPosition.getZoomFactor()
+      : this.props.instancesEditorSettings.zoomFactor;
   };
 
   setZoomFactor = (zoomFactor: number) => {
+    if (this.viewPosition) this.viewPosition.clearTemporaryZoomFactor();
     this.props.instancesEditorSettings.zoomFactor = clampInstancesEditorZoom(
       zoomFactor
     );
@@ -1806,6 +1811,54 @@ export default class InstancesEditor extends Component<Props, State> {
       )
     );
     this.scrollTo(areaRectangle.centerX(), areaRectangle.centerY());
+  };
+
+  _zoomToFitScene = (
+    bottomInset: number,
+    setZoomFactor: (zoomFactor: number) => void
+  ) => {
+    const areaRectangle = this._getAreaRectangle();
+    const fit = getSceneFit(
+      areaRectangle,
+      this.viewPosition.getWidth(),
+      this.viewPosition.getHeight(),
+      bottomInset
+    );
+    setZoomFactor(fit.zoom);
+    this.scrollTo(
+      fit.viewX,
+      fit.sceneCenterY + fit.inset / (2 * this.getZoomFactor())
+    );
+  };
+
+  zoomToFitScene = (bottomInset: number = 0) => {
+    this._zoomToFitScene(bottomInset, this.setZoomFactor);
+  };
+
+  zoomToFitSceneTemporarily = (bottomInset: number = 0) => {
+    this._zoomToFitScene(bottomInset, zoomFactor => {
+      this.viewPosition.setTemporaryZoomFactor(
+        clampInstancesEditorZoom(zoomFactor)
+      );
+    });
+  };
+
+  zoomToFitSceneIfUsingRecommendedInitialZoom = (bottomInset: number = 0) => {
+    const areaRectangle = this._getAreaRectangle();
+    const largestSceneDimension = Math.max(
+      areaRectangle.width(),
+      areaRectangle.height()
+    );
+    if (
+      !isZoomAtRecommendedInitialLevel(
+        this.getZoomFactor(),
+        largestSceneDimension
+      )
+    ) {
+      return;
+    }
+
+    this.zoomToFitSceneTemporarily(bottomInset);
   };
 
   zoomToFitSelection = () => {

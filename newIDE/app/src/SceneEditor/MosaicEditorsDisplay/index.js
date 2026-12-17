@@ -247,6 +247,7 @@ const MosaicEditorsDisplay: React.ComponentType<{
           setZoomFactor: editor ? editor.setZoomFactor : noop,
           zoomToInitialPosition: editor ? editor.zoomToInitialPosition : noop,
           zoomToFitContent: editor ? editor.zoomToFitContent : noop,
+          zoomToFitScene: editor ? editor.zoomToFitScene : noop,
           zoomToFitSelection: editor ? editor.zoomToFitSelection : noop,
           centerViewOnLastInstance: editor
             ? editor.centerViewOnLastInstance

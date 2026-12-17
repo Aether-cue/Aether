@@ -39,6 +39,13 @@ export const getRecommendedInitialZoomFactor = (
   return 700 / largestSizeInPixels;
 };
 
+export const isZoomAtRecommendedInitialLevel = (
+  zoomFactor: number,
+  largestSizeInPixels: number
+): boolean =>
+  zoomFactor ===
+  Math.max(getRecommendedInitialZoomFactor(largestSizeInPixels), 0.01);
+
 export const prepareInstancesEditorSettings = (
   object: any,
   projectLargestResolutionSizeInPixels: number

@@ -205,6 +205,7 @@ export type SceneEditorsDisplayInterface = {|
     setZoomFactor: (factor: number) => void,
     zoomToInitialPosition: () => void,
     zoomToFitContent: () => void,
+    zoomToFitScene: () => void,
     zoomToFitSelection: () => void,
     centerViewOnLastInstance: (
       Array<gdInitialInstance>,

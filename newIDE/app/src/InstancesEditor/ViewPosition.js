@@ -19,6 +19,7 @@ export default class ViewPosition {
   _width: number;
   _height: number;
   instancesEditorSettings: InstancesEditorSettings;
+  _temporaryZoomFactor: ?number = null;
   // $FlowFixMe[missing-local-annot]
   _pixiContainer = (new PIXI.Container(): any);
 
@@ -37,6 +38,18 @@ export default class ViewPosition {
 
   setInstancesEditorSettings(instancesEditorSettings: InstancesEditorSettings) {
     this.instancesEditorSettings = instancesEditorSettings;
+  }
+
+  setTemporaryZoomFactor(zoomFactor: number) {
+    this._temporaryZoomFactor = zoomFactor;
+  }
+
+  clearTemporaryZoomFactor() {
+    this._temporaryZoomFactor = null;
+  }
+
+  getZoomFactor(): number {
+    return this._temporaryZoomFactor || this.instancesEditorSettings.zoomFactor;
   }
 
   resize(width: number, height: number) {
@@ -69,8 +82,8 @@ export default class ViewPosition {
   toSceneCoordinates = (x: number, y: number): [number, number] => {
     x -= this._width / 2;
     y -= this._height / 2;
-    x /= Math.abs(this.instancesEditorSettings.zoomFactor);
-    y /= Math.abs(this.instancesEditorSettings.zoomFactor);
+    x /= Math.abs(this.getZoomFactor());
+    y /= Math.abs(this.getZoomFactor());
 
     var viewRotation = 0;
     var tmp = x;
@@ -88,14 +101,11 @@ export default class ViewPosition {
    * Convert a length from canvas referential to scene referential.
    */
   toSceneScale = (a: number): number =>
-    this.instancesEditorSettings.zoomFactor === 0
-      ? a
-      : a / Math.abs(this.instancesEditorSettings.zoomFactor);
+    this.getZoomFactor() === 0 ? a : a / Math.abs(this.getZoomFactor());
   /**
    * Convert a length from scene referential to canvas referential.
    */
-  toCanvasScale = (a: number): number =>
-    a * Math.abs(this.instancesEditorSettings.zoomFactor);
+  toCanvasScale = (a: number): number => a * Math.abs(this.getZoomFactor());
 
   /**
    * Convert a point from the "world" coordinates (for example, an object position) to the
@@ -114,8 +124,8 @@ export default class ViewPosition {
       Math.sin((viewRotation / 180) * Math.PI) * tmp +
       Math.cos((viewRotation / 180) * Math.PI) * y;
 
-    x *= Math.abs(this.instancesEditorSettings.zoomFactor);
-    y *= Math.abs(this.instancesEditorSettings.zoomFactor);
+    x *= Math.abs(this.getZoomFactor());
+    y *= Math.abs(this.getZoomFactor());
 
     return [x + this._width / 2, y + this._height / 2];
   };
@@ -153,14 +163,13 @@ export default class ViewPosition {
 
   // $FlowFixMe[value-as-type]
   applyTransformationToPixi(container: PIXI.Container) {
-    container.position.x =
-      -this.viewX * this.instancesEditorSettings.zoomFactor;
-    container.position.y =
-      -this.viewY * this.instancesEditorSettings.zoomFactor;
+    const zoomFactor = this.getZoomFactor();
+    container.position.x = -this.viewX * zoomFactor;
+    container.position.y = -this.viewY * zoomFactor;
     container.position.x += this._width / 2;
     container.position.y += this._height / 2;
-    container.scale.x = this.instancesEditorSettings.zoomFactor;
-    container.scale.y = this.instancesEditorSettings.zoomFactor;
+    container.scale.x = zoomFactor;
+    container.scale.y = zoomFactor;
   }
 
   applyTransformationToThree(
@@ -171,7 +180,7 @@ export default class ViewPosition {
   ) {
     threeCamera.aspect = this._width / this._height;
 
-    const zoomFactor = this.instancesEditorSettings.zoomFactor;
+    const zoomFactor = this.getZoomFactor();
 
     threeCamera.position.x = this.viewX;
     threeCamera.position.y = -this.viewY; // Inverted because the scene is mirrored on Y axis.

@@ -5,6 +5,7 @@ import { Trans } from '@lingui/macro';
 import { I18n } from '@lingui/react';
 
 import InstancesEditor from '../../InstancesEditor';
+import { isSceneFitViewportReady } from '../../InstancesEditor/SceneFit';
 import LayersList, { type LayersListInterface } from '../../LayersList';
 import ObjectsList, { type ObjectsListInterface } from '../../ObjectsList';
 import { type ObjectFolderOrObjectWithContext } from '../../ObjectsList/EnumerateObjectFolderOrObject';
@@ -38,6 +39,7 @@ import { EmbeddedGameFrameHole } from '../../EmbeddedGame/EmbeddedGameFrameHole'
 import { InGameEditorUnavailableMessage } from '../../EmbeddedGame/InGameEditorUnavailableMessage';
 import { useInGameEditorUnavailabilityReason } from '../../EmbeddedGame/InGameEditorAvailability';
 import { exceptionallyGuardAgainstDeadObject } from '../../Utils/IsNullPtr';
+import Window from '../../Utils/Window';
 
 export const swipeableDrawerContainerId = 'swipeable-drawer-container';
 
@@ -61,6 +63,62 @@ const styles = {
     pointerEvents: 'all',
   },
   instancesListContainer: { display: 'flex', flex: 1 },
+};
+
+type MobileSceneAutoFitProps = {|
+  width: number,
+  height: number,
+  bottomInset: number,
+  enabled: boolean,
+  editorRef: React.RefObject<?InstancesEditor>,
+  sceneIdentity: any,
+|};
+
+const MobileSceneAutoFit = (props: MobileSceneAutoFitProps): null => {
+  const fittedSceneRef = React.useRef<any>(null);
+  React.useEffect(
+    () => {
+      if (
+        !props.enabled ||
+        !Window.isInWebApp() ||
+        window.innerWidth >= 600 ||
+        window.innerWidth >= window.innerHeight ||
+        !isSceneFitViewportReady(
+          props.width,
+          props.height,
+          props.bottomInset
+        ) ||
+        fittedSceneRef.current === props.sceneIdentity ||
+        !props.editorRef.current
+      ) {
+        return;
+      }
+
+      const viewPosition = props.editorRef.current.getViewPosition();
+      if (
+        !viewPosition ||
+        viewPosition.getWidth() !== props.width ||
+        viewPosition.getHeight() !== props.height
+      ) {
+        return;
+      }
+
+      fittedSceneRef.current = props.sceneIdentity;
+      props.editorRef.current.zoomToFitSceneIfUsingRecommendedInitialZoom(
+        props.bottomInset
+      );
+    },
+    [
+      props.bottomInset,
+      props.editorRef,
+      props.enabled,
+      props.height,
+      props.sceneIdentity,
+      props.width,
+    ]
+  );
+
+  return null;
 };
 
 // Forward ref to allow Scene editor to force update some editors
@@ -264,6 +322,9 @@ const SwipeableDrawerEditorsDisplay: React.ComponentType<{
           setZoomFactor: editor ? editor.setZoomFactor : noop,
           zoomToInitialPosition: editor ? editor.zoomToInitialPosition : noop,
           zoomToFitContent: editor ? editor.zoomToFitContent : noop,
+          zoomToFitScene: editor
+            ? () => editor.zoomToFitScene(bottomContainerHeight)
+            : noop,
           zoomToFitSelection: editor ? editor.zoomToFitSelection : noop,
           centerViewOnLastInstance: editor
             ? editor.centerViewOnLastInstance
@@ -337,6 +398,14 @@ const SwipeableDrawerEditorsDisplay: React.ComponentType<{
       <FullSizeMeasurer>
         {({ width, height }) => (
           <div style={styles.container}>
+            <MobileSceneAutoFit
+              width={width}
+              height={height}
+              bottomInset={bottomContainerHeight}
+              enabled={isActive && gameEditorMode !== 'embedded-game'}
+              editorRef={editorRef}
+              sceneIdentity={layout || eventsBasedObjectVariant || project}
+            />
             <ErrorBoundary
               componentTitle={<Trans>Instances editor.</Trans>}
               scope="scene-editor-canvas"
