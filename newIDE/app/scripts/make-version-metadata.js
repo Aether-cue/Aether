@@ -7,10 +7,17 @@
  * is changed.
  */
 const fs = require('fs');
+const path = require('path');
 var shell = require('shelljs');
 
-const electronAppPackageJson = require('../../electron-app/app/package.json');
-const version = electronAppPackageJson.version;
+const DEFAULT_VERSION = '5.6.289';
+const electronPackageJsonPath = path.join(
+  __dirname,
+  '../../electron-app/app/package.json'
+);
+const version = fs.existsSync(electronPackageJsonPath)
+  ? require(electronPackageJsonPath).version
+  : DEFAULT_VERSION;
 const outputFile = '../src/Version/VersionMetadata.js';
 const gitHashShellString = shell.exec(`git rev-parse "HEAD"`, {
   silent: true,
