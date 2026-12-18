@@ -3,7 +3,7 @@ name: Deploy web app to GitHub Pages
 on:
   push:
     branches:
-      - aether/web-free-assets-no-ai
+      - main
   workflow_dispatch:
 
 permissions:

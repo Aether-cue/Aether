@@ -4,8 +4,8 @@
 
 ## Live & Branch
 
-- **Active branch:** `aether/web-free-assets-no-ai`
-- **Deployment:** Automatically built, tested, and published to GitHub Pages via [`.github/workflows/deploy-web-pages.yml`](.github/workflows/deploy-web-pages.yml) on every push to `aether/web-free-assets-no-ai`.
+- **Active branch:** `main`
+- **Deployment:** Automatically built, tested, and published to GitHub Pages via [`.github/workflows/deploy-web-pages.yml`](.github/workflows/deploy-web-pages.yml) on every push to `main`.
 
 ## Key Differences from Upstream GDevelop
 
