@@ -92,7 +92,7 @@ jobs:
         working-directory: newIDE/app
 
       - name: Build web app
-        run: npm run build
+        run: npx react-app-rewired build && node scripts/check-build-output.js
         working-directory: newIDE/app
         env:
           NODE_OPTIONS: --max_old_space_size=6144

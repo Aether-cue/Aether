@@ -5,6 +5,7 @@ import { ColumnStackLayout } from '../../../UI/Layout';
 import Paper from '../../../UI/Paper';
 import Text from '../../../UI/Text';
 import RaisedButton from '../../../UI/RaisedButton';
+import { openBlobDownloadUrl } from '../../../Utils/BlobDownloadUrlHolder';
 
 const styles = {
   card: {
@@ -37,6 +38,26 @@ const DownloadsSection = ({
   onInstallPromptConsumed,
   onInstallStatusChange,
 }: Props): React.Node => {
+  const [extensionVersion, setExtensionVersion] = React.useState<?string>(
+    null
+  );
+
+  React.useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (event.source !== window) return;
+      const data: any = event.data;
+      if (data && data.type === 'AETHER_BUILDA_BRIDGE_PONG') {
+        setExtensionVersion(data.version || '1.0.0');
+      }
+    };
+    window.addEventListener('message', onMessage);
+    window.postMessage(
+      { type: 'AETHER_BUILDA_BRIDGE_PING' },
+      window.location.origin
+    );
+    return () => window.removeEventListener('message', onMessage);
+  }, []);
+
   const onInstall = async () => {
     if (isPwaInstalled) return;
     if (!deferredInstallPrompt) {
@@ -92,6 +113,51 @@ const DownloadsSection = ({
             <Text size="body-small" color="secondary">
               {installStatus ||
                 'Si no aparece el diálogo, usa el menú del navegador. En iPhone o iPad: Compartir → Añadir a pantalla de inicio.'}
+            </Text>
+          </ColumnStackLayout>
+        </Paper>
+      </SectionRow>
+      <SectionRow>
+        <Paper background="medium" variant="outlined" style={styles.card}>
+          <ColumnStackLayout alignItems="flex-start" expand noMargin>
+            <img
+              src="res/builda-game.svg"
+              alt="Builda"
+              style={{
+                ...styles.icon,
+                backgroundColor: '#111111',
+                borderRadius: 12,
+                padding: 10,
+                boxSizing: 'border-box',
+              }}
+            />
+            <Text size="title" noMargin>
+              Extensión para PC (Aether Builda Bridge)
+            </Text>
+            <Text>
+              Conecta Aether con Builda directamente desde tu navegador de PC
+              para enviar y adjuntar tus exportaciones HTML5 de forma
+              automática, sin servidores ni configuraciones de pago.
+            </Text>
+            <RaisedButton
+              primary={!extensionVersion}
+              label={
+                extensionVersion
+                  ? `Extensión instalada (v${extensionVersion})`
+                  : 'Descargar extensión para PC (ZIP)'
+              }
+              disabled={!!extensionVersion}
+              onClick={() =>
+                openBlobDownloadUrl(
+                  'downloads/aether-builda-bridge.zip',
+                  'aether-builda-bridge.zip'
+                )
+              }
+            />
+            <Text size="body-small" color="secondary">
+              {extensionVersion
+                ? 'Lista para usar: al exportar a Builda verás la opción automática.'
+                : 'Instalación única: 1) Descomprime el ZIP · 2) Abre chrome://extensions y activa “Modo de desarrollador” · 3) Pulsa “Cargar descomprimida” y recarga Aether.'}
             </Text>
           </ColumnStackLayout>
         </Paper>
