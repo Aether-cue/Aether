@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Aether Builda Bridge",
+  "version": "1.0.0",
+  "description": "Connects Aether web exports directly to Builda without a backend server.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["https://*.builda.game/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://aether-cue.github.io/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": ["aether-bridge.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.builda.game/*"],
+      "js": ["builda-bridge.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

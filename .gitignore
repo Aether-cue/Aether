@@ -29,6 +29,7 @@
 .idea
 .vscode/ipch
 /newIDE/app/public/extensions-mirror/
+/newIDE/app/public/downloads/
 /newIDE/app/src/UI/Theme/**/*ThemeVariables.*
 .DS_Store
 .Spotlight-V100
