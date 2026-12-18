@@ -173,7 +173,11 @@ if (shell.test('-f', path.join(sourceDirectory, 'libGD.js'))) {
     downloadCommitLibGdJs(branch, 'HEAD~1').then(onLibGdJsDownloaded, () =>
       downloadCommitLibGdJs(branch, 'HEAD~2').then(onLibGdJsDownloaded, () =>
         downloadCommitLibGdJs(branch, 'HEAD~3').then(onLibGdJsDownloaded, () =>
-          downloadBranchLatestLibGdJs(branch).then(onLibGdJsDownloaded, () =>
+          // GDevelop's S3 bucket has a stale `main/latest` from 2023; use `master/latest` when on `main`.
+          (branch === 'main'
+            ? Promise.reject()
+            : downloadBranchLatestLibGdJs(branch)
+          ).then(onLibGdJsDownloaded, () =>
             downloadBranchLatestLibGdJs('master').then(
               onLibGdJsDownloaded,
               () => {
