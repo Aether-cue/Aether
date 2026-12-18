@@ -1,119 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <defs>
-    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="blur"/>
-      <feFlood flood-color="#b8a9ff" flood-opacity="0.38" result="color"/>
-      <feComposite in="color" in2="blur" operator="in" result="glow"/>
-      <feMerge>
-        <feMergeNode in="glow"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-
-    <filter id="dropShadowA" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#3c2e7a" flood-opacity="0.45"/>
-    </filter>
-
-    <linearGradient id="cloudGrad" x1="20%" y1="10%" x2="80%" y2="95%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="35%" stop-color="#f2effc"/>
-      <stop offset="70%" stop-color="#d8d0f5"/>
-      <stop offset="100%" stop-color="#b9aee8"/>
-    </linearGradient>
-
-    <radialGradient id="cloudLobeShade" cx="35%" cy="30%" r="65%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="60%" stop-color="#e5dff9" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#b4a7e3" stop-opacity="0.9"/>
-    </radialGradient>
-
-    <linearGradient id="letterAGrad" x1="30%" y1="0%" x2="70%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="55%" stop-color="#f5f3fc"/>
-      <stop offset="100%" stop-color="#dcd5f7"/>
-    </linearGradient>
-
-    <linearGradient id="swooshIconGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8b7be8"/>
-      <stop offset="45%" stop-color="#c4b9f7"/>
-      <stop offset="80%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#dcd4ff" stop-opacity="0"/>
-    </linearGradient>
-
-    <linearGradient id="swooshSecondaryGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#a294ee" stop-opacity="0.65"/>
-      <stop offset="50%" stop-color="#e9e4ff" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#9e90ea" stop-opacity="0.35"/>
-    </linearGradient>
-  </defs>
-
-  <!-- Background -->
-  <rect width="512" height="512" fill="#000000"/>
-
-  <!-- Centered Mark (original center ~ 371, 364) -->
-  <g transform="translate(256, 256) scale(0.95) translate(-371, -364)">
-    <!-- Cloud -->
-    <g filter="url(#softGlow)">
-      <path d="M 225 492
-               C 182 492, 158 462, 158 424
-               C 158 392, 178 366, 206 359
-               C 208 310, 248 274, 294 276
-               C 305 232, 344 205, 388 212
-               C 424 218, 452 246, 458 282
-               C 496 284, 526 312, 528 348
-               C 562 356, 584 386, 584 422
-               C 584 464, 554 492, 512 492
-               Z"
-            fill="url(#cloudGrad)"/>
-      <circle cx="216" cy="424" r="56" fill="url(#cloudLobeShade)" opacity="0.45"/>
-      <circle cx="272" cy="342" r="60" fill="url(#cloudLobeShade)" opacity="0.35"/>
-      <circle cx="372" cy="276" r="66" fill="url(#cloudLobeShade)" opacity="0.3"/>
-      <circle cx="468" cy="338" r="56" fill="url(#cloudLobeShade)" opacity="0.3"/>
-      <circle cx="518" cy="418" r="62" fill="url(#cloudLobeShade)" opacity="0.35"/>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 2000 2000" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g id="Gemini_Generated_Image.jpeg" transform="matrix(3.245246,0,0,3.245246,-551.022328,-662.762054)">
+        <g transform="matrix(1,0,0,1,-6.374905,0.38247)">
+            <path d="M268.408,675.498C268.408,675.498 203.781,660.046 204.749,588.503C205.697,518.429 267.333,503.427 267.653,502.563C268.321,500.757 267.589,467.325 292.995,435.905C329.889,390.277 383.24,397.305 384.15,394.378C385.728,389.303 393.867,344.397 444.665,319.857C482.188,301.73 573.949,301.729 599.106,401.607C600.212,406.001 653.035,400.55 681.337,453.585C691.663,472.936 690.248,488.804 693.361,489.813C789.27,520.894 781.79,632.912 719.254,666.033C704.514,673.839 688.78,676.493 688.78,676.493L268.408,675.498Z" style="fill:url(#_Linear1);"/>
+        </g>
+        <g transform="matrix(1,0,0,1,7.735725,-23.634551)">
+            <path d="M260.799,714.294C258.597,714.294 256.562,713.119 255.461,711.211C254.36,709.303 254.361,706.953 255.464,705.046C286.325,651.674 441.364,383.54 472.242,330.137C473.346,328.229 475.383,327.056 477.587,327.059C479.791,327.062 481.825,328.242 482.922,330.153C513.61,383.6 667.564,651.734 698.183,705.063C699.278,706.97 699.274,709.316 698.172,711.219C697.07,713.122 695.038,714.294 692.839,714.294L627.384,714.294C625.091,714.294 622.988,713.021 621.925,710.99C607.53,683.502 507.563,492.603 483.025,445.747C481.964,443.72 479.868,442.448 477.58,442.443C475.292,442.437 473.19,443.7 472.12,445.721C447.321,492.549 346.138,683.614 331.627,711.015C330.559,713.033 328.464,714.294 326.181,714.294L260.799,714.294Z" style="fill:url(#_Linear2);"/>
+        </g>
+        <path d="M392.004,619.756C391.299,621.189 391.382,622.884 392.226,624.24C393.07,625.596 394.554,626.421 396.151,626.421L574.164,626.421C575.76,626.421 577.243,625.598 578.087,624.243C578.931,622.889 579.017,621.195 578.314,619.762C563.847,590.286 505.577,471.561 489.474,438.749C488.697,437.167 487.09,436.164 485.328,436.163C483.566,436.162 481.957,437.162 481.178,438.743C465.019,471.543 406.531,590.268 392.004,619.756Z" style="fill:url(#_Linear3);"/>
     </g>
-
-    <!-- Letter A -->
-    <g filter="url(#dropShadowA)">
-      <path fill-rule="evenodd"
-            d="M 354 224
-               Q 366 212, 378 224
-               L 538 514
-               Q 541 520, 534 520
-               L 484 520
-               Q 478 520, 475 514
-               L 366 306
-               L 257 514
-               Q 254 520, 248 520
-               L 198 520
-               Q 191 520, 194 514
-               Z
-               M 366 312
-               L 314 428
-               L 418 428
-               Z"
-            fill="url(#letterAGrad)"/>
-      <polygon points="366,312 314,428 418,428" fill="#121024" opacity="0.88"/>
-    </g>
-
-    <!-- Secondary inner loop -->
-    <path d="M 275 470
-             C 332 414, 386 332, 434 310
-             C 464 297, 488 312, 496 344
-             C 484 324, 464 313, 438 323
-             C 394 340, 342 414, 286 474
-             Z"
-          fill="url(#swooshSecondaryGrad)"/>
-
-    <!-- Contained swoosh ribbon -->
-    <g filter="url(#softGlow)">
-      <path d="M 244 494
-               C 320 434, 415 352, 535 304
-               C 554 296, 568 291, 580 288
-               C 566 296, 554 304, 542 317
-               C 426 365, 336 440, 256 498
-               C 249 503, 240 498, 244 494
-               Z"
-            fill="url(#swooshIconGrad)"/>
-    </g>
-  </g>
+    <defs>
+        <linearGradient id="_Linear1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-316.414455,327.387902,-327.387902,-316.414455,585.161336,414.341696)"><stop offset="0" style="stop-color:rgb(182,168,222);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(89,43,218);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear2" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0.602745,-877.053036,877.053036,0.602745,476.818971,633.186567)"><stop offset="0" style="stop-color:rgb(254,254,254);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(178,178,178);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear3" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0.322624,-189.086046,189.086046,0.322624,485.009539,626.420824)"><stop offset="0" style="stop-color:rgb(0,0,1);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(98,98,98);stop-opacity:1"/></linearGradient>
+    </defs>
 </svg>
