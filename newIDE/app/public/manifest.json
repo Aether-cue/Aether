@@ -15,22 +15,8 @@
   ],
   "screenshots": [
     {
-      "src": "screenshot-wide-1.png",
-      "sizes": "3024x1890",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "Aether"
-    },
-    {
-      "src": "screenshot-wide-2.png",
-      "sizes": "3024x1890",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "Aether"
-    },
-    {
-      "src": "screenshot-wide-3.png",
-      "sizes": "3024x1890",
+      "src": "./aether-editor-thumbnail.png",
+      "sizes": "1200x630",
       "type": "image/png",
       "form_factor": "wide",
       "label": "Aether"

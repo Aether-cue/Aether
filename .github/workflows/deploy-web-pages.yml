@@ -87,10 +87,6 @@ jobs:
         run: node scripts/test-service-worker-scope.js
         working-directory: newIDE/app
 
-      - name: Package Aether Builda Bridge extension
-        run: node scripts/package-builda-extension.js
-        working-directory: newIDE/app
-
       - name: Build web app
         run: npx react-app-rewired build && node scripts/check-build-output.js
         working-directory: newIDE/app

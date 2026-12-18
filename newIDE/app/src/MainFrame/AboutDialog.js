@@ -298,12 +298,23 @@ const AboutDialog = ({ onClose, updateStatus }: Props) => {
         )
       }
       actions={[
-        <FlatButton
-          key="website"
-          label={<Trans>GDevelop Website</Trans>}
-          primary={false}
-          onClick={() => Window.openExternalURL('https://gdevelop.io')}
-        />,
+        Window.isInWebApp() ? (
+          <FlatButton
+            key="website"
+            label={<Trans>Aether on GitHub</Trans>}
+            primary={false}
+            onClick={() =>
+              Window.openExternalURL('https://github.com/Aether-cue/Aether')
+            }
+          />
+        ) : (
+          <FlatButton
+            key="website"
+            label={<Trans>GDevelop Website</Trans>}
+            primary={false}
+            onClick={() => Window.openExternalURL('https://gdevelop.io')}
+          />
+        ),
         <FlatButton
           key="close"
           label={<Trans>Close</Trans>}
@@ -356,14 +367,24 @@ const AboutDialog = ({ onClose, updateStatus }: Props) => {
         <React.Fragment>
           <Line>
             <ColumnStackLayout>
-              <Text>
-                <Trans>
-                  GDevelop is a full-featured, open-source game engine. Build
-                  and publish games for any mobile, desktop or web game store.
-                  It's super fast, easy to learn and powered by a community
-                  making it better every day.
-                </Trans>
-              </Text>
+              {Window.isInWebApp() ? (
+                <Text>
+                  <Trans>
+                    Aether is a web-first, open-source 2D/3D game editor built on
+                    top of GDevelop, designed to run in your browser with local
+                    storage and free extensions.
+                  </Trans>
+                </Text>
+              ) : (
+                <Text>
+                  <Trans>
+                    GDevelop is a full-featured, open-source game engine. Build
+                    and publish games for any mobile, desktop or web game store.
+                    It's super fast, easy to learn and powered by a community
+                    making it better every day.
+                  </Trans>
+                </Text>
+              )}
               <Text allowSelection>
                 <Trans>This version of GDevelop is:</Trans> {getIDEVersion()}{' '}
                 (editor full version: {getIDEVersionWithHash()}, core version:{' '}

@@ -3,7 +3,10 @@ import * as React from 'react';
 import { Trans } from '@lingui/macro';
 import AlertMessage from '../../UI/AlertMessage';
 import { Column, Line, Spacer } from '../../UI/Grid';
+import { ColumnStackLayout } from '../../UI/Layout';
+import Paper from '../../UI/Paper';
 import RaisedButton from '../../UI/RaisedButton';
+import FlatButton from '../../UI/FlatButton';
 import Text from '../../UI/Text';
 import Checkbox from '../../UI/Checkbox';
 import TextField from '../../UI/TextField';
@@ -46,6 +49,23 @@ const BuildaExportHeader = ({
   updateExportState,
   isExporting,
 }: HeaderProps<ExportState>): React.Node => {
+  React.useEffect(
+    () => {
+      const projectName = project.getName().trim();
+      if (!exportState.gameTitle && projectName) {
+        updateExportState(previousState =>
+          previousState.gameTitle
+            ? previousState
+            : {
+                ...previousState,
+                gameTitle: projectName.slice(0, 100),
+              }
+        );
+      }
+    },
+    [project, exportState.gameTitle, updateExportState]
+  );
+
   const variableNames = getGlobalVariableNames(project);
   const selectedNames = new Set(exportState.cloudVariableNames);
   const selectedCount = variableNames.filter(name => selectedNames.has(name))
@@ -177,16 +197,11 @@ const BuildaExportFlow = ({
     </Line>
   ) : null;
 
-const blobToBase64 = async (blob: Blob): Promise<string> => {
-  const buffer = await blob.arrayBuffer();
-  const bytes = new Uint8Array(buffer);
-  const chunkSize = 0x8000;
-  let binary = '';
-  for (let i = 0; i < bytes.length; i += chunkSize) {
-    const chunk = bytes.subarray(i, i + chunkSize);
-    binary += String.fromCharCode.apply(null, Array.from(chunk));
-  }
-  return btoa(binary);
+const cardStyle = {
+  width: '100%',
+  maxWidth: 540,
+  padding: 16,
+  boxSizing: 'border-box',
 };
 
 const BuildaDoneFooter = ({
@@ -200,62 +215,6 @@ const BuildaDoneFooter = ({
   const [agentPackageError, setAgentPackageError] = React.useState<?string>(
     null
   );
-  const [bridgeVersion, setBridgeVersion] = React.useState<?string>(null);
-  const [isSendingToBridge, setIsSendingToBridge] = React.useState<boolean>(
-    false
-  );
-  const [bridgeStatus, setBridgeStatus] = React.useState<?string>(null);
-  const [bridgeError, setBridgeError] = React.useState<?string>(null);
-
-  React.useEffect(() => {
-    const onMessage = (event: MessageEvent) => {
-      if (event.source !== window) return;
-      const data: any = event.data;
-      if (!data || typeof data !== 'object') return;
-      if (data.type === 'AETHER_BUILDA_BRIDGE_PONG') {
-        setBridgeVersion(data.version || '1.0.0');
-      } else if (data.type === 'AETHER_BUILDA_BRIDGE_RESULT') {
-        setIsSendingToBridge(false);
-        if (data.ok) {
-          setBridgeStatus(
-            'Builda se abrió con builda-game.zip listo para adjuntar.'
-          );
-          setBridgeError(null);
-        } else {
-          setBridgeError(
-            data.error || 'No se pudo enviar el paquete a la extensión.'
-          );
-        }
-      }
-    };
-    window.addEventListener('message', onMessage);
-    window.postMessage(
-      { type: 'AETHER_BUILDA_BRIDGE_PING' },
-      window.location.origin
-    );
-    return () => window.removeEventListener('message', onMessage);
-  }, []);
-
-  const sendToExtension = async () => {
-    setIsSendingToBridge(true);
-    setBridgeError(null);
-    setBridgeStatus(null);
-    try {
-      const zipBase64 = await blobToBase64(compressionOutput);
-      window.postMessage(
-        {
-          type: 'AETHER_BUILDA_BRIDGE_PUBLISH',
-          requestId: `${Date.now()}`,
-          gameTitle: exportState.gameTitle.trim() || 'Aether Game',
-          zipBase64,
-        },
-        window.location.origin
-      );
-    } catch (error) {
-      setIsSendingToBridge(false);
-      setBridgeError(error && error.message ? error.message : String(error));
-    }
-  };
 
   React.useEffect(
     () => {
@@ -286,102 +245,75 @@ const BuildaDoneFooter = ({
   );
 
   return (
-    <Column noMargin alignItems="center">
+    <ColumnStackLayout noMargin alignItems="center">
       <Text size="block-title" align="center">
-        <Trans>Your Builda export is ready.</Trans>
+        <Trans>Your Builda agent package is ready.</Trans>
       </Text>
-      <Spacer />
-      <Text size="sub-title" align="center">
-        <Trans>PC (Automatic with browser extension)</Trans>
-      </Text>
-      <Line justifyContent="center">
-        {bridgeVersion ? (
-          <RaisedButton
-            primary
-            disabled={isSendingToBridge}
-            onClick={sendToExtension}
-            label={
-              isSendingToBridge ? (
-                <Trans>Sending to Builda...</Trans>
-              ) : (
-                <Trans>Send to Builda automatically (Extension)</Trans>
-              )
-            }
-          />
-        ) : (
-          <RaisedButton
-            primary
-            onClick={() =>
-              openBlobDownloadUrl(
-                'downloads/aether-builda-bridge.zip',
-                'aether-builda-bridge.zip'
-              )
-            }
-            label={<Trans>Download PC Extension (one-time setup)</Trans>}
-          />
-        )}
-      </Line>
-      {!bridgeVersion && (
-        <Text align="center" size="body2" color="secondary">
-          <Trans>
-            Unzip it once, open chrome://extensions, enable Developer mode, click
-            Load unpacked, and reload Aether. After that, exports open Builda
-            and attach builda-game.zip automatically.
-          </Trans>
-        </Text>
-      )}
-      {bridgeStatus && <AlertMessage kind="info">{bridgeStatus}</AlertMessage>}
-      {bridgeError && <AlertMessage kind="error">{bridgeError}</AlertMessage>}
-      <Spacer />
-      <Text size="sub-title" align="center">
-        <Trans>Mobile / AI Agent (Manus or CLI)</Trans>
-      </Text>
-      <Text align="center">
-        <Trans>
-          Download one ZIP containing the HTML5 game ZIP and an agent guide with
-          the game name, selected global variables, and Builda sign-in and draft
-          publishing instructions.
-        </Trans>
-      </Text>
-      <Spacer />
-      <Line justifyContent="center">
-        {agentPackageBlob ? (
-          <BlobDownloadUrlHolder blob={agentPackageBlob}>
-            {downloadUrl => (
+      <Paper background="medium" variant="outlined" style={cardStyle}>
+        <ColumnStackLayout noMargin alignItems="center">
+          <Text align="center">
+            <Trans>
+              Download one ZIP containing the HTML5 game ZIP and an agent guide
+              with the game name, selected global variables, and Builda sign-in
+              and draft publishing instructions.
+            </Trans>
+          </Text>
+          <Line justifyContent="center">
+            {agentPackageBlob ? (
+              <BlobDownloadUrlHolder blob={agentPackageBlob}>
+                {downloadUrl => (
+                  <RaisedButton
+                    primary
+                    onClick={() =>
+                      openBlobDownloadUrl(
+                        downloadUrl,
+                        'builda-agent-package.zip'
+                      )
+                    }
+                    label={
+                      <Trans>Download package for AI agent (ZIP + MD)</Trans>
+                    }
+                  />
+                )}
+              </BlobDownloadUrlHolder>
+            ) : (
               <RaisedButton
-                primary={false}
-                onClick={() =>
-                  openBlobDownloadUrl(downloadUrl, 'builda-agent-package.zip')
+                primary
+                disabled
+                onClick={() => undefined}
+                label={
+                  agentPackageError ? (
+                    <Trans>Agent package could not be prepared</Trans>
+                  ) : (
+                    <Trans>Preparing the agent package...</Trans>
+                  )
                 }
-                label={<Trans>Download package for AI agent (ZIP + MD)</Trans>}
+              />
+            )}
+          </Line>
+          <BlobDownloadUrlHolder blob={compressionOutput}>
+            {gameZipUrl => (
+              <FlatButton
+                label="Descargar solo builda-game.zip"
+                disabled={!gameZipUrl}
+                onClick={() =>
+                  openBlobDownloadUrl(gameZipUrl, 'builda-game.zip')
+                }
               />
             )}
           </BlobDownloadUrlHolder>
-        ) : (
-          <RaisedButton
-            primary={false}
-            disabled
-            onClick={() => undefined}
-            label={
-              agentPackageError ? (
-                <Trans>Agent package could not be prepared</Trans>
-              ) : (
-                <Trans>Preparing the agent package...</Trans>
-              )
-            }
-          />
-        )}
-      </Line>
-      {agentPackageError && (
-        <AlertMessage kind="error">{agentPackageError}</AlertMessage>
-      )}
-      <Text align="center" size="body2" color="secondary">
-        <Trans>
-          Give this ZIP to an AI agent. The agent follows the included guide to
-          sign in to Builda and create or update a draft; it does not publish
-          the game publicly.
-        </Trans>
-      </Text>
+          {agentPackageError && (
+            <AlertMessage kind="error">{agentPackageError}</AlertMessage>
+          )}
+          <Text align="center" size="body2" color="secondary">
+            <Trans>
+              Give this ZIP to an AI agent (Manus, Claude, Cursor, or Codex).
+              The agent follows the included guide to sign in to Builda and
+              create or update a draft; it does not publish the game publicly.
+            </Trans>
+          </Text>
+        </ColumnStackLayout>
+      </Paper>
       <AlertMessage kind="info">
         <Trans>
           Builda saves only the selected global variables per player, with a 32
@@ -389,7 +321,7 @@ const BuildaDoneFooter = ({
           restored or saved.
         </Trans>
       </AlertMessage>
-    </Column>
+    </ColumnStackLayout>
   );
 };
 

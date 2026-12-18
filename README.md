@@ -12,9 +12,7 @@
 - **No accounts, subscriptions, or AI:** Authentication flows, paid asset store/templates, and Ask AI are disabled in the web app.
 - **Browser-local project storage:** Projects are saved locally in IndexedDB with ZIP import/export (`game.json` + resources) in [`newIDE/app/src/ProjectsStorage/BrowserLocalStorageProvider/`](newIDE/app/src/ProjectsStorage/BrowserLocalStorageProvider/).
 - **Bundled extensions & runtime:** Official GDevelop extensions, 34 attributed community extensions, the GDJS preview runtime, and the local Piskel pixel-art editor are bundled directly in the GitHub Pages build.
-- **Builda & Agent exports:**
-  - **PC (Automatic):** Uses the free `Aether Builda Bridge` browser extension ([`newIDE/app/scripts/aether-builda-bridge/`](newIDE/app/scripts/aether-builda-bridge/), packaged as `downloads/aether-builda-bridge.zip` during CI) to pass `builda-game.zip` to `ai.builda.game` without any backend or paid proxy.
-  - **Mobile / AI Agent (Manus / CLI):** Generates `builda-agent-package.zip` (`builda-game.zip` + `BUILD_WITH_AGENT.md`) and platform agent export packages (`aether-agent-package.zip` + `BUILD_FOR_AGENT.md`).
+- **Builda & Agent exports:** Generates `builda-agent-package.zip` (`builda-game.zip` + `BUILD_WITH_AGENT.md`) for publishing drafts to Builda via AI agents (Manus, Claude, Cursor, Codex) or the Builda CLI, as well as platform agent export packages (`aether-agent-package.zip` + `BUILD_FOR_AGENT.md`).
 - **Web UI & Mobile:** Includes `Material You` and `Material You Black` web themes, PWA install view, and mobile portrait scene editor improvements.
 
 ## Architecture
@@ -33,13 +31,6 @@
 cd newIDE/app
 npm install
 npm start
-```
-
-To package the `Aether Builda Bridge` browser extension locally:
-
-```bash
-cd newIDE/app
-node scripts/package-builda-extension.js
 ```
 
 ## License & Attribution
