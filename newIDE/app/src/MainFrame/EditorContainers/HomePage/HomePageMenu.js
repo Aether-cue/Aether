@@ -131,12 +131,12 @@ export const getTabsToDisplay = ({
       limits.capabilities.classrooms.hidePlayTab
     );
   const displayShopTab =
-    isWebApp ||
-    !limits ||
-    !(
-      limits.capabilities.classrooms &&
-      limits.capabilities.classrooms.hidePremiumProducts
-    );
+    !isWebApp &&
+    (!limits ||
+      !(
+        limits.capabilities.classrooms &&
+        limits.capabilities.classrooms.hidePremiumProducts
+      ));
   const displayTeachTab =
     !shouldHideClassroomTab(limits) && !isNativeMobileApp();
   // $FlowFixMe[incompatible-type]
@@ -204,7 +204,11 @@ export const HomePageMenu = ({
         ]
       : []),
     {
-      label: <Trans>About GDevelop</Trans>,
+      label: Window.isInWebApp() ? (
+        <Trans>About Aether</Trans>
+      ) : (
+        <Trans>About GDevelop</Trans>
+      ),
       id: 'about-gdevelop',
       onClick: onOpenAbout,
       getIcon: ({ color, fontSize }) => (

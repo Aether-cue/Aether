@@ -11,6 +11,7 @@ import ListItemText from '@material-ui/core/ListItemText';
 import Text from '../../UI/Text';
 import { ColumnStackLayout } from '../../UI/Layout';
 import CloudDownload from '../../UI/CustomSvgIcons/CloudDownload';
+import Trash from '../../UI/CustomSvgIcons/Trash';
 import Upload from '../../UI/CustomSvgIcons/Upload';
 import {
   BlobDownloadUrlHolder,
@@ -29,17 +30,54 @@ type Props = {|
   projects: Array<LocalProject>,
   onChoose: (fileMetadata: FileMetadata) => void,
   onImport: (file: File) => Promise<FileMetadata>,
+  onDelete?: (fileMetadata: FileMetadata) => Promise<void>,
   onClose: () => void,
 |};
 
 const BrowserLocalProjectsDialog = ({
-  projects,
+  projects: initialProjects,
   onChoose,
   onImport,
+  onDelete,
   onClose,
 }: Props): React.Node => {
   const fileInputRef = React.useRef<?HTMLInputElement>(null);
+  const [projects, setProjects] = React.useState<Array<LocalProject>>(
+    initialProjects
+  );
   const [isImporting, setIsImporting] = React.useState(false);
+  const [deletingProjectId, setDeletingProjectId] = React.useState<?string>(
+    null
+  );
+
+  React.useEffect(
+    () => {
+      setProjects(initialProjects);
+    },
+    [initialProjects]
+  );
+
+  const deleteProject = async (fileMetadata: FileMetadata) => {
+    if (!onDelete) return;
+    setDeletingProjectId(fileMetadata.fileIdentifier);
+    try {
+      await onDelete(fileMetadata);
+      setProjects(previousProjects =>
+        previousProjects.filter(
+          project =>
+            project.fileMetadata.fileIdentifier !== fileMetadata.fileIdentifier
+        )
+      );
+    } catch (rawError) {
+      showErrorBox({
+        message: 'Unable to delete this project from browser storage.',
+        rawError,
+        errorId: 'browser-local-project-delete-error',
+      });
+    } finally {
+      setDeletingProjectId(null);
+    }
+  };
 
   const importFile = async (event: SyntheticInputEvent<HTMLInputElement>) => {
     const file = event.currentTarget.files && event.currentTarget.files[0];
@@ -127,6 +165,17 @@ const BrowserLocalProjectsDialog = ({
                     </IconButton>
                   )}
                 </BlobDownloadUrlHolder>
+                {onDelete && (
+                  <IconButton
+                    tooltip={<Trans>Delete project from browser</Trans>}
+                    disabled={
+                      deletingProjectId === fileMetadata.fileIdentifier
+                    }
+                    onClick={() => deleteProject(fileMetadata)}
+                  >
+                    <Trash />
+                  </IconButton>
+                )}
               </ListItem>
             ))}
           </List>

@@ -290,7 +290,13 @@ const AboutDialog = ({ onClose, updateStatus }: Props) => {
 
   return (
     <Dialog
-      title={<Trans>About GDevelop</Trans>}
+      title={
+        Window.isInWebApp() ? (
+          <Trans>About Aether</Trans>
+        ) : (
+          <Trans>About GDevelop</Trans>
+        )
+      }
       actions={[
         <FlatButton
           key="website"
@@ -331,7 +337,14 @@ const AboutDialog = ({ onClose, updateStatus }: Props) => {
             value={currentTab}
             onChange={setCurrentTab}
             options={[
-              { value: 'about', label: <Trans>About GDevelop</Trans> },
+              {
+                value: 'about',
+                label: Window.isInWebApp() ? (
+                  <Trans>About Aether</Trans>
+                ) : (
+                  <Trans>About GDevelop</Trans>
+                ),
+              },
               { value: 'changelog', label: <Trans>What's new?</Trans> },
               { value: 'contributors', label: <Trans>Contributors</Trans> },
             ]}

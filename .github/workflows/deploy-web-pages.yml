@@ -67,6 +67,16 @@ jobs:
           src/EventsSheet/EventsTree/Renderers/JsCodeEventMaterialYou.spec.js
           src/MainFrame/EditorContainers/SceneEditorWebRefresh.spec.js
           src/ObjectsRendering/PixiResourceUrl.spec.js
+          src/ExportAndShare/AgentExportUtils.spec.js
+          src/ExportAndShare/BrowserExporters/BuildaHTML5ExportUtils.test.js
+          src/ExportAndShare/ShareDialog/ComingSoonLabel.spec.js
+          src/ProjectsStorage/BrowserLocalStorageProvider/BrowserLocalProjectArchive.spec.js
+          src/ProjectsStorage/BrowserLocalStorageProvider/BrowserLocalProjectDatabase.spec.js
+          src/ProjectsStorage/BrowserLocalStorageProvider/BrowserLocalProjectImport.spec.js
+          src/Utils/Language.spec.js
+          src/InstancesEditor/SceneFit.spec.js
+          src/InstancesEditor/ViewPosition.spec.js
+          src/InstancesEditor/InstancesEditorSettings.spec.js
         working-directory: newIDE/app
 
       - name: Test Piskel web history and tablet accessibility
@@ -141,8 +151,8 @@ jobs:
               lower_html = html.lower()
               if "there isn't a github pages site here" in lower_html:
                   raise RuntimeError("GitHub Pages returned its site-not-found page")
-              if "gdevelop 5" not in lower_html or not re.search(r'id=["\']root["\']', html, re.I):
-                  raise RuntimeError("The response is not the GDevelop app shell")
+              if "<title>aether</title>" not in lower_html or not re.search(r'id=["\']root["\']', html, re.I):
+                  raise RuntimeError("The response is not the Aether app shell")
 
               worker = get_text(urljoin(page_url, f"service-worker.js?verify={time.time_ns()}"))
               if not re.search(r"new URL\(['\"]index\.html['\"],\s*self\.registration\.scope\)", worker):

@@ -84,6 +84,23 @@ export const createBrowserLocalProjectArchive = async (
   }
 };
 
+export const findProjectJsonPathInArchive = (
+  filePaths: Array<string>
+): ?string => {
+  const normalizedPaths = filePaths.filter(
+    filePath => !filePath.startsWith('__MACOSX/') && !filePath.endsWith('/')
+  );
+  const rootMatch = normalizedPaths.find(
+    filePath => filePath === PROJECT_JSON_FILENAME
+  );
+  if (rootMatch) return rootMatch;
+
+  const nestedMatches = normalizedPaths
+    .filter(filePath => filePath.endsWith(`/${PROJECT_JSON_FILENAME}`))
+    .sort((a, b) => a.length - b.length);
+  return nestedMatches[0] || null;
+};
+
 export const readBrowserLocalProjectArchive = async (
   archive: Blob
 ): Promise<{| content: Object, resources: Map<string, Blob> |}> => {
@@ -91,20 +108,40 @@ export const readBrowserLocalProjectArchive = async (
     archiveBlob: archive,
     onProgress: () => {},
   });
+  const projectJsonPath = findProjectJsonPathInArchive(filePaths);
+  if (!projectJsonPath) {
+    throw new Error('The ZIP file does not contain a game.json project file.');
+  }
+  const basePrefix = projectJsonPath.slice(
+    0,
+    projectJsonPath.length - PROJECT_JSON_FILENAME.length
+  );
   const archiveReader = await openArchive(archive);
   try {
     const projectFile = await archiveReader.getFileBlob(
-      PROJECT_JSON_FILENAME,
+      projectJsonPath,
       'application/json'
     );
     const content = JSON.parse(await projectFile.text());
     const resources: Map<string, Blob> = new Map();
     for (const filePath of filePaths) {
-      if (filePath === PROJECT_JSON_FILENAME || filePath.endsWith('/'))
+      if (
+        filePath === projectJsonPath ||
+        filePath.endsWith('/') ||
+        filePath.startsWith('__MACOSX/')
+      ) {
         continue;
+      }
+      if (basePrefix && !filePath.startsWith(basePrefix)) {
+        continue;
+      }
+      const relativePath = basePrefix
+        ? filePath.slice(basePrefix.length)
+        : filePath;
+      if (!relativePath) continue;
       resources.set(
-        filePath,
-        await archiveReader.getFileBlob(filePath, getContentType(filePath))
+        relativePath,
+        await archiveReader.getFileBlob(filePath, getContentType(relativePath))
       );
     }
     return { content, resources };

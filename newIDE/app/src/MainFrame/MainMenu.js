@@ -373,7 +373,9 @@ export const buildMainMenuDeclarativeTemplate = ({
         : [
             { type: 'separator' },
             {
-              label: i18n._(t`About GDevelop`),
+              label: Window.isInWebApp()
+                ? i18n._(t`About Aether`)
+                : i18n._(t`About GDevelop`),
               onClickSendEvent: 'main-menu-open-about',
             },
           ]),

@@ -11,6 +11,7 @@ import {
 import SaveAsOptionsDialog from '../SaveAsOptionsDialog';
 import BrowserLocalProjectsDialog from './BrowserLocalProjectsDialog';
 import {
+  deleteStoredBrowserLocalProject,
   getStoredBrowserLocalProject,
   listStoredBrowserLocalProjects,
   putStoredBrowserLocalProject,
@@ -130,6 +131,9 @@ const BrowserLocalStorageProvider: StorageProvider = {
               resolve(fileMetadata);
             }}
             onImport={importBrowserLocalProjectArchive}
+            onDelete={fileMetadata =>
+              deleteStoredBrowserLocalProject(fileMetadata.fileIdentifier)
+            }
             onClose={() => {
               closeDialog();
               resolve(null);

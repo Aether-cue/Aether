@@ -117,7 +117,6 @@ const AgentExport = ({
 
   const canPreparePackage =
     selectedTargetIds.length > 0 &&
-    isOnline &&
     !isSavingProject &&
     !isPreparing;
 
@@ -184,9 +183,10 @@ const AgentExport = ({
         </Text>
       )}
       {!isOnline && (
-        <AlertMessage kind="warning">
+        <AlertMessage kind="info">
           <Trans>
-            An internet connection is needed to package the project resources.
+            You are offline. Projects with only local resources can still be
+            packaged, while remote resources require an internet connection.
           </Trans>
         </AlertMessage>
       )}
